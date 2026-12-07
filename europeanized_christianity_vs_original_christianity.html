@@ -12,11 +12,14 @@
             --accent2: #cfa26a;
             --accent3: #b79266;
             --panel: rgba(255,255,255,0.04);
-            --panel-border: rgba(255,255,255,0.06);
+            --panel-dark: rgba(0,0,0,0.3);
+            --panel-border: rgba(255,255,255,0.08);
             --shadow: rgba(0,0,0,0.6);
-            --toc-bg: rgba(255,255,255,0.06);
-            --toc-border: rgba(255,255,255,0.15);
             --table-border: #444;
+            --danger-bg: rgba(139, 0, 0, 0.18);
+            --danger-title: #ff6b6b;
+            --caption-color: #ff9999;
+            --link-color: #64b5f6;
         }
 
         body.light {
@@ -25,12 +28,15 @@
             --accent: #6b4a2b;
             --accent2: #8b6748;
             --accent3: #9f7a52;
-            --panel: rgba(0,0,0,0.05);
-            --panel-border: rgba(0,0,0,0.1);
-            --shadow: rgba(0,0,0,0.1);
-            --toc-bg: rgba(0,0,0,0.05);
-            --toc-border: rgba(0,0,0,0.15);
+            --panel: rgba(0,0,0,0.04);
+            --panel-dark: rgba(0,0,0,0.05);
+            --panel-border: rgba(0,0,0,0.12);
+            --shadow: rgba(0,0,0,0.08);
             --table-border: #ccc;
+            --danger-bg: rgba(183, 28, 28, 0.06);
+            --danger-title: #b71c1c;
+            --caption-color: #900000;
+            --link-color: #0056b3;
         }
 
         body {
@@ -45,8 +51,8 @@
         }
 
         h1, h2, h3 { font-family: "Cinzel", "Noto Serif TC", serif; }
-        h1 { color: var(--accent); text-align: center; margin-bottom: 25px; font-size: 2.2em; }
-        h2 { color: var(--accent2); border-bottom: 1px solid var(--accent3); padding-bottom: 8px; margin-top: 50px; font-size: 1.45em; }
+        h1 { color: var(--accent); text-align: center; margin-bottom: 25px; font-size: 2.1em; }
+        h2 { color: var(--accent2); border-bottom: 1px solid var(--accent3); padding-bottom: 8px; margin-top: 10px; font-size: 1.45em; }
         h3 { color: var(--accent3); margin-top: 25px; font-size: 1.2em; }
 
         .section {
@@ -55,13 +61,13 @@
             border-left: 6px solid var(--accent3);
             padding: 25px;
             margin-bottom: 40px;
-            box-shadow: 0 0 20px var(--shadow);
+            box-shadow: 0 4px 20px var(--shadow);
             border-radius: 4px;
         }
 
         table { width: 100%; border-collapse: collapse; margin: 20px 0; }
         th, td { border: 1px solid var(--table-border); padding: 12px; text-align: left; }
-        th { background: var(--panel); color: var(--accent); }
+        th { background: var(--panel-dark); color: var(--accent); }
 
         .timeline { position: relative; margin: 2em 0; padding-left: 2em; border-left: 3px solid var(--accent); }
         .timeline-event { position: relative; margin-bottom: 2em; cursor: pointer; }
@@ -70,7 +76,7 @@
             width: 14px; height: 14px; background: var(--accent); border-radius: 50%;
         }
         .timeline-content {
-            background: var(--panel); border: 1px solid var(--panel-border);
+            background: var(--panel-dark); border: 1px solid var(--panel-border);
             padding: 1em; border-radius: 6px; display: none; margin-top: 8px;
         }
         .timeline-event.active .timeline-content { display: block; }
@@ -83,16 +89,33 @@
 
         #theme-toggle {
             position: fixed; top: 20px; right: 20px; padding: 10px 16px;
-            background: var(--panel); color: var(--text); border: 1px solid var(--panel-border);
-            cursor: pointer; border-radius: 6px; transition: 0.3s; z-index: 100;
+            background: var(--panel-dark); color: var(--text); border: 1px solid var(--panel-border);
+            cursor: pointer; border-radius: 6px; transition: 0.3s; z-index: 100; font-weight: bold;
         }
         #theme-toggle:hover { background: var(--accent3); color: #fff; }
 
-        a { color: #2980b9; text-decoration: none; }
+        a { color: var(--link-color); text-decoration: none; }
         a:hover { text-decoration: underline; }
         nav { background-color: #222; padding: 15px; border-bottom: 2px solid #8b0000; margin-bottom: 30px; border-radius: 4px; }
-        .collapsed-menu { display: none; padding-left: 20px; }
-        .toggle-btn { cursor: pointer; background: #eee; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; }
+        nav a { color: #64b5f6; }
+        .collapsed-menu { display: none; padding-left: 20px; line-height: 1.8; }
+        .toggle-btn { cursor: pointer; background: #eee; border: 1px solid #ccc; padding: 4px 10px; border-radius: 4px; font-weight: bold; }
+
+        .map-img {
+            border: 4px solid var(--accent3);
+            width: 48%;
+            max-width: 440px;
+            margin: 5px;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        @media screen and (max-width: 768px) {
+            body { padding: 20px 12px; }
+            .section { padding: 18px 15px; }
+            .map-img { width: 100%; max-width: 100%; margin: 8px 0; }
+            table { font-size: 0.9em; }
+        }
     </style>
 </head>
 <body>
@@ -166,7 +189,7 @@
 <div style="text-align:center; color:var(--accent2); margin-top:-20px; margin-bottom:30px;">
     —— 從原始近東神學、歐洲哥德濾鏡，到天使與上帝的「戰力缺席」法則
 </div>
-<div class="intro-box"><em>本網頁的作者不僅是吸血鬼文化的熱衷愛好者，還是深度探討東西方吸血鬼與殭屍題材的專家。多年来，他接觸過大量的吸血鬼作品和殭屍電影，無論是西方經典如《德古拉》、《夜訪吸血鬼》、《刀鋒戰士》、《暮光之城》、《凡赫辛》、《吸血鬼獵人：林肯總統》、《Hotel Transylvania》，還是東方的代表作如《殭屍先生》、《殭屍叔叔》、《音樂殭屍》、《殭屍家族》、《殭屍道長》、《千年殭屍王》，他都在不斷比較與探索。這使他對吸血鬼這一文化象徵有了獨特的理解，並且能夠深入分析這些超自然生物在不同文化中的呈現方式和隱喻意涵。<br><br>
+<div class="intro-box"><em>本網頁的作者不僅是吸血鬼文化的熱衷愛好者，還是深度探討東西方吸血鬼與殭屍題材的專家。多年來，他接觸過大量的吸血鬼作品和殭屍電影，無論是西方經典如《德古拉》、《夜訪吸血鬼》、《刀鋒戰士》、《暮光之城》、《凡赫辛》、《吸血鬼獵人：林肯總統》、《Hotel Transylvania》，還是東方的代表作如《殭屍先生》、《殭屍叔叔》、《音樂殭屍》、《殭屍家族》、《殭屍道長》、《千年殭屍王》，他都在不斷比較與探索。這使他對吸血鬼這一文化象徵有了獨特的理解，並且能夠深入分析這些超自然生物在不同文化中的呈現方式和隱喻意涵。<br><br>
 
     作為一名前端開發者，作者運用自己的技術背景，將這些文化分析與比較呈現於網頁中。他並不滿足於單純的文字敘述，而是通過結合互動性強的網頁設計和創意排版，將這些吸血鬼與殭屍的知識以更直觀、趣味十足的方式呈現給讀者。他將這一前端作品部署到GitHub Pages，開設專案，將自己的文化研究和技術技能結合，讓更多人可以輕鬆地接觸到這些深入且富有思考的內容。</em>
 </div>
@@ -198,7 +221,7 @@
 <div class="section" id="introduction">
     <h2>前言：雙重歷史錯位的集體反射動作</h2>
     <p>
-        在當代吸血鬼流行文化愛好者的腦海中，「吸血鬼 ⇋ 基督教會」的死對頭關係幾乎已成為一種不可動搖的**條件反射動作**：只要吸血鬼現身，就必然伴隨著神父高舉銀十字架、潑灑祝聖聖水、在哥德式修道院內高誦拉丁文驅魔經文的經典場面。
+        在當代吸血鬼流行文化愛好者的腦海中，「吸血鬼 ⇋ 基督教會」的死對頭關係幾乎已成為一種不可動搖的<strong>條件反射動作</strong>：只要吸血鬼現身，就必然伴隨著神父高舉銀十字架、潑灑祝聖聖水、在哥德式修道院內高誦拉丁文驅魔經文的經典場面。
     </p>
     <p>
         然而，若以歷史文獻、人類學與原始神學進行嚴格審計，整套看似神聖不可分割的對立公式，本質上只是一場建立在<strong>「雙重歷史錯位（Double Historical Anachronism）」</strong>下的集體文化幻覺：
@@ -218,12 +241,12 @@
         現代大眾普遍將尖頂哥德教堂、手掌大小的銀製十字架、聖騎士與古堡吸血鬼視為「典型西方基督教文化」。然而，這本質上是經過中世紀歐洲文化濾鏡重塑後的<strong>歐化基督教奇幻</strong>。若從歷史、考古學與地理氣候層面除錯，原始聖經舞台與現代歐式想像存在著劇烈的鴻溝：
     </p>
 
-    <!-- 強烈感官對比排版卡片 -->
+    <!-- 強烈感官對比排版卡片（已修復淺色模式文字可讀性） -->
     <div style="display: flex; flex-wrap: wrap; gap: 15px; margin: 25px 0;">
         <!-- 左欄：大眾腦海中的歐化哥德幻象 -->
-        <div style="flex: 1 1 calc(50% - 15px); min-width: 290px; background: rgba(255,255,255,0.03); border: 1px solid var(--accent3); border-top: 4px solid var(--accent); padding: 18px; border-radius: 4px; box-sizing: border-box;">
+        <div style="flex: 1 1 calc(50% - 15px); min-width: 290px; background: var(--panel-dark); border: 1px solid var(--accent3); border-top: 4px solid var(--accent); padding: 18px; border-radius: 4px; box-sizing: border-box;">
             <h3 style="margin-top:0; color: var(--accent); text-align: center;">🏰 大眾腦海中的「歐化哥德幻夢」</h3>
-            <ul style="font-size: 0.95em; padding-left: 18px; line-height: 1.8; color: #ddd;">
+            <ul style="font-size: 0.95em; padding-left: 18px; line-height: 1.8; color: var(--text);">
                 <li><strong>建築景觀：</strong>直插雲霄的哥德式石造尖頂教堂、斑斕瑰麗的彩繪玻璃窗、幽暗深邃的大理石迴廊。</li>
                 <li><strong>生態與感官：</strong>綠草如茵的修道院庭園、常春藤、精心修剪的歐式玫瑰花叢，信徒在溫帶微風中享用精緻烘焙點心。</li>
                 <li><strong>宗教儀軌：</strong>神父身著金絲刺繡的華麗錦緞法衣，大廳迴盪著莊嚴肅穆的大鍵琴與管風琴，眾人齊唱優雅聖歌，淺嚐微甜紅葡萄酒。</li>
@@ -233,9 +256,9 @@
         </div>
 
         <!-- 右欄：原始聖經現場的血腥實相 -->
-        <div style="flex: 1 1 calc(50% - 15px); min-width: 290px; background: rgba(0,0,0,0.3); border: 1px solid #8b0000; border-top: 4px solid #ff3333; padding: 18px; border-radius: 4px; box-sizing: border-box;">
-            <h3 style="margin-top:0; color: #ff4d4d; text-align: center;">🏜️ 原始歷史現場的「沙漠殘酷實相」</h3>
-            <ul style="font-size: 0.95em; padding-left: 18px; line-height: 1.8; color: #ccc;">
+        <div style="flex: 1 1 calc(50% - 15px); min-width: 290px; background: var(--danger-bg); border: 1px solid #8b0000; border-top: 4px solid #d32f2f; padding: 18px; border-radius: 4px; box-sizing: border-box;">
+            <h3 style="margin-top:0; color: var(--danger-title); text-align: center;">🏜️ 原始歷史現場的「沙漠殘酷實相」</h3>
+            <ul style="font-size: 0.95em; padding-left: 18px; line-height: 1.8; color: var(--text);">
                 <li><strong>建築景觀：</strong>完全沒有尖塔！只有用曬乾黏土與稻草堆砌、低矮厚實的<strong>平頂泥磚方房</strong>，居民在炎熱屋頂曝曬無花果。</li>
                 <li><strong>生態與感官：</strong>酷熱乾旱的熱帶沙漠，狂風漫天、飛沙走石；僅見低矮帶刺荊棘灌木、貧瘠砂岩與耐旱的椰棗樹。</li>
                 <li><strong>宗教儀軌：</strong>赤裸原始的<strong>血腥燔祭</strong>！祭司在曠野烈日下親手割斷牛羊喉管，鮮血噴濺四周，毛髮與內臟在炭火上炙烤，空氣瀰漫濃烈的<strong>生血腥臭與皮肉焦臭</strong>。</li>
@@ -246,16 +269,16 @@
     </div>
 
     <!-- 人類學底層視角補充 -->
-    <div style="background-color: var(--panel); border-left: 4px solid var(--accent); padding: 14px 18px; margin: 20px 0; border-radius: 0 4px 4px 0;">
+    <div style="background-color: var(--panel-dark); border-left: 4px solid var(--accent); padding: 14px 18px; margin: 20px 0; border-radius: 0 4px 4px 0;">
         <p style="margin: 0 0 10px 0; font-size: 0.98em; color: var(--accent);">
             <strong id="inside_caucasians">📌 體質人類學維度剖析：高加索人種內部的「橫向平轉」</strong><br>
-            從古典體質人類學（Physical Anthropology）與顱骨測量學視角來看，閃米特人（Semites，如古代希伯來人、阿拉伯人、腓尼基人）與歐洲白人（印歐語族，如希臘人、拉丁人、日耳曼人）在科學分類上<strong>本同屬廣義的「高加索人種（Caucasoid）」</strong>。因此，基督教的演化並非跨越完全不同人種的無中生有，而是一場<strong>高加索人種內部的橫向平轉與亞型覆蓋</strong>——它誕生於西南亞乾旱帶的深膚閃米特分支，隨後橫向移轉並被歐洲溫帶森林帶的印歐分支全盤接管與白人化。
+            <span style="color: var(--text);">從古典體質人類學（Physical Anthropology）與顱骨測量學視角來看，閃米特人（Semites，如古代希伯來人、阿拉伯人、腓尼基人）與歐洲白人（印歐語族，如希臘人、拉丁人、日耳曼人）在科學分類上<strong>本同屬廣義的「高加索人種（Caucasoid）」</strong>。因此，基督教的演化並非跨越完全不同人種的無中生有，而是一場<strong>高加索人種內部的橫向平轉與亞型覆蓋</strong>——它誕生於西南亞乾旱帶的深膚閃米特分支，隨後橫向移轉並被歐洲溫帶森林帶的印歐分支全盤接管與白人化。</span>
         </p>
 
         <!-- 常見認知盲區除錯 -->
-        <div style="background: rgba(0,0,0,0.25); border-left: 3px solid var(--accent3); padding: 10px 14px; margin-top: 10px; border-radius: 2px;">
+        <div style="background: var(--panel); border-left: 3px solid var(--accent3); padding: 10px 14px; margin-top: 10px; border-radius: 2px;">
             <strong style="color: var(--accent2); font-size: 0.92em;" id="semites_are_classified_as_caucasians">⚠️ 常見認知盲區：閃米特人是「黃種人」嗎？</strong>
-            <p style="margin: 5px 0 0 0; font-size: 0.9em; line-height: 1.6; color: #ddd;">
+            <p style="margin: 5px 0 0 0; font-size: 0.9em; line-height: 1.6; color: var(--text);">
                 在中文語境中，大眾常因「西亞＝亞洲」而觸發粗暴的地理條件反射，再加上華語流行文化中那句深植人心的<strong>「黑眼睛黑頭髮黃皮膚，永永遠遠是龍的傳人」</strong>，讓人潛意識裡把「黑髮黑眼、非雪白肌膚」誤當成東亞黃種人的專利特徵。因此，當不少人得知歷史上的耶穌與門徒並非金髮碧眼時，大腦竟直接跳轉走向「難道耶穌也是黃種人？」的荒謬極端。事實上，<strong>深色毛髮、深褐瞳孔與橄欖色肌膚，本就是絕大多數高加索人種（地中海型、西亞型、南亞型）的原生常態</strong>；唯有歐洲阿爾卑斯山以北、終年日照不足的高緯度日耳曼與北歐亞型，才因突變演化出極端的淺髮（金/紅髮）與淺瞳（藍/綠眼）。正因兩者骨子裡同屬高加索譜系，歐洲人在文藝復興時期以自身亞型全面塗抹置換西亞亞型時，才顯得如此「渾然一體、毫無破綻」。
             </p>
         </div>
@@ -263,9 +286,9 @@
 
     <!-- 地圖對比與文化重疊分析 -->
     <div style="text-align: center; margin: 25px 0;">
-        <img loading="lazy" src="西方文化區.png" alt="西方文化區分布圖" style="border: 4px solid var(--accent3); width: 48%; max-width: 440px; margin: 5px; border-radius: 4px;">
-        <img loading="lazy" src="世界宗教分布圖.png" alt="世界宗教分布圖" style="border: 4px solid var(--accent3); width: 48%; max-width: 440px; margin: 5px; border-radius: 4px;">
-        <p style="font-size: 0.9em; color: #ff9999; margin-top: 8px; font-style: italic;">
+        <img loading="lazy" src="西方文化區.png" alt="西方文化區分布圖" class="map-img">
+        <img loading="lazy" src="世界宗教分布圖.png" alt="世界宗教分布圖" class="map-img">
+        <p style="font-size: 0.9em; color: var(--caption-color); margin-top: 8px; font-style: italic;">
             ▲ 考據觀察：比對上方兩張地圖可清晰看見，現代「西方文化區」與「基督教為主要宗教之國度」的地理重疊率高達 90% 以上。正是這項歷史演變帶來的地理錯覺，讓現代人誤以為基督教是歐洲白人原生的信仰，徹底掩蓋了其源自西亞閃米特荒漠的原始面貌。
         </p>
     </div>
@@ -300,12 +323,12 @@
     <h2>二、建制神話的後天發明：聖經無吸血鬼，更無神父與教宗！</h2>
     <p>
         大眾在觀賞吸血鬼電影時，最常產生的理所當然聯想便是：「吸血鬼是撒旦的爪牙，因此身穿長袍的神父與羅馬教廷自然是神的代理人，出面降妖除魔。」
-        然而，從宗教社會學與教會史剖析，這完全是中世紀羅馬公教在歐洲完成的一場**「建制化發明」**：
+        然而，從宗教社會學與教會史剖析，這完全是中世紀羅馬公教在歐洲完成的一場<strong>「建制化發明」</strong>：
     </p>
 
-    <div style="background: rgba(0,0,0,0.3); border-left: 4px solid var(--accent3); padding: 16px 20px; margin: 20px 0; border-radius: 4px;">
+    <div style="background: var(--panel-dark); border-left: 4px solid var(--accent3); padding: 16px 20px; margin: 20px 0; border-radius: 4px;">
         <h3 style="margin-top:0; color:var(--accent2);">📜 歷史事實清算：初代教會的極簡 vs 羅馬帝國的政治換皮</h3>
-        <ul style="line-height: 1.8; color: #ddd;">
+        <ul style="line-height: 1.8; color: var(--text);">
             <li><strong>原始聖經的平權聚會：</strong>新約聖經記載的一世紀初代教會，本質上是遭受猶太公會與羅馬帝國雙重圍剿的<strong>非法地下平民網絡</strong>。他們在信徒家中的客廳或荒野洞穴中「掰餅聚會」，成員互稱弟兄姊妹。經文提到的長老（Presbyter）與執事（Deacon）純粹是負責分派救濟物資、主持日常聚會的服務性僕人，<strong>根本沒有任何神職與俗人的階級天塹，更完全不存在「神父（Priest）」與「教宗（Pope）」的專制統治概念</strong>。</li>
             <li><strong>羅馬公教的誕生（政治封建化）：</strong>西元四世紀（西元 313 年米蘭敕令、西元 380 年薩洛尼卡敕令），羅馬皇帝君士坦丁與狄奧多西一世將基督教徹底合法化並立為國教。為了管理龐大的帝國疆域，教會直接全盤複製了<strong>羅馬帝國的官僚行政階級</strong>：羅馬主教升格為教宗（Supreme Pontiff，此詞原為羅馬帝國最高異教祭司長之頭銜）、各地設總主教與主教管區，並將原本中性的長老改造成擁有「代神赦罪特權、主持聖禮」的職業神職人員（神父）。</li>
             <li><strong>文化拼貼的終局：</strong>起源於東歐斯拉夫民間的吸血鬼，在十四世紀遭遇了這套高度政治化、封建化的羅馬公教官僚機器。教會為了向東擴張世俗控制權、將一切異教迷信收編為自身權威的註腳，便順水推舟將東歐的腐屍惡靈打成「魔鬼附身」，並將自身發明的神父、聖水、銀十字架包裝成全天下唯一的救贖管道。<strong>兩個原本與原始聖經毫不相干的歐洲產物，就此在哥德夜色中完成了長達百年的虛構聯姻。</strong></li>
@@ -317,12 +340,12 @@
     <h2>三、文化認知盲區與戰力悖論：從「該隱始祖偽神話」到「天使缺席之謎」</h2>
 
     <!-- 大眾三層認知連鎖誤區剖析 -->
-    <div style="background: rgba(0,0,0,0.3); border-left: 4px solid var(--accent2); padding: 16px 20px; margin-bottom: 25px; border-radius: 0 4px 4px 0;">
+    <div style="background: var(--panel-dark); border-left: 4px solid var(--accent2); padding: 16px 20px; margin-bottom: 25px; border-radius: 0 4px 4px 0;">
         <h3 style="margin-top:0; color:var(--accent2);">🧠 大眾思維的「三層認知死結」</h3>
         <p style="margin-bottom: 10px;">
             在當代流行文化的浸潤下，多數讀者與觀眾在接觸吸血鬼題材時，往往會無意識地跌入一套自相矛盾的連鎖認知陷阱：
         </p>
-        <ol style="margin-left: 20px; color: #ddd; line-height: 1.8;">
+        <ol style="margin-left: 20px; color: var(--text); line-height: 1.8;">
             <li>
                 <strong>符號的過度綁定：</strong>看到銀十字架、聖水、大理石教堂與獵魔修士，便先入為主認定吸血鬼必然是「正統基督教世界觀的附屬產物」。
             </li>
@@ -451,23 +474,23 @@
     <a href="javascript:void(0)" class="toggle-btn" onclick="openTopMenu()" style="display:inline-block; margin-bottom: 20px; text-decoration:none; background-color: var(--accent2); color: #fff; padding: 8px 18px; border-radius: 4px; font-weight: bold;">⬆️ 回到頂部展開其他的完整 26 篇文章清單</a>
 
     <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; text-align: left;">
-        <div style="background: var(--panel); border: 1px solid var(--panel-border); border-radius: 6px; padding: 12px 14px; flex: 1 1 calc(50% - 20px); min-width: 280px; box-sizing: border-box; box-shadow: 0 1px 3px var(--shadow);">
+        <div style="background: var(--panel-dark); border: 1px solid var(--panel-border); border-radius: 6px; padding: 12px 14px; flex: 1 1 calc(50% - 20px); min-width: 280px; box-sizing: border-box; box-shadow: 0 1px 3px var(--shadow);">
             🩸 <strong>始祖二創與商業密碼：</strong><br>
             <a href="vtm_caine_vs_dracula.html" target="_blank">避世潛藏世界觀迷思：為什麼該隱不能登場？兼論德古拉商業吸金密碼</a>
         </div>
-        <div style="background: var(--panel); border: 1px solid var(--panel-border); border-radius: 6px; padding: 12px 14px; flex: 1 1 calc(50% - 20px); min-width: 280px; box-sizing: border-box; box-shadow: 0 1px 3px var(--shadow);">
+        <div style="background: var(--panel-dark); border: 1px solid var(--panel-border); border-radius: 6px; padding: 12px 14px; flex: 1 1 calc(50% - 20px); min-width: 280px; box-sizing: border-box; box-shadow: 0 1px 3px var(--shadow);">
             ⚔️ <strong>審判之刃與道德除錯：</strong><br>
             <a href="critique_of_church_corruption_in_vampire_stories.html" target="_blank">當聖光與符咒成為審判之刃：從吸血鬼敘事反思宗教權威、教條偏執與道德除錯</a>
         </div>
-        <div style="background: var(--panel); border: 1px solid var(--panel-border); border-radius: 6px; padding: 12px 14px; flex: 1 1 calc(50% - 20px); min-width: 280px; box-sizing: border-box; box-shadow: 0 1px 3px var(--shadow);">
+        <div style="background: var(--panel-dark); border: 1px solid var(--panel-border); border-radius: 6px; padding: 12px 14px; flex: 1 1 calc(50% - 20px); min-width: 280px; box-sizing: border-box; box-shadow: 0 1px 3px var(--shadow);">
             🏰 <strong>資本寄生與階級降維：</strong><br>
             <a href="castlevania_vs_abraham_lincoln_capitalism.html" target="_blank">從《惡魔城》到《林肯總統》：解構血汗莊園、階級批判與戰力降維</a>
         </div>
-        <div style="background: var(--panel); border: 1px solid var(--panel-border); border-radius: 6px; padding: 12px 14px; flex: 1 1 calc(50% - 20px); min-width: 280px; box-sizing: border-box; box-shadow: 0 1px 3px var(--shadow);">
-            🏰 <strong>打破「該隱始祖論」的認知迷思：</strong><br>
+        <div style="background: var(--panel-dark); border: 1px solid var(--panel-border); border-radius: 6px; padding: 12px 14px; flex: 1 1 calc(50% - 20px); min-width: 280px; box-sizing: border-box; box-shadow: 0 1px 3px var(--shadow);">
+            🧬 <strong>打破「該隱始祖論」的認知迷思：</strong><br>
             <a href="caine_myth_debunked_anthropology.html" target="_blank">從歷史地理學、現代古人類學、體質人類學、分子遺傳學與無神論視角，拆穿西方吸血鬼敘事的「神學中心主義騙局」</a>
         </div>
-        <div style="background: var(--panel); border: 1px solid var(--panel-border); border-radius: 6px; padding: 12px 14px; flex: 1 1 calc(50% - 20px); min-width: 280px; box-sizing: border-box; box-shadow: 0 1px 3px var(--shadow);">
+        <div style="background: var(--panel-dark); border: 1px solid var(--panel-border); border-radius: 6px; padding: 12px 14px; flex: 1 1 calc(50% - 20px); min-width: 280px; box-sizing: border-box; box-shadow: 0 1px 3px var(--shadow);">
             📜 <strong>三方本質文化全景：</strong><br>
             <a href="index.html" target="_blank">中西不死生物比較：殭屍 vs 吸血鬼 vs 喪屍（總綱入口主頁）</a>
         </div>
