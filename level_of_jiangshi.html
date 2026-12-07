@@ -7,41 +7,97 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         :root {
-            --bg-color: #1e1e1e;
-            --text-color: #f5f5f5;
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #e8e8e8;
+            --muted-text: #a0a0a0;
+            --accent-color: #d32f2f;
             --link-color: #ffb347;
             --link-hover: #ffd180;
-            --toc-bg: #2b2b2b;
-            --th-bg: #333333;
+            --nav-bg: #262626;
+            --nav-text: #f5f5f5;
+            --toc-bg: #252525;
+            --th-bg: #2c2c2c;
             --th-color: #ffb347;
-            --border-color: #555555;
-            --chart-bg: rgba(255, 255, 255, 0.05);
+            --border-color: #3a3a3a;
+            --chart-bg: rgba(255, 255, 255, 0.04);
+            --hint-bg: #1a233a;
+            --hint-border: #3f51b5;
+            --hint-text: #dce3f5;
         }
 
         body.light {
-            --bg-color: #fdfdfd;
+            --bg-color: #f4f5f7;
+            --card-bg: #ffffff;
             --text-color: #222222;
+            --muted-text: #555555;
+            --accent-color: #b71c1c;
             --link-color: #0056b3;
             --link-hover: #002b66;
-            --toc-bg: #e0e0e0;
-            --th-bg: #dcdcdc;
+            --nav-bg: #eaecef;
+            --nav-text: #222222;
+            --toc-bg: #f0f2f5;
+            --th-bg: #e2e5ea;
             --th-color: #900000;
-            --border-color: #bbbbbb;
-            --chart-bg: rgba(0, 0, 0, 0.04);
+            --border-color: #cccccc;
+            --chart-bg: rgba(0, 0, 0, 0.03);
+            --hint-bg: #eef4fb;
+            --hint-border: #0056b3;
+            --hint-text: #333333;
         }
 
         body {
-            font-family: "Times New Roman", serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             background-color: var(--bg-color);
             color: var(--text-color);
+            margin: 0;
             padding: 20px;
             transition: background-color 0.3s, color 0.3s;
-            line-height: 1.8;
+            line-height: 1.85;
         }
 
-        h1, h2, h3 { font-family: "Gothic A1", serif; }
+        .container {
+            max-width: 860px;
+            margin: 25px auto;
+            background-color: var(--card-bg);
+            padding: 35px 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+            border: 1px solid var(--border-color);
+        }
 
-        /* 雙主題高辨識度超連結樣式 */
+        h1 {
+            color: var(--accent-color);
+            text-align: center;
+            font-size: 1.75em;
+            line-height: 1.4;
+            padding-bottom: 18px;
+            border-bottom: 2px solid var(--accent-color);
+            margin-top: 0;
+        }
+
+        /* 強化主章節視覺區隔 */
+        h2 {
+            color: var(--text-color);
+            border-left: 5px solid var(--accent-color);
+            border-top: 1px solid var(--border-color);
+            padding: 16px 0 6px 14px;
+            margin-top: 48px;
+            margin-bottom: 18px;
+            font-size: 1.4em;
+            background: linear-gradient(90deg, rgba(211, 47, 47, 0.12) 0%, transparent 100%);
+            border-radius: 0 4px 4px 0;
+        }
+
+        h3 {
+            color: var(--th-color);
+            margin-top: 26px;
+            margin-bottom: 10px;
+            font-size: 1.15em;
+            padding-left: 8px;
+            border-left: 3px solid var(--border-color);
+        }
+
         a {
             color: var(--link-color);
             text-decoration: none;
@@ -58,35 +114,45 @@
 
         #toc {
             background: var(--toc-bg);
-            padding: 15px;
-            margin-bottom: 20px;
+            padding: 18px 22px;
+            margin: 25px 0;
             border-radius: 8px;
+            border: 1px solid var(--border-color);
         }
+        #toc h2 {
+            margin-top: 0;
+            border-top: none;
+            padding-top: 4px;
+            background: none;
+        }
+
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 20px;
+            margin: 22px 0;
         }
         th, td {
             border: 1px solid var(--border-color);
-            padding: 10px;
+            padding: 12px;
             text-align: left;
         }
         th {
             background-color: var(--th-bg);
             color: var(--th-color);
         }
+
         .divider {
             text-align: center;
-            margin: 30px 0;
+            margin: 35px 0 10px 0;
+            opacity: 0.85;
         }
-        svg { height: 40px; }
+        svg { height: 32px; }
 
         #themeToggle {
             position: fixed;
             top: 20px;
             right: 20px;
-            background: #ff4c4c;
+            background: var(--accent-color);
             border: none;
             color: #fff;
             padding: 10px 15px;
@@ -94,44 +160,77 @@
             cursor: pointer;
             z-index: 999;
             font-weight: bold;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+        }
+        #themeToggle:hover {
+            opacity: 0.9;
         }
 
         .intro-box {
             background-color: #eee;
-            padding: 1em;
+            padding: 1.1em 1.3em;
             border-left: 5px solid #900;
             margin: 1.5em 0;
             font-style: italic;
             color: #1e1e1e;
             line-height: 1.8;
+            border-radius: 0 4px 4px 0;
         }
+
+        /* 導覽列改為高對比沉穩暗色系（支援亮暗主題自動切換） */
         header {
-            background-color: pink;
-            padding: 10px 0;
-            color: #333;
+            max-width: 860px;
+            margin: 0 auto 20px auto;
+            background-color: var(--nav-bg);
+            padding: 14px 20px;
+            color: var(--nav-text);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            border-bottom: 3px solid var(--accent-color);
+        }
+        header ul {
+            margin: 0;
+            padding-left: 18px;
+        }
+        header li {
+            margin-bottom: 6px;
         }
         .collapsed-menu {
             display: none;
-            padding-left: 20px;
+            padding-left: 22px;
+            margin-top: 10px;
             list-style-type: decimal;
-            font-size: 14px;
-            line-height: 1.6;
+            font-size: 14.5px;
+            line-height: 1.8;
+        }
+        .collapsed-menu li {
+            padding: 2px 0;
+            border-bottom: 1px dashed var(--border-color);
         }
         .toggle-btn {
-            margin: 10px 0;
-            padding: 8px 15px;
-            background-color: #f0f0f0;
-            border: 1px solid #ccc;
+            margin-left: 8px;
+            padding: 5px 12px;
+            background-color: var(--accent-color);
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
             cursor: pointer;
+            font-size: 13.5px;
+            font-weight: bold;
         }
         .toggle-btn:hover {
-            background-color: #e0e0e0;
+            opacity: 0.88;
         }
         .guide {
             font-weight: bold;
-            color: #333;
+            color: var(--nav-text);
         }
 
+        #social-share {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+        }
         #social-share a {
             text-decoration: none;
             font-weight: bold;
@@ -140,7 +239,8 @@
             text-decoration: underline;
         }
         #social-share span {
-            margin: 0 5px;
+            margin: 0 6px;
+            color: var(--muted-text);
         }
         #social-share a#fb-share { color: #4267B2; }
         #social-share a#line-share { color: #00C300; }
@@ -152,28 +252,41 @@
             background: var(--chart-bg);
             padding: 18px;
             border-radius: 8px;
+            border: 1px solid var(--border-color);
         }
         .device-hint-box {
-            background-color: #f8f9fa;
-            border-left: 4px solid #0056b3;
-            padding: 10px 14px;
-            margin: 15px auto;
-            max-width: 620px;
-            font-size: 13px;
-            line-height: 1.6;
-            color: #555555;
+            background-color: var(--hint-bg);
+            border-left: 4px solid var(--hint-border);
+            padding: 12px 16px;
+            margin: 18px auto;
+            max-width: 640px;
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--hint-text);
             border-radius: 0 6px 6px 0;
         }
+
+        footer {
+            text-align: center;
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            color: var(--muted-text);
+            font-size: 0.95em;
+        }
+
         @media screen and (max-width: 767px) {
+            body { padding: 10px; }
+            .container { padding: 20px 16px; }
             iframe { max-width: 100%; }
-            img { max-width: 100%; }
+            img { max-width: 100%; height: auto !important; }
             table { font-size: 13px; }
         }
     </style>
 </head>
 <body>
 
-<div id="google-translate-box">
+<div id="google-translate-box" style="max-width: 860px; margin: 0 auto 10px auto;">
     <div id="google_translate_element"></div>
     <script type="text/javascript">
         function googleTranslateElementInit() {
@@ -185,7 +298,7 @@
         }
     </script>
     <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-    <p>點擊上方的語言選單以切換語言</p>
+    <p style="font-size: 0.9em; color: var(--muted-text); margin: 4px 0;">點擊上方的語言選單以切換語言</p>
 </div>
 
 <button id="themeToggle">切換主題</button>
@@ -194,7 +307,7 @@
     <nav>
         <ul>
             <li><strong class="guide">本頁內容：</strong><br>
-                <a>殭屍的終極形態「犼」能吞龍滅佛，但為何經典殭屍電影中只出現低階跳殭？——殭屍世界觀百科與戰力雷達互動版</a></li>
+                <span style="color: var(--nav-text);">殭屍的終極形態「犼」能吞龍滅佛，但為何經典殭屍電影中只出現低階跳殭？——殭屍世界觀百科與戰力雷達互動版</span></li>
 
             <li><strong class="guide">其他文章連結：</strong>
                 <button class="toggle-btn" onclick="toggleMenu()">點擊展開其他文章</button>
@@ -245,140 +358,172 @@
     }
 </script>
 
-<h1>殭屍的終極形態「犼」能吞龍滅佛，但為何經典殭屍電影中只出現低階跳殭？——殭屍世界觀百科與戰力雷達互動版</h1>
-<div class="intro-box">
-    <em>本網頁的作者不僅是吸血鬼文化的熱衷愛好者，還是深度探討東西方吸血鬼與殭屍題材的專家。多年來，他接觸過大量的吸血鬼作品和殭屍電影，無論是西方經典如《德古拉》、《夜訪吸血鬼》、《刀鋒戰士》、《暮光之城》、《凡赫辛》、《吸血鬼獵人：林肯總統》、《Hotel Transylvania》，還是東方的代表作如《殭屍先生》、《殭屍叔叔》、《音樂殭屍》、《殭屍家族》、《殭屍道長》、《千年殭屍王》，他都在不斷比較與探索。這使他對吸血鬼這一文化象徵有了獨特的理解，並且能夠深入分析這些超自然生物在不同文化中的呈現方式和隱喻意涵。<br><br>
-        作為一名前端開發者，作者運用自己的技術背景，將這些文化分析與比較呈現於網頁中。他並不滿足於單純的文字敘述，而是通過結合互動性強的網頁設計和創意排版，將這些吸血鬼與殭屍的知識以更直觀、趣味十足的方式呈現給讀者。他將這一前端作品部署到GitHub Pages，開設專案，將自己的文化研究和技術技能結合，讓更多人可以輕鬆地接觸到這些深入且富有思考的內容。</em>
-</div>
+<div class="container">
+    <h1>殭屍的終極形態「犼」能吞龍滅佛，但為何經典殭屍電影中只出現低階跳殭？——殭屍世界觀百科與戰力雷達互動版</h1>
+    <div class="intro-box">
+        <em>本網頁的作者不僅是吸血鬼文化的熱衷愛好者，還是深度探討東西方吸血鬼與殭屍題材的專家。多年來，他接觸過大量的吸血鬼作品和殭屍電影，無論是西方經典如《德古拉》、《夜訪吸血鬼》、《刀鋒戰士》、《暮光之城》、《凡赫辛》、《吸血鬼獵人：林肯總統》、《Hotel Transylvania》，還是東方的代表作如《殭屍先生》、《殭屍叔叔》、《音樂殭屍》、《殭屍家族》、《殭屍道長》、《千年殭屍王》，他都在不斷比較與探索。這使他對吸血鬼這一文化象徵有了獨特的理解，並且能夠深入分析這些超自然生物在不同文化中的呈現方式和隱喻意涵。<br><br>
+            作為一名前端開發者，作者運用自己的技術背景，將這些文化分析與比較呈現於網頁中。他並不滿足於單純的文字敘述，而是通過結合互動性強的網頁設計和創意排版，將這些吸血鬼與殭屍的知識以更直觀、趣味十足的方式呈現給讀者。他將這一前端作品部署到GitHub Pages，開設專案，將自己的文化研究和技術技能結合，讓更多人可以輕鬆地接觸到這些深入且富有思考的內容。</em>
+    </div>
 
-<div id="toc">
-    <h2>目錄</h2>
-    隨便點選下方其中一個主題便能直接跳到該主題的說明區
+    <div id="toc">
+        <h2>目錄</h2>
+        隨便點選下方其中一個主題便能直接跳到該主題的說明區
+        <ul>
+            <li><a href="#origin">原始民間殭屍</a></li>
+            <li><a href="#advanced">魃 / 犼能力分析</a></li>
+            <li><a href="#movie">電影裡的殭屍等級分析</a></li>
+            <li><a href="#why-low">為什麼電影裡的殭屍等級普遍不高</a></li>
+            <li><a href="#why-no-hou">為什麼犼不出現在電影</a></li>
+            <li><a href="#guanyin-power">神聖天花板：《西遊記》中的觀音菩薩神威與大聖俯首</a></li>
+            <li><a href="#guanyin-vs-unclenine">維度斷層對比：觀音菩薩 vs 九叔的實力雷達分析</a></li>
+            <li><a href="#visual">殭屍能力可視化</a></li>
+            <li><a href="#conclusion">結語：神格化是神話的歸宿，凡人博弈才是電影的靈魂</a></li>
+        </ul>
+    </div>
+
+    <h2 id="origin">一、原始民間殭屍</h2>
+    <p>根據清代文學家袁枚所著的《子不語》及紀曉嵐的《閱微草堂筆記》，殭屍最早被記錄為死而不腐、吸收陰煞之氣或怨氣難散的復活屍骸。在最原始的志怪筆記中，殭屍主要是「屍變」現象，其行動僵硬、雙臂向前平伸、靠彈跳前進，依靠嗅聞生人陽氣抓人噬咬。此時期的殭屍能力相對有限，多受限於地脈陰氣，可藉由符咒、硃砂、黑狗血、墨斗線或道家科儀加以制伏，主要作為鄉野奇譚中的危險警示與民俗因果象徵。</p>
+
+    <h2 id="advanced">二、魃 / 犼能力分析</h2>
+    <p>在明清志怪小說與後世玄幻二創體系中，殭屍的演化路徑被極致神格化，形成了一套完整的進階階梯：跳殭 → 飛殭 → 魃 → 犼。從一具單純的嗜血死屍，逐步演化為能夠干預天象、屠神弒佛的頂級太古神魔：</p>
+
+    <table>
+        <tr><th>等級</th><th>名稱</th><th>能力特徵</th><th>經典影視 / 文學代表</th></tr>
+        <tr><td>基礎</td><td>跳殭</td><td>剛屍變不久，關節僵直，靠彈跳移動，力大無窮且皮膚如鐵，靠生人呼吸索敵。</td><td><ol><li>《殭屍先生》任威勇（任老太爺）</li><li>《殭屍家族》殭屍夫妻</li><li>《新·殭屍先生》大帥祠堂殭屍群</li></ol></td></tr>
+        <tr><td>進階</td><td>飛殭</td><td>陰煞之氣積累百年，骨骼由僵轉柔，能御風滑翔、甚至浮空疾馳，肉身刀槍不入，開始具備基礎靈智。</td><td><ol><li>《千年殭屍王》飛疆大魔王</li><li>《殭屍道長》愛新覺羅·玄魁</li><li>《殭屍叔叔》吸收雷霆之力的邊疆皇族殭屍</li></ol></td></tr>
+        <tr><td>高階</td><td>魃</td><td>「旱魃出世，赤地千里」。脫離普通屍態，具備行雲布雨或製造極端乾旱天災的神通，兼具極高智慧。</td><td>《詩經·大雅·雲漢》、《山海經》、袁枚《子不語》魃篇</td></tr>
+        <tr><td>最高</td><td>犼</td><td>太古凶獸與終極屍王合一，身如麒麟，吞龍食佛，吐三昧真火，具備開山斷嶽的滅世神力。</td><td>《述異記》「東海有獸名犼，能食龍腦」；民間神話之觀音菩薩金毛犼坐騎</td></tr>
+    </table>
+
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/hBVex-C6pkE?si=uP-N1yIYNVeH2hii" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/MYpyi-aQqaI?si=jeCpv58jGCWtTM5z" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/K9I0wdqTApw?si=73H_5xBfsHPGETwy" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/earbjQLGeSc?si=TwZOgK1l9A77-Adh" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/hF3VJ-XvVv4?si=EvYW8NEI0KCK8LdB" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <iframe width="560" height="315" src="//player.bilibili.com/player.html?isOutside=true&aid=23215977&bvid=BV1dp411f7G4&cid=38650437&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
+
+    <h2 id="movie">三、電影裡的殭屍等級分析</h2>
+    <p>在以 80、90 年代香港經典靈幻電影為代表的影像作品中，導演與編劇極為克制地將殭屍的戰鬥力錨定在「普通凡人借助道術法寶尚可抗衡」的區間。大部分殭屍處於跳殭以上、飛殭未滿的過渡期——擁有銅皮鐵骨、怪力拔樹、指甲劇毒等近身殺傷力，但仍嚴格受制於五行物理規則（懼怕陽光、火燒、墨斗線封鎖、符咒封印）。這使得凡人道士的武術功底、陣法排布與應變智慧成為致勝關鍵，也賦予了電影濃厚的懸疑與冒險色彩。</p>
+
+    <h2 id="why-low">四、為什麼大部分殭屍電影裡的殭屍等級普遍不高？</h2>
+    <p>在古典神話或玄幻文學中，殭屍若修煉至「魃」乃至「犼」的境界，已具備翻江倒海、焚山滅國的恐怖威能，其破壞力堪比神魔級的賽亞人。然而在以林正英系列為標竿的經典電影中，反派反覆維持在低階跳殭或毛殭的水平，這背後蘊含了四個深層的影視創作維度：</p>
+
+    <h3>1. 類型電影的核心：功夫喜劇與肉搏武打美學（Action & Choreography）</h3>
+    <p>80 年代香港靈幻片的核心基因是「洪家班武打」與「民俗恐怖喜劇」。電影最精彩的段落永遠是近身短兵相接——殭屍手刀揮劈、橫掃千軍，九叔與徒弟們翻滾騰挪、踩踏棺木借力打力。若將殭屍設定為動輒施展天火、意念控物、毀滅城鎮的「魃」或「犼」，純肉搏的武打空間將被徹底消滅，精妙的功夫動作編排也就毫無立足之地。</p>
+
+    <h3>2. 茅山道術的「機制相剋」大於「數值碾壓」</h3>
+    <p>香港殭屍電影最引人入勝之處，在於<strong>「萬物相生相剋」的規則解題樂趣</strong>，而非單純的戰力數值比拼：</p>
     <ul>
-        <li><a href="#origin">原始民間殭屍</a></li>
-        <li><a href="#advanced">魃 / 犼能力分析</a></li>
-        <li><a href="#movie">電影裡的殭屍等級分析</a></li>
-        <li><a href="#why-low">為什麼電影裡的殭屍等級普遍不高</a></li>
-        <li><a href="#why-no-hou">為什麼犼不出現在電影</a></li>
-        <li><a href="#guanyin-power">神聖天花板：《西遊記》中的觀音菩薩神威與大聖俯首</a></li>
-        <li><a href="#guanyin-vs-unclenine">維度斷層對比：觀音菩薩 vs 九叔的實力雷達分析</a></li>
-        <li><a href="#visual">殭屍能力可視化</a></li>
-        <li><a href="#conclusion">結語：神格化是神話的歸宿，凡人博弈才是電影的靈魂</a></li>
+        <li><strong>屏息閉氣</strong>：殭屍看不見人影，全靠嗅聞生人呼吸，由此衍生出無數屏息逃命的極限張力與喜劇笑料。</li>
+        <li><strong>民俗道具的物理反制</strong>：糯米拔除屍毒、黑狗血破陰煞、桃木劍克邪骨、硃砂墨斗拉網困屍。</li>
     </ul>
-</div>
+    <p>這些相剋機制只對低中階殭屍有效；若面對能夠吞龍食佛、神佛難阻的太古神犼，凡間道術與法寶全數失效，觀眾體驗到的解題與智取快感也隨之化為烏有。</p>
 
-<div class="divider">
-    <svg viewBox="0 0 200 20">
-        <text x="0" y="15" fill="#ff4c4c" font-size="16">&#x1F987; &#x271D; &#x1F339;</text>
-    </svg>
-</div>
+    <h3>3. 聚焦市井小民的人情冷暖與密閉空間敘事</h3>
+    <p>跳殭的行兇動機通常非常純粹——「尋找直系血脈親屬吸血」（如任威勇追殺親生兒子任發與孫女任婷婷）。這種設定能將危機嚴格限制在鄉紳大宅、義莊、荒郊古廟等特定空間內，進一步放大保安隊長阿威的自私諂媚、徒弟文才與秋生的風流膽小，以及師徒患難見真情的溫暖。若升級為旱魃降世造成一省大旱或百里瘟疫，故事格局勢必被逼成朝廷大軍圍剿或仙人下凡救世的宏大史詩，進而徹底沖淡了香港市民最喜愛的市井人情味。</p>
 
-<h2 id="origin">原始民間殭屍</h2>
-<p>根據清代文學家袁枚所著的《子不語》及紀曉嵐的《閱微草堂筆記》，殭屍最早被記錄為死而不腐、吸收陰煞之氣或怨氣難散的復活屍骸。在最原始的志怪筆記中，殭屍主要是「屍變」現象，其行動僵硬、雙臂向前平伸、靠彈跳前進，依靠嗅聞生人陽氣抓人噬咬。此時期的殭屍能力相對有限，多受限於地脈陰氣，可藉由符咒、硃砂、黑狗血、墨斗線或道家科儀加以制伏，主要作為鄉野奇譚中的危險警示與民俗因果象徵。</p>
+    <h3>4. 當年特效技術（VFX）與製作成本的客觀邊界</h3>
+    <p>在 1980 至 1990 年代 CGI 技術尚未普及的條件下，若要具象化飛殭在空中長期交戰或旱魃的毀滅天災，只能依賴鋼絲吊掛（威亞）與微縮模型。大量空中作業極易穿幫且成本高昂。因此，讓特技演員套上滿清官服、面塗油彩，以靈巧的肢體蹦跳展現非人怪力，輔以乾冰、爆破、火燒與化妝術，是當年性價比最高、視覺真實感最強的工業最優解。</p>
 
-<h2 id="advanced">魃 / 犼能力分析</h2>
-<p>在明清志怪小說與後世玄幻二創體系中，殭屍的演化路徑被極致神格化，形成了一套完整的進階階梯：跳殭 → 飛殭 → 魃 → 犼。從一具單純的嗜血死屍，逐步演化為能夠干預天象、屠神弒佛的頂級太古神魔：</p>
+    <h2 id="why-no-hou">五、為什麼犼不出現在電影</h2>
+    <p>犼在古典神話中乃是觀音菩薩的坐騎，具備「飛天遁地、口吐真火、以龍腦為食」的天花板級神威。如果在一部殭屍片中引入犼，最終必然引發觀音菩薩或太上老君親臨降伏，這會直接導致整部電影崩塌：</p>
+    <ul>
+        <li><strong>靈魂主角存在感蕩然無存</strong>：茅山道士、懵懂徒弟、自私保安隊長等接地氣的經典形象在神威面前宛如螻蟻，主角的所有掙扎與努力都顯得多餘。</li>
+        <li><strong>戲劇懸念徹底歸零</strong>：凡人肉身與神獸相差萬仞，戰力失衡使得博弈過程失去懸念，觀眾無法獲得「以凡人之軀智取妖邪」的情感代入。</li>
+        <li><strong>人情敘事與幽默感失焦</strong>：全片的注意力會被吸入宏大的神佛交戰中，日常師徒拌嘴、鄉野情愫與小人物鬧劇全數被邊緣化。</li>
+        <li><strong>類型劇變為神魔志怪片</strong>：電影氛圍將從緊張刺激、笑料百出的民俗冒險，徹底變異為《西遊記》或《封神榜》式的神話大戰。</li>
+    </ul>
+    <p>因此，無論從劇作節奏、角色分配或類型設定來看，犼都是絕不可能也不應該出現在傳統殭屍電影中的超規格存在。</p>
 
-<table>
-    <tr><th>等級</th><th>名稱</th><th>能力特徵</th><th>經典影視 / 文學代表</th></tr>
-    <tr><td>基礎</td><td>跳殭</td><td>剛屍變不久，關節僵直，靠彈跳移動，力大無窮且皮膚如鐵，靠生人呼吸索敵。</td><td><ol><li>《殭屍先生》任威勇（任老太爺）</li><li>《殭屍家族》殭屍夫妻</li><li>《新·殭屍先生》大帥祠堂殭屍群</li></ol></td></tr>
-    <tr><td>進階</td><td>飛殭</td><td>陰煞之氣積累百年，骨骼由僵轉柔，能御風滑翔、甚至浮空疾馳，肉身刀槍不入，開始具備基礎靈智。</td><td><ol><li>《千年殭屍王》飛疆大魔王</li><li>《殭屍道長》愛新覺羅·玄魁</li><li>《殭屍叔叔》吸收雷霆之力的邊疆皇族殭屍</li></ol></td></tr>
-    <tr><td>高階</td><td>魃</td><td>「旱魃出世，赤地千里」。脫離普通屍態，具備行雲布雨或製造極端乾旱天災的神通，兼具極高智慧。</td><td>《詩經·大雅·雲漢》、《山海經》、袁枚《子不語》魃篇</td></tr>
-    <tr><td>最高</td><td>犼</td><td>太古凶獸與終極屍王合一，身如麒麟，吞龍食佛，吐三昧真火，具備開山斷嶽的滅世神力。</td><td>《述異記》「東海有獸名犼，能食龍腦」；民間神話之觀音菩薩金毛犼坐騎</td></tr>
-</table>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/WOpuW8RHS4w?si=ekbWtWsoN_PY_9bZ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/UDyu_uhgfg4?si=OaB2MZWfur6bu2EV" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-<img style="border: solid red 10px;width:597px;height:624px" src="殭屍的等級.png" alt="殭屍的等級"><br>
-<iframe width="560" height="315" src="https://www.youtube.com/embed/hBVex-C6pkE?si=uP-N1yIYNVeH2hii" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<iframe width="560" height="315" src="https://www.youtube.com/embed/MYpyi-aQqaI?si=jeCpv58jGCWtTM5z" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<iframe width="560" height="315" src="https://www.youtube.com/embed/K9I0wdqTApw?si=73H_5xBfsHPGETwy" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<iframe width="560" height="315" src="https://www.youtube.com/embed/earbjQLGeSc?si=TwZOgK1l9A77-Adh" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<iframe width="560" height="315" src="https://www.youtube.com/embed/hF3VJ-XvVv4?si=EvYW8NEI0KCK8LdB" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<iframe width="560" height="315" src="//player.bilibili.com/player.html?isOutside=true&aid=23215977&bvid=BV1dp411f7G4&cid=38650437&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
+    <h2 id="guanyin-power">六、神聖天花板：《西遊記》中的觀音菩薩神威與大聖俯首</h2>
+    <p>在古典文學名著《西遊記》的原著描寫中，觀音菩薩絕非弱不禁風的文相神仙，而是兼具<strong>「移山倒海的物理怪力」與「因果律絕對鎮壓」</strong>的至高神魔天花板：</p>
+    <ul>
+        <li><strong>驚世神力：一海之重輕鬆托起</strong>：在第四十二回收服紅孩兒時，觀音菩薩將羊脂玉淨瓶投入南洋大海，借來整整一海之水滿貯瓶中。當大聖上前去拿淨瓶時，使盡九牛二虎之力「如同蜻蜓撼石柱，莫想弄動半毫」；而觀音菩薩走上前，伸出玉手<strong>「輕輕一把托起」</strong>。能單手舉起重逾萬鈞金箍棒、背負須彌泰山的齊天大聖，在菩薩純粹的托海神力面前徹底被力量碾壓。</li>
+        <li><strong>因果律範圍即死：通天河竹籃收妖的恐怖威壓</strong>：在第四十九回收服靈感大王時，菩薩未及梳妝、赤著雙足提著紫竹籃急赴通天河。菩薩將籃子拋入河中，口中念動真言咒語道：<strong>「死的去，活的住！死的去，活的住！」</strong>念了七遍提起籃子，不僅收回了金魚精，<strong>整條八百里通天河裡所有未成氣候的大小水族精怪，在瞬間全部肉爛皮脫、徹底暴斃死絕，浮屍漂滿河面！</strong>這種言出法隨、眨眼間抹殺八百里水域生靈的「範圍即死因果律」，展現了神魔維度對凡間生靈的絕對降維打擊。</li>
+        <li><strong>傲視三界的齊天大聖甘心低頭</strong>：大鬧天宮時刀劈斧剁不服、十萬天兵難擋的孫悟空，每逢遇到觀音菩薩祥雲降臨，第一反應永遠是<strong>「倒身下拜、慌忙施禮、躬身稱弟子」</strong>。大聖的桀驁不馴在菩薩面前蕩然無存，那是源自絕對力量與位階的天然敬畏。</li>
+        <li><strong>騰雲駕霧與造化神通</strong>：菩薩騰祥雲周遊四海，頃刻遍涉十方世界；淨瓶甘露輕輕一灑，能讓被大聖連根拔起、徹底乾枯的三界靈根五莊觀人蔘果樹瞬間回春復活。其神通造化，早已超脫三界物質極限。</li>
+    </ul>
 
-<div class="divider">
-    <svg viewBox="0 0 200 20">
-        <text x="0" y="15" fill="#ff4c4c" font-size="16">&#x1F987; &#x271D; &#x1F339;</text>
-    </svg>
-</div>
+    <h2 id="guanyin-vs-unclenine">七、維度斷層對比：觀音菩薩 vs 九叔的實力雷達分析</h2>
+    <p>將港片中的靈魂代表<strong>九叔</strong>與神話中的<strong>觀音菩薩</strong>放在同一個天秤上，便能直觀理解為何電影永遠無法請出菩薩降臨：</p>
+    <ul>
+        <li>
+            <strong>九叔（凡人極限）</strong>：依賴血肉軀體搏殺，體力會枯竭、受傷會中屍毒。其近戰打擊力受限於人體力學極限，揮拳擊打鋼鐵跳殭時甚至會因反作用力導致指骨劇痛；戰鬥主要依賴桃木劍法、步罡踏斗與符咒道具在生死邊緣極限智取。
+        </li>
+        <li>
+            <strong>觀音菩薩（全維度六邊形神聖降維）</strong>：
+            許多人誤以為文相神佛缺乏「肉搏能力」，但在物理力學面前，<strong>「能單手托起一海之水」代表其肢體能承受數十億噸級的靜態載重</strong>。若將這種量級的動能轉換為近身打擊，觀音隨手揮出一掌的衝擊波便足以擊穿地表板塊，根本無須擺出架勢與妖怪見招拆招。加之降伏金毛犼的位階威壓與「死的去，活的住」之範圍即死因果律，若菩薩現身義莊，方圓百里妖魔在零點一秒內便被徹底清空，電影在開場三分鐘就得直接打出「全劇終」。
+        </li>
+    </ul>
 
-<h2 id="movie">電影裡的殭屍等級分析</h2>
-<p>在以 80、90 年代香港經典靈幻電影為代表的影像作品中，導演與編劇極為克制地將殭屍的戰鬥力錨定在「普通凡人借助道術法寶尚可抗衡」的區間。大部分殭屍處於跳殭以上、飛殭未滿的過渡期——擁有銅皮鐵骨、怪力拔樹、指甲劇毒等近身殺傷力，但仍嚴格受制於五行物理規則（懼怕陽光、火燒、墨斗線封鎖、符咒封印）。這使得凡人道士的武術功底、陣法排布與應變智慧成為致勝關鍵，也賦予了電影濃厚的懸疑與冒險色彩。</p>
+    <div class="device-hint-box">
+        <p style="margin:0;"><strong>📱 行動裝置閱讀提示：</strong><br>
+            為確保下方「實力維度斷層」各項數據維持最佳的空間對比與響應式清晰度，本站保留了圖表自適應縮放機制。若您目前使用手機垂直螢幕瀏覽，此圖表兩側之文字標籤可能因螢幕寬度限制而略有遮蔽。<strong>建議您將手機橫向旋轉瀏覽，或在桌面端視窗下查閱完整維度說明。</strong></p>
+    </div>
 
-<h2 id="why-low">為什麼大部分殭屍電影裡的殭屍等級普遍不高？</h2>
-<p>在古典神話或玄幻文學中，殭屍若修煉至「魃」乃至「犼」的境界，已具備翻江倒海、焚山滅國的恐怖威能，其破壞力堪比神魔級的賽亞人。然而在以林正英系列為標竿的經典電影中，反派反覆維持在低階跳殭或毛殭的水平，這背後蘊含了四個深層的影視創作維度：</p>
+    <div class="chart-container">
+        <canvas id="GuanyinVsUncleNineChart"></canvas>
+    </div>
 
-<h3>一、 類型電影的核心：功夫喜劇與肉搏武打美學（Action & Choreography）</h3>
-<p>80 年代香港靈幻片的核心基因是「洪家班武打」與「民俗恐怖喜劇」。電影最精彩的段落永遠是近身短兵相接——殭屍手刀揮劈、橫掃千軍，九叔與徒弟們翻滾騰挪、踩踏棺木借力打力。若將殭屍設定為動輒施展天火、意念控物、毀滅城鎮的「魃」或「犼」，純肉搏的武打空間將被徹底消滅，精妙的功夫動作編排也就毫無立足之地。</p>
+    <h2 id="visual">八、殭屍能力可視化</h2>
+    <p>下圖呈現跳殭、飛殭、魃、犼在力量、速度、飛行能力、元素攻擊、特殊技能的綜合雷達比較：</p>
+    <div class="chart-container">
+        <canvas id="Jiangshi_Chart" width="400" height="400"></canvas>
+    </div>
 
-<h3>二、 茅山道術的「機制相剋」大於「數值碾壓」</h3>
-<p>香港殭屍電影最引人入勝之處，在於<strong>「萬物相生相剋」的規則解題樂趣</strong>，而非單純的戰力數值比拼：
-<ul>
-    <li><strong>屏息閉氣</strong>：殭屍看不見人影，全靠嗅聞生人呼吸，由此衍生出無數屏息逃命的極限張力與喜劇笑料。</li>
-    <li><strong>民俗道具的物理反制</strong>：糯米拔除屍毒、黑狗血破陰煞、桃木劍克邪骨、硃砂墨斗拉網困屍。</li>
-</ul>
-這些相剋機制只對低中階殭屍有效；若面對能夠吞龍食佛、神佛難阻的太古神犼，凡間道術與法寶全數失效，觀眾體驗到的解題與智取快感也隨之化為烏有。</p>
+    <h2 id="conclusion">九、結語：神格化是神話的歸宿，凡人博弈才是電影的靈魂</h2>
+    <p>從清代筆記小說的鄉野異聞，到後世修仙網文無限膨脹的戰力天梯，殭屍被一步步賦予了「焚山煮海、吞龍食佛」的通天徹地之能。然而，當我們撥開「魃出赤地、犼鬥三龍」的洪荒光環，回望以林正英為代表的港產靈幻動作經典時，便會明白這類電影歷久彌新的真正秘密：<strong>它從不依賴不可名狀的神魔通膨，而是將危機精準收攏在一具具刀槍不入的低階跳殭身上。</strong></p>
+    <p>面對一具不懼痛覺、滿溢屍毒的鋼鐵活屍，凡人道士的體力會透支、桃木劍會斷裂、墨斗線會被拉扯崩壞，甚至連屏住呼吸都隨時面臨生理極限。正是這種「以凡人之軀、憑機關符籙在生死邊緣極限走位」的真實痛感與智取過程，才讓觀眾的心跳緊緊扣在銀幕之上。</p>
 
-<h3>三、 聚焦市井小民的人情冷暖與密閉空間敘事</h3>
-<p>跳殭的行兇動機通常非常純粹——「尋找直系血脈親屬吸血」（如任威勇追殺親生兒子任發與孫女任婷婷）。這種設定能將危機嚴格限制在鄉紳大宅、義莊、荒郊古廟等特定空間內，進一步放大保安隊長阿威的自私諂媚、徒弟文才與秋生的風流膽小，以及師徒患難見真情的溫暖。若升級為旱魃降世造成一省大旱或百里瘟疫，故事格局勢必被逼成朝廷大軍圍剿或仙人下凡救世的宏大史詩，進而徹底沖淡了香港市民最喜愛的市井人情味。</p>
+    <div class="device-hint-box">
+        <p style="margin:0;"><strong>🎬 靈幻動作片的終極美學：</strong><br>
+            若殭屍真成了「犼」，凡間便只剩天降神佛的單方面碾壓，功夫動作與民俗智巧將當場蕩然無存；<br>
+            <strong>唯有將怪物約束在跳殭的凡塵維度，九叔那柄沾著硃砂的桃木劍、師徒間手忙腳亂的市井人情，以及滿頭大汗的絕地反殺，才能在華語影壇熔鑄成無可替代的永恆經典。</strong></p>
+    </div>
 
-<h3>四、 當年特效技術（VFX）與製作成本的客觀邊界</h3>
-<p>在 1980 至 1990 年代 CGI 技術尚未普及的條件下，若要具象化飛殭在空中長期交戰或旱魃的毀滅天災，只能依賴鋼絲吊掛（威亞）與微縮模型。大量空中作業極易穿幫且成本高昂。因此，讓特技演員套上滿清官服、面塗油彩，以靈巧的肢體蹦跳展現非人怪力，輔以乾冰、爆破、火燒與化妝術，是當年性價比最高、視覺真實感最強的工業最優解。</p>
+    <ul id="messages"></ul>
 
-<h2 id="why-no-hou">為什麼犼不出現在電影</h2>
-<p>犼在古典神話中乃是觀音菩薩的坐騎，具備「飛天遁地、口吐真火、以龍腦為食」的天花板級神威。如果在一部殭屍片中引入犼，最終必然引發觀音菩薩或太上老君親臨降伏，這會直接導致整部電影崩塌：</p>
-<ul>
-    <li><strong>靈魂主角存在感蕩然無存</strong>：茅山道士、懵懂徒弟、自私保安隊長等接地氣的經典形象在神威面前宛如螻蟻，主角的所有掙扎與努力都顯得多餘。</li>
-    <li><strong>戲劇懸念徹底歸零</strong>：凡人肉身與神獸相差萬仞，戰力失衡使得博弈過程失去懸念，觀眾無法獲得「以凡人之軀智取妖邪」的情感代入。</li>
-    <li><strong>人情敘事與幽默感失焦</strong>：全片的注意力會被吸入宏大的神佛交戰中，日常師徒拌嘴、鄉野情愫與小人物鬧劇全數被邊緣化。</li>
-    <li><strong>類型劇變為神魔志怪片</strong>：電影氛圍將從緊張刺激、笑料百出的民俗冒險，徹底變異為《西遊記》或《封神榜》式的神話大戰。</li>
-</ul>
-<p>因此，無論從劇作節奏、角色分配或類型設定來看，犼都是絕不可能也不應該出現在傳統殭屍電影中的超規格存在。</p>
+    <div id="social-share">
+        <a id="fb-share" href="#" target="_blank">分享到 Facebook</a>
+        <span> | </span>
+        <a id="line-share" href="#" target="_blank">分享到 Line</a>
+        <span> | </span>
+        <a id="twitter-share" href="#" target="_blank">分享到 X</a>
+    </div>
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/WOpuW8RHS4w?si=ekbWtWsoN_PY_9bZ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<iframe width="560" height="315" src="https://www.youtube.com/embed/UDyu_uhgfg4?si=OaB2MZWfur6bu2EV" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <footer>
+        作者：<a class="the_author_of_the_web" href="https://www.facebook.com/profile.php?id=100056441813114&locale=zh_TW" target="_blank">周彥廷</a>
+        <br>創作日期：西元二零二五年十一月二十一日<br><br>
+        <img style="border:none; border-radius: 6px; max-width: 240px;" src="480441080_1068843481673702_1005064756165328686_n.jpg" alt="自拍">
+        <p>所有頁面均來自同一 GitHub Pages 專案</p>
+        <p>&copy; 2025 - 2026 文章探討 | 結合奇幻設定與生物學、哲學知識</p>
+    </footer>
 
-<div class="divider">
-    <svg viewBox="0 0 200 20">
-        <text x="0" y="15" fill="#ff4c4c" font-size="16">&#x1F987; &#x271D; &#x1F339;</text>
-    </svg>
-</div>
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous"
+            src="https://connect.facebook.net/zh_TW/sdk.js#xfbml=1&version=v17.0" nonce="yourNonce">
+    </script>
 
-<h2 id="guanyin-power">神聖天花板：《西遊記》中的觀音菩薩神威與大聖俯首</h2>
-<p>在古典文學名著《西遊記》的原著描寫中，觀音菩薩絕非弱不禁風的文相神仙，而是兼具<strong>「移山倒海的物理怪力」與「因果律絕對鎮壓」</strong>的至高神魔天花板：</p>
-<ul>
-    <li><strong>驚世神力：一海之重輕鬆托起</strong>：在第四十二回收服紅孩兒時，觀音菩薩將羊脂玉淨瓶投入南洋大海，借來整整一海之水滿貯瓶中。當大聖上前去拿淨瓶時，使盡九牛二虎之力「如同蜻蜓撼石柱，莫想弄動半毫」；而觀音菩薩走上前，伸出玉手<strong>「輕輕一把托起」</strong>。能單手舉起重逾萬鈞金箍棒、背負須彌泰山的齊天大聖，在菩薩純粹的托海神力面前徹底被力量碾壓。</li>
-    <li><strong>因果律範圍即死：通天河竹籃收妖的恐怖威壓</strong>：在第四十九回收服靈感大王時，菩薩未及梳妝、赤著雙足提著紫竹籃急赴通天河。菩薩將籃子拋入河中，口中念動真言咒語道：<strong>「死的去，活的住！死的去，活的住！」</strong>念了七遍提起籃子，不僅收回了金魚精，<strong>整條八百里通天河裡所有未成氣候的大小水族精怪，在瞬間全部肉爛皮脫、徹底暴斃死絕，浮屍漂滿河面！</strong>這種言出法隨、眨眼間抹殺八百里水域生靈的「範圍即死因果律」，展現了神魔維度對凡間生靈的絕對降維打擊。</li>
-    <li><strong>傲視三界的齊天大聖甘心低頭</strong>：大鬧天宮時刀劈斧剁不服、十萬天兵難擋的孫悟空，每逢遇到觀音菩薩祥雲降臨，第一反應永遠是<strong>「倒身下拜、慌忙施禮、躬身稱弟子」</strong>。大聖的桀驁不馴在菩薩面前蕩然無存，那是源自絕對力量與位階的天然敬畏。</li>
-    <li><strong>騰雲駕霧與造化神通</strong>：菩薩騰祥雲周遊四海，頃刻遍涉十方世界；淨瓶甘露輕輕一灑，能讓被大聖連根拔起、徹底乾枯的三界靈根五莊觀人蔘果樹瞬間回春復活。其神通造化，早已超脫三界物質極限。</li>
-</ul>
-
-<h2 id="guanyin-vs-unclenine">維度斷層對比：觀音菩薩 vs 九叔的實力雷達分析</h2>
-<p>
-    將港片中的靈魂代表<strong>九叔</strong>與神話中的<strong>觀音菩薩</strong>放在同一個天秤上，便能直觀理解為何電影永遠無法請出菩薩降臨：
-</p>
-<ul>
-    <li>
-        <strong>九叔（凡人極限）</strong>：依賴血肉軀體搏殺，體力會枯竭、受傷會中屍毒。其近戰打擊力受限於人體力學極限，揮拳擊打鋼鐵跳殭時甚至會因反作用力導致指骨劇痛；戰鬥主要依賴桃木劍法、步罡踏斗與符咒道具在生死邊緣極限智取。
-    </li>
-    <li>
-        <strong>觀音菩薩（全維度六邊形神聖降維）</strong>：
-        許多人誤以為文相神佛缺乏「肉搏能力」，但在物理力學面前，<strong>「能單手托起一海之水」代表其肢體能承受數十億噸級的靜態載重</strong>。若將這種量級的動能轉換為近身打擊，觀音隨手揮出一掌的衝擊波便足以擊穿地表板塊，根本無須擺出架勢與妖怪見招拆招。加之降伏金毛犼的位階威壓與「死的去，活的住」之範圍即死因果律，若菩薩現身義莊，方圓百里妖魔在零點一秒內便被徹底清空，電影在開場三分鐘就得直接打出「全劇終」。
-    </li>
-</ul>
-
-<div class="device-hint-box">
-    <p><strong>📱 行動裝置閱讀提示：</strong><br>
-        為確保下方「實力維度斷層」各項數據維持最佳的空間對比與響應式清晰度，本站保留了圖表自適應縮放機制。若您目前使用手機垂直螢幕瀏覽，此圖表兩側之文字標籤可能因螢幕寬度限制而略有遮蔽。<strong>建議您將手機橫向旋轉瀏覽，或在桌面端視窗下查閱完整維度說明。</strong></p>
-</div>
-
-<div class="chart-container">
-    <canvas id="GuanyinVsUncleNineChart"></canvas>
+    <div class="fb-comments"
+         data-href="https://chrischou19990904.github.io/harp_app_introduction"
+         data-width="100%"
+         data-numposts="5">
+    </div>
 </div>
 
 <script>
+    // 分享連結
+    var currentUrl = window.location.href;
+    document.getElementById("fb-share").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(currentUrl);
+    document.getElementById("line-share").href = "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(currentUrl);
+    document.getElementById("twitter-share").href = "https://twitter.com/intent/tweet?url=" + encodeURIComponent(currentUrl) + "&text=殭屍世界觀百科互動版";
+
+    // 第一張雷達圖：觀音 vs 九叔
     const ctx2 = document.getElementById('GuanyinVsUncleNineChart').getContext('2d');
     const chartData2 = {
-        // 利用陣列拆分兩行，寬度直接減半，徹底根治文字溢出被切問題
         labels: [
             ['絕對神力', '(單手托一海之水)'],
             ['位階威壓', '(大聖低頭俯首)'],
@@ -411,54 +556,25 @@
         options: {
             responsive: true,
             maintainAspectRatio: true,
-            layout: {
-                padding: {
-                    top: 15,
-                    bottom: 15,
-                    left: 25,
-                    right: 25
-                }
-            },
+            layout: { padding: { top: 15, bottom: 15, left: 25, right: 25 } },
             scales: {
                 r: {
                     suggestedMin: 0,
                     suggestedMax: 10,
-                    ticks: {
-                        stepSize: 2,
-                        display: true // 呈現軸線數字，讓讀者能更輕易理解數值差距
-                    },
-                    pointLabels: {
-                        font: {
-                            size: 11 // 調整字體大小，避免與頂點重疊
-                        }
-                    }
+                    ticks: { stepSize: 2, display: true },
+                    pointLabels: { font: { size: 11 } }
                 }
             },
             plugins: {
                 legend: {
                     position: 'top',
-                    labels: {
-                        boxWidth: 12,
-                        font: { size: 12 }
-                    }
+                    labels: { boxWidth: 12, font: { size: 12 } }
                 }
             }
         }
     });
-</script>
 
-<div class="divider">
-    <svg viewBox="0 0 200 20">
-        <text x="0" y="15" fill="#ff4c4c" font-size="16">&#x1F987; &#x271D; &#x1F339;</text>
-    </svg>
-</div>
-
-<h2 id="visual">殭屍能力可視化</h2>
-<p>下圖呈現跳殭、飛殭、魃、犼在力量、速度、飛行能力、元素攻擊、特殊技能的綜合雷達比較：</p>
-<div class="chart-container">
-    <canvas id="Jiangshi_Chart" width="400" height="400"></canvas>
-</div>
-<script>
+    // 第二張雷達圖：四階殭屍戰力比較
     const ctx = document.getElementById('Jiangshi_Chart').getContext('2d');
     const data = {
         labels: ['力量', '速度', '飛行能力', '元素攻擊', '特殊技能'],
@@ -490,20 +606,18 @@
                 borderColor: 'rgba(102,204,255,1)',
                 backgroundColor: 'rgba(102,204,255,0.2)',
                 fill: true
-            },
+            }
         ]
     };
 
-    const config = {
+    new Chart(ctx, {
         type: 'radar',
         data: data,
         options: {
             scales: { r: { suggestedMin: 0, suggestedMax: 10 } },
             plugins: { legend: { position: 'top' } }
         }
-    };
-
-    new Chart(ctx, config);
+    });
 
     // 主題切換按鈕事件
     const btn = document.getElementById('themeToggle');
@@ -511,62 +625,5 @@
         document.body.classList.toggle('light');
     });
 </script>
-<div class="divider">
-    <svg viewBox="0 0 200 20">
-        <text x="0" y="15" fill="#ff4c4c" font-size="16">&#x1F987; &#x271D; &#x1F339;</text>
-    </svg>
-</div>
-
-<h2 id="conclusion">結語：神格化是神話的歸宿，凡人博弈才是電影的靈魂</h2>
-<p>
-    從清代筆記小說的鄉野異聞，到後世修仙網文無限膨脹的戰力天梯，殭屍被一步步賦予了「焚山煮海、吞龍食佛」的通天徹地之能。然而，當我們撥開「魃出赤地、犼鬥三龍」的洪荒光環，回望以林正英為代表的港產靈幻動作經典時，便會明白這類電影歷久彌新的真正秘密：<strong>它從不依賴不可名狀的神魔通膨，而是將危機精準收攏在一具具刀槍不入的低階跳殭身上。</strong>
-</p>
-<p>
-    面對一具不懼痛覺、滿溢屍毒的鋼鐵活屍，凡人道士的體力會透支、桃木劍會斷裂、墨斗線會被拉扯崩壞，甚至連屏住呼吸都隨時面臨生理極限。正是這種「以凡人之軀、憑機關符籙在生死邊緣極限走位」的真實痛感與智取過程，才讓觀眾的心跳緊緊扣在銀幕之上。
-</p>
-
-<div class="device-hint-box">
-    <p><strong>🎬 靈幻動作片的終極美學：</strong><br>
-        若殭屍真成了「犼」，凡間便只剩天降神佛的單方面碾壓，功夫動作與民俗智巧將當場蕩然無存；<br>
-        <strong>唯有將怪物約束在跳殭的凡塵維度，九叔那柄沾著硃砂的桃木劍、師徒間手忙腳亂的市井人情，以及滿頭大汗的絕地反殺，才能在華語影壇熔鑄成無可替代的永恆經典。</strong></p>
-</div>
-<ul id="messages"></ul>
-
-<div id="social-share" style="margin-top: 20px;">
-    <a id="fb-share" href="#" target="_blank" style="color: #4267B2; font-weight: bold;">分享到 Facebook</a>
-    <span> | </span>
-    <a id="line-share" href="#" target="_blank" style="color: #00C300; font-weight: bold;">分享到 Line</a>
-    <span> | </span>
-    <a id="twitter-share" href="#" target="_blank" style="color: #1DA1F2; font-weight: bold;">分享到 X</a>
-</div>
-<script>
-    var currentUrl = window.location.href;
-    document.getElementById("fb-share").href =
-        "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(currentUrl);
-    document.getElementById("line-share").href =
-        "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(currentUrl);
-    document.getElementById("twitter-share").href =
-        "https://twitter.com/intent/tweet?url=" + encodeURIComponent(currentUrl) + "&text=殭屍世界觀百科互動版";
-</script>
-
-<footer style="text-align: center; background-color: purple; color:yellow; font-size: 50px">
-    作者：<a class="the_author_of_the_web" href="https://www.facebook.com/profile.php?id=100056441813114&locale=zh_TW" target="_blank" style="color:white">周彥廷</a>
-    <br>創作日期：西元二零二五年十一月二十一日<br>
-    <img style="border:none" src="480441080_1068843481673702_1005064756165328686_n.jpg" alt="自拍">
-    <br>
-</footer>
-<div id="fb-root"></div>
-<script async defer crossorigin="anonymous"
-        src="https://connect.facebook.net/zh_TW/sdk.js#xfbml=1&version=v17.0" nonce="yourNonce">
-</script>
-
-<div class="fb-comments"
-     data-href="https://chrischou19990904.github.io/harp_app_introduction"
-     data-width="100%"
-     data-numposts="5">
-</div>
-<footer style="font-size: 0.9em; text-align: center; margin-top: 2em; background-color: purple; color: yellow;">
-    所有頁面均來自同一 GitHub Pages 專案
-</footer>
 </body>
 </html>
