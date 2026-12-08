@@ -5,240 +5,375 @@
     <title>如果愛德華·庫倫生在台灣：他會被升旗、段考、模擬考、補習、強制性的體能測驗、基本學科能力測驗逼瘋嗎？</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
-        body {
-            font-family: "Noto Sans TC", sans-serif;
-            line-height: 1.85;
-            max-width: 880px;
-            margin: 40px auto;
-            padding: 0 20px;
-            background: #f8f9fa;
-            color: #2b2d42;
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --sub-card-bg: #252525;
+            --text-color: #e2e2e2;
+            --muted-text: #9e9e9e;
+            --accent-color: #b71c1c;
+            --accent-hover: #ef5350;
+            --gold-color: #ffb347;
+            --link-color: #64b5f6;
+            --link-hover: #90caf9;
+            --border-color: #333333;
         }
-        h1, h2 {
-            color: #6b0f1a;
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+            line-height: 1.85;
+            margin: 0;
+            padding: 20px;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        .container {
+            max-width: 880px;
+            margin: 25px auto;
+            background-color: var(--card-bg);
+            padding: 35px 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+            border: 1px solid var(--border-color);
+        }
+
+        h1 {
+            color: var(--accent-hover);
+            text-align: center;
+            font-size: 1.75rem;
+            line-height: 1.45;
+            margin-top: 0;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--accent-color);
             letter-spacing: 0.5px;
         }
-        h3 {
-            color: #8b1e2d;
+
+        h2 {
+            color: #ffffff;
+            border-left: 5px solid var(--accent-color);
+            border-top: 1px solid var(--border-color);
+            padding: 14px 0 6px 14px;
+            margin-top: 42px;
+            margin-bottom: 16px;
+            font-size: 1.38rem;
+            background: linear-gradient(90deg, rgba(183, 28, 28, 0.15) 0%, transparent 100%);
+            border-radius: 0 4px 4px 0;
         }
+
+        h3 {
+            color: var(--gold-color);
+            margin-top: 26px;
+            margin-bottom: 10px;
+            font-size: 1.15rem;
+            padding-left: 10px;
+            border-left: 3px solid var(--gold-color);
+        }
+
+        p {
+            margin-bottom: 1.2em;
+            text-align: justify;
+        }
+
+        ul, ol {
+            padding-left: 22px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
         blockquote {
-            color: #4a5568;
-            padding: 12px 18px;
-            border-left: 4px solid #6b0f1a;
-            background-color: #f1f3f5;
+            color: #f0d8d8;
+            padding: 14px 18px;
+            border-left: 5px solid var(--accent-hover);
+            background-color: #261818;
             font-style: italic;
             border-radius: 0 6px 6px 0;
             margin: 20px 0;
         }
+
         .section {
-            margin-bottom: 40px;
+            margin-bottom: 35px;
         }
+
+        .toc-box {
+            background-color: var(--sub-card-bg);
+            padding: 18px 22px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin: 25px 0;
+        }
+
+        .toc-box h2 {
+            margin-top: 0;
+            border-top: none;
+            background: none;
+            padding-top: 4px;
+        }
+
         .highlight {
-            background-color: #fde8e8;
-            color: #9b1c1c;
-            padding: 0.2em 0.4em;
+            background-color: rgba(183, 28, 28, 0.35);
+            color: #ffd54f;
+            padding: 0.15em 0.45em;
             border-radius: 4px;
             font-weight: bold;
         }
+
         table {
             width: 100%;
             border-collapse: collapse;
             margin-top: 20px;
-            background: #fff;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            background-color: #1a1a1a;
         }
+
         table, th, td {
-            border: 1px solid #d1d5db;
+            border: 1px solid var(--border-color);
         }
+
         th, td {
-            padding: 12px 10px;
+            padding: 12px 14px;
             text-align: left;
         }
+
         th {
-            background-color: #2d3748;
-            color: #ffffff;
+            background-color: #2c2c2c;
+            color: var(--accent-hover);
         }
+
+        /* 統一哥德暗色導覽列 */
         header {
-            background-color: #1e232a;
+            max-width: 880px;
+            margin: 0 auto 20px auto;
+            background-color: #262626;
             padding: 15px 20px;
             border-radius: 8px;
             color: #e5e9f0;
-            margin-bottom: 25px;
+            border: 1px solid var(--border-color);
+            border-bottom: 3px solid var(--accent-color);
         }
+
+        header ul {
+            margin: 0;
+            padding-left: 18px;
+        }
+
         a {
-            color: #8b1e2d;
+            color: var(--link-color);
             text-decoration: none;
             font-weight: 500;
         }
+
         a:hover {
             text-decoration: underline;
-            color: #5c0612;
+            color: var(--link-hover);
         }
-        a:visited {
-            color: #8b1e2d;
-            font-weight: 500;
-        }
+
         video, iframe, img {
             max-width: 100%;
             border-radius: 6px;
             box-sizing: border-box;
         }
-        .intro-box {
-            background-color: #242933;
-            color: #e5e9f0;
-            padding: 1.4em;
-            border-left: 5px solid #8b1e2d;
-            margin: 1.5em 0;
-            font-style: italic;
-            border-radius: 6px;
-            line-height: 1.9;
-        }
-        .additional_information {
-            background-color: #eef2f5;
-            border-left: 5px solid #4a6572;
-            padding: 15px 20px;
-            margin: 20px 0;
-            border-radius: 4px;
-        }
-        /* 隱藏折疊內容 - 完整保留 */
-        .collapsed-menu {
-            display: none;
-            padding-left: 20px;
-            list-style-type: decimal;
-            font-size: 14px;
-            line-height: 1.6;
+
+        .video-wrap {
+            margin: 14px 0;
         }
 
-        /* 折疊按鈕樣式 - 完整保留並提升質感 */
+        .intro-box {
+            background-color: #eee;
+            color: #1e1e1e;
+            padding: 1.1em 1.3em;
+            border-left: 5px solid #900;
+            margin: 1.5em 0;
+            font-style: italic;
+            border-radius: 0 4px 4px 0;
+            line-height: 1.85;
+        }
+
+        .additional_information {
+            background-color: #1a233a;
+            border-left: 4px solid #3f51b5;
+            padding: 16px 20px;
+            margin: 22px 0;
+            border-radius: 0 6px 6px 0;
+            color: #e6ecff;
+        }
+
+        .danger-box {
+            background-color: #2a1515;
+            border-left: 4px solid var(--accent-hover);
+            padding: 16px 20px;
+            margin: 25px 0;
+            border-radius: 0 6px 6px 0;
+            color: #f5dada;
+        }
+
+        .collapsed-menu {
+            display: none;
+            padding-left: 22px;
+            margin-top: 10px;
+            list-style-type: decimal;
+            font-size: 14.5px;
+            line-height: 1.8;
+        }
+
+        .collapsed-menu li {
+            border-bottom: 1px dashed #3a3a3a;
+            padding: 2px 0;
+        }
+
         .toggle-btn {
-            margin: 10px 0;
-            padding: 8px 15px;
-            background-color: #2d3748;
+            margin-left: 8px;
+            padding: 5px 12px;
+            background-color: var(--accent-color);
             color: #ffffff;
-            border: 1px solid #4a5568;
+            border: none;
             border-radius: 4px;
             cursor: pointer;
-            transition: background-color 0.2s;
+            font-size: 13.5px;
+            font-weight: bold;
+            transition: opacity 0.2s;
         }
 
         .toggle-btn:hover {
-            background-color: #4a5568;
+            opacity: 0.88;
         }
 
-        /* 強調本頁內容的字體 - 完整保留 */
         .guide {
             font-weight: bold;
-            color: #e0e6ed;
+            color: #ffffff;
         }
 
-        /* 社群分享樣式 - 完整保留 */
+        .ext-card {
+            background-color: #181818;
+            border: 1px solid #3a3a3a;
+            border-radius: 6px;
+            padding: 12px 14px;
+            flex: 1 1 calc(50% - 20px);
+            min-width: 280px;
+            box-sizing: border-box;
+        }
+
+        #social-share {
+            margin-top: 30px;
+            margin-bottom: 20px;
+            padding: 14px 18px;
+            background: var(--sub-card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+
         #social-share a {
             text-decoration: none;
             font-weight: bold;
         }
+
         #social-share a:hover {
             text-decoration: underline;
         }
+
         #social-share span {
-            margin: 0 5px;
-        }
-        #social-share a#fb-share {
-            color: #4267B2;
-        }
-        #social-share a#line-share {
-            color: #00C300;
-        }
-        #social-share a#twitter-share {
-            color: #1DA1F2;
+            margin: 0 6px;
+            color: var(--muted-text);
         }
 
-        /* 頁尾樣式整合 */
+        #social-share a#fb-share { color: #4267B2; }
+        #social-share a#line-share { color: #00C300; }
+        #social-share a#twitter-share { color: #1DA1F2; }
+
         footer {
             text-align: center;
-            background-color: #1a1c23;
-            color: #d1d5db;
-            padding: 30px 15px;
-            margin-top: 40px;
-            border-radius: 8px;
-            font-size: 1rem;
+            color: var(--muted-text);
+            padding: 25px 15px 10px 15px;
+            margin-top: 35px;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.95rem;
         }
+
         footer a.the_author_of_the_web {
-            color: #ffb703 !important;
+            color: #ffffff !important;
             font-weight: bold;
         }
+
         footer img {
-            margin-top: 15px;
-            max-width: 280px;
-            border-radius: 8px;
-            border: 2px solid rgba(255,255,255,0.2);
+            margin-top: 12px;
+            max-width: 220px;
+            border-radius: 6px;
         }
+
         @media (max-width: 767px) {
-            .video_special
-            {
+            body { padding: 10px; }
+            .container { padding: 20px 16px; }
+            .video_special {
                 width: 100%;
                 height: auto;
             }
+            img, video {
+                max-width: 100%;
+                height: auto !important;
+            }
+            table { font-size: 0.88em; }
         }
     </style>
 </head>
 <body>
-<div id="google-translate-box">
+<div id="google-translate-box" style="max-width: 880px; margin: 0 auto 10px auto;">
     <div id="google_translate_element"></div>
-    <!-- Google Translate 的自動翻譯功能 -->
     <script type="text/javascript">
         function googleTranslateElementInit() {
             new google.translate.TranslateElement({
-                pageLanguage: 'zh-TW',  // 頁面原語言
-                includedLanguages: 'en,es,fr,de,it,zh-CN,ja,ko,th,vi,my,id,ms,ar,he,ru,tg,uk,hi,tr,pt,nl,is,fi,sv,no,ro,kk,bo,mn,la,fil,tl,el',  // 支援的翻譯語言（可擴展）
+                pageLanguage: 'zh-TW',
+                includedLanguages: 'en,es,fr,de,it,zh-CN,ja,ko,th,vi,my,id,ms,ar,he,ru,tg,uk,hi,tr,pt,nl,is,fi,sv,no,ro,kk,bo,mn,la,fil,tl,el',
                 layout: google.translate.TranslateElement.InlineLayout.SIMPLE
             }, 'google_translate_element');
         }
     </script>
     <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-    <p>點擊上方的語言選單以切換語言</p>
+    <p style="font-size: 0.9em; color: var(--muted-text); margin: 4px 0;">點擊上方的語言選單以切換語言</p>
 </div>
+
 <header>
     <nav>
         <ul>
             <li><strong class="guide">本頁內容：</strong><br>
-                <a style="color: #90caf9;">如果愛德華·庫倫生在台灣：他會被升旗、段考、模擬考、補習、強制性的體能測驗、基本學科能力測驗逼瘋嗎？</a></li>
+                <span style="color: #e0e0e0;">如果愛德華·庫倫生在台灣：他會被升旗、段考、模擬考、補習、強制性的體能測驗、基本學科能力測驗逼瘋嗎？</span></li>
 
             <li><strong class="guide">其他文章連結：</strong>
                 <button class="toggle-btn" onclick="toggleMenu()">點擊展開其他文章</button>
                 <ol class="collapsed-menu">
-                    <li><a style="color: #90caf9;" href="index.html" target="_blank">中西不死生物比較：殭屍 vs 吸血鬼 vs 喪屍</a></li>
-                    <li><a style="color: #90caf9;" href="zombie_change.html" target="_blank">喪屍題材的演變：從巫毒魔幻、病毒科幻到真菌末日的深度文化解構</a></li>
-                    <li><a style="color: #90caf9;" href="europeanized_christianity_vs_original_christianity.html" target="_blank">基督教世界觀與吸血鬼敘事的解構：從原始近東、歐化哥德到天使缺席之謎</a></li>
-                    <li><a style="color: #90caf9;" href="vampire_origin_and_evolution.html" target="_blank">吸血鬼起源與文化演變分析：從民間惡靈、聖經二創到東亞文本重塑</a></li>
-                    <li><a style="color: #90caf9;" href="jiangshi_and_western_vampire.html" target="_blank">「殭屍」與「吸血鬼」：語境差異、文化誤會與港產影視的符號混種探討</a></li>
-                    <li><a style="color: #90caf9;" href="what_if_twilight__becomes_real.html" target="_blank">為什麼《暮光之城》的吸血鬼設定在現實中根本行不通：現代科技、官僚系統與醫學邏輯的全面崩潰</a></li>
-                    <li><a style="color: #90caf9;" href="bloopers_in_vampire_dramas.html" target="_blank">吸血鬼在影視劇中的穿幫鏡頭觀察：從牛頓力學、質量守恆到神經生物學的科學除錯</a></li>
-                    <li><a style="color: #90caf9;" href="key_characters_who_disappear.html" target="_blank">留白的力量：從菩提祖師到德古拉的轉變者，看故事中那些「消失的上層力量」</a></li>
-                    <li><a style="color: #90caf9;" href="critique_of_church_corruption_in_vampire_stories.html" target="_blank">當聖光與符咒成為審判之刃：從吸血鬼與殭屍敘事反思宗教權威、教條偏執與道德除錯</a></li>
-                    <li><a style="color: #90caf9;" href="aro_height.html" target="_blank">從三千歲吸血鬼的175公分到林正英電影的「東亞裔西方人」：考古學、影視工業與人種設定的魔幻落差</a></li>
-                    <li><a style="color: #90caf9;" href="england_and_vampire_culture.html" target="_blank">英國文學對吸血鬼文化的影響：從拜倫式貴族、維多利亞焦慮到羅馬公教神學對立</a></li>
-                    <li><a style="color: #90caf9;" href="level_of_jiangshi.html" target="_blank">殭屍的終極形態「犼」能吞龍滅佛，但為何經典殭屍電影中只出現低階跳殭？——殭屍世界觀百科與戰力雷達互動版</a></li>
-                    <li><a style="color: #90caf9;" href="height-converter.html" target="_blank">吸血鬼角色身高的單位轉換輔助閱讀</a></li>
-                    <li><a style="color: #90caf9;" href="vampires_have_bad_breath.html" target="_blank">永生的代價：從口腔微生物學、唾液生理學與跨作品設定剖析吸血鬼的口臭危機</a></li>
-                    <li><a style="color: #90caf9;" href="immortal_children_vs_hybrids.html" target="_blank">永生的生理枷鎖與倫理禁忌：從生物學與哲學剖析《暮光之城》的不朽孩童與半吸血鬼</a></li>
-                    <li><a style="color: #90caf9;" href="vtm_caine_vs_dracula.html" target="_blank">吸血鬼之避世潛藏的世界觀迷思：為什麼該隱與大天使永遠不能在遊戲中登場？兼論避世潛藏神話 vs 德古拉的商業吸金密碼</a></li>
-                    <li><a style="color: #90caf9;" href="glutinous_rice_vs_white_rice.html" target="_blank">糯米 vs 白米：從植物遺傳學、分子結構到《殭屍先生》「糯米克殭屍」的民俗與科學全解密</a></li>
-                    <li><a style="color: #90caf9;" href="four_ancestors_of_jiangshi_debunked.html" target="_blank">網路狂歡下的偽神話：從先秦古籍、《子不語》到香港影視，全面戳破「四大殭屍始祖」的當代謊言</a></li>
-                    <li><a style="color: #90caf9;" href="castlevania_vs_abraham_lincoln_capitalism.html" target="_blank">從瓦拉幾亞走廊到美利堅血汗莊園：透過《惡魔城》後期與《吸血鬼獵人：林肯總統》解構資本寄生、戰力降維與階級批判</a></li>
-                    <li><a style="color: #90caf9;" href="twilight_shapeshifters_vs_true_werewolves.html" target="_blank">被誤讀十餘年的「狼人」神話：從生態唯一性、沃爾圖里種族清洗到《暮光之城》被遺忘的「黑夜之子」考據</a></li>
-                    <li><a style="color: #90caf9;" href="power-scaling-and-commercial-narrative.html" target="_blank">等級森嚴與敘事張力：從血統/年資碾壓談「等級崩壞」對商業作品的致命傷</a></li>
-                    <li><a style="color: #90caf9;" href="forks_geography_and_twilight_economy.html" target="_blank">微氣候掩蔽與空間反差：從降雨物理、機場級微型尺度到《暮光之城》福克斯小鎮的符號經濟學</a></li>
-                    <li><a style="color: #90caf9;" href="vampire_mind_reading_and_neuroscience.html" target="_blank">神經認知科學除錯：從記憶動態重構、全體超憶症到《暮光之城》心靈讀取的硬體邏輯崩潰</a></li>
-                    <li><a style="color: #90caf9;" href="twilight_vs_my_date_with_a_vampire.html" target="_blank">【影評心得】把《暮光之城》與《我和殭屍有個約會》全系列看完後：為什麼比起港產神作，我反而更喜歡《暮光之城》</a></li>
-                    <li><a style="color: #90caf9;" href="unseen_details_in_twilight.html" target="_blank">被青春濾鏡掩蓋的暗夜編年史：為什麼《暮光之城》配角群的歷史厚度與權謀深度，遠遠碾壓愛德華與貝拉的主線愛情？</a></li>
-                    <li><a style="color: #90caf9;" href="caine_myth_debunked_anthropology.html" target="_blank">打破「該隱始祖論」的認知迷思：從歷史地理學、現代古人類學、體質人類學、分子遺傳學與無神論視角，拆穿西方吸血鬼敘事的「神學中心主義騙局」</a></li>
+                    <li><a href="index.html" target="_blank">中西不死生物比較：殭屍 vs 吸血鬼 vs 喪屍</a></li>
+                    <li><a href="zombie_change.html" target="_blank">喪屍題材的演變：從巫毒魔幻、病毒科幻到真菌末日的深度文化解構</a></li>
+                    <li><a href="europeanized_christianity_vs_original_christianity.html" target="_blank">基督教世界觀與吸血鬼敘事的解構：從原始近東、歐化哥德到天使缺席之謎</a></li>
+                    <li><a href="vampire_origin_and_evolution.html" target="_blank">吸血鬼起源與文化演變分析：從民間惡靈、聖經二創到東亞文本重塑</a></li>
+                    <li><a href="jiangshi_and_western_vampire.html" target="_blank">「殭屍」與「吸血鬼」：語境差異、文化誤會與港產影視的符號混種探討</a></li>
+                    <li><a href="what_if_twilight__becomes_real.html" target="_blank">為什麼《暮光之城》的吸血鬼設定在現實中根本行不通：現代科技、官僚系統與醫學邏輯的全面崩潰</a></li>
+                    <li><a href="bloopers_in_vampire_dramas.html" target="_blank">吸血鬼在影視劇中的穿幫鏡頭觀察：從牛頓力學、質量守恆到神經生物學的科學除錯</a></li>
+                    <li><a href="key_characters_who_disappear.html" target="_blank">留白的力量：從菩提祖師到德古拉的轉變者，看故事中那些「消失的上層力量」</a></li>
+                    <li><a href="critique_of_church_corruption_in_vampire_stories.html" target="_blank">當聖光與符咒成為審判之刃：從吸血鬼與殭屍敘事反思宗教權威、教條偏執與道德除錯</a></li>
+                    <li><a href="aro_height.html" target="_blank">從三千歲吸血鬼的175公分到林正英電影的「東亞裔西方人」：考古學、影視工業與人種設定的魔幻落差</a></li>
+                    <li><a href="england_and_vampire_culture.html" target="_blank">英國文學對吸血鬼文化的影響：從拜倫式貴族、維多利亞焦慮到羅馬公教神學對立</a></li>
+                    <li><a href="level_of_jiangshi.html" target="_blank">殭屍的終極形態「犼」能吞龍滅佛，但為何經典殭屍電影中只出現低階跳殭？——殭屍世界觀百科與戰力雷達互動版</a></li>
+                    <li><a href="height-converter.html" target="_blank">吸血鬼角色身高的單位轉換輔助閱讀</a></li>
+                    <li><a href="vampires_have_bad_breath.html" target="_blank">永生的代價：從口腔微生物學、唾液生理學與跨作品設定剖析吸血鬼的口臭危機</a></li>
+                    <li><a href="immortal_children_vs_hybrids.html" target="_blank">永生的生理枷鎖與倫理禁忌：從生物學與哲學剖析《暮光之城》的不朽孩童與半吸血鬼</a></li>
+                    <li><a href="vtm_caine_vs_dracula.html" target="_blank">吸血鬼之避世潛藏的世界觀迷思：為什麼該隱與大天使永遠不能在遊戲中登場？兼論避世潛藏神話 vs 德古拉的商業吸金密碼</a></li>
+                    <li><a href="glutinous_rice_vs_white_rice.html" target="_blank">糯米 vs 白米：從植物遺傳學、分子結構到《殭屍先生》「糯米克殭屍」的民俗與科學全解密</a></li>
+                    <li><a href="four_ancestors_of_jiangshi_debunked.html" target="_blank">網路狂歡下的偽神話：從先秦古籍、《子不語》到香港影視，全面戳破「四大殭屍始祖」的當代謊言</a></li>
+                    <li><a href="castlevania_vs_abraham_lincoln_capitalism.html" target="_blank">從瓦拉幾亞走廊到美利堅血汗莊園：透過《惡魔城》後期與《吸血鬼獵人：林肯總統》解構資本寄生、戰力降維與階級批判</a></li>
+                    <li><a href="twilight_shapeshifters_vs_true_werewolves.html" target="_blank">被誤讀十餘年的「狼人」神話：從生態唯一性、沃爾圖里種族清洗到《暮光之城》被遺忘的「黑夜之子」考據</a></li>
+                    <li><a href="power-scaling-and-commercial-narrative.html" target="_blank">等級森嚴與敘事張力：從血統/年資碾壓談「等級崩壞」對商業作品的致命傷</a></li>
+                    <li><a href="forks_geography_and_twilight_economy.html" target="_blank">微氣候掩蔽與空間反差：從降雨物理、機場級微型尺度到《暮光之城》福克斯小鎮的符號經濟學</a></li>
+                    <li><a href="vampire_mind_reading_and_neuroscience.html" target="_blank">神經認知科學除錯：從記憶動態重構、全體超憶症到《暮光之城》心靈讀取的硬體邏輯崩潰</a></li>
+                    <li><a href="twilight_vs_my_date_with_a_vampire.html" target="_blank">【影評心得】把《暮光之城》與《我和殭屍有個約會》全系列看完後：為什麼比起港產神作，我反而更喜歡《暮光之城》</a></li>
+                    <li><a href="unseen_details_in_twilight.html" target="_blank">被青春濾鏡掩蓋的暗夜編年史：為什麼《暮光之城》配角群的歷史厚度與權謀深度，遠遠碾壓愛德華與貝拉的主線愛情？</a></li>
+                    <li><a href="caine_myth_debunked_anthropology.html" target="_blank">打破「該隱始祖論」的認知迷思：從歷史地理學、現代古人類學、體質人類學、分子遺傳學與無神論視角，拆穿西方吸血鬼敘事的「神學中心主義騙局」</a></li>
                 </ol>
             </li>
         </ul>
     </nav>
 </header>
 <script>
-    // 切換顯示/隱藏文章列表
     function toggleMenu() {
         const menu = document.querySelector('.collapsed-menu');
         const button = document.querySelector('.toggle-btn');
@@ -253,347 +388,332 @@
     }
 </script>
 
-<h1>如果愛德華·庫倫生在台灣：他會被升旗、段考、模擬考、補習、強制性的體能測驗、基本學科能力測驗逼瘋嗎？</h1>
-<div class="intro-box"><em>本網頁的作者不僅是吸血鬼文化的熱衷愛好者，還是深度探討東西方吸血鬼與殭屍題材的專家。多年来，他接觸過大量的吸血鬼作品和殭屍電影，無論是西方經典如《德古拉》、《夜訪吸血鬼》、《刀鋒戰士》、《暮光之城》、《凡赫辛》、《吸血鬼獵人：林肯總統》、《Hotel Transylvania》，還是東方的代表作如《殭屍先生》、《殭屍叔叔》、《音樂殭屍》、《殭屍家族》、《殭屍道長》、《千年殭屍王》，他都在不斷比較與探索。這使他對吸血鬼這一文化象徵有了獨特的理解，並且能夠深入分析這些超自然生物在不同文化中的呈現方式和隱喻意涵。<br><br>
+<div class="container">
+    <h1>如果愛德華·庫倫生在台灣：他會被升旗、段考、模擬考、補習、強制性的體能測驗、基本學科能力測驗逼瘋嗎？</h1>
+    <div class="intro-box"><em>本網頁的作者不僅是吸血鬼文化的熱衷愛好者，還是深度探討東西方吸血鬼與殭屍題材的專家。多年來，他接觸過大量的吸血鬼作品和殭屍電影，無論是西方經典如《德古拉》、《夜訪吸血鬼》、《刀鋒戰士》、《暮光之城》、《凡赫辛》、《吸血鬼獵人：林肯總統》、《Hotel Transylvania》，還是東方的代表作如《殭屍先生》、《殭屍叔叔》、《音樂殭屍》、《殭屍家族》、《殭屍道長》、《千年殭屍王》，他都在不斷比較與探索。這使他對吸血鬼這一文化象徵有了獨特的理解，並且能夠深入分析這些超自然生物在不同文化中的呈現方式和隱喻意涵。<br><br>
 
-    作為一名前端開發者，作者運用自己的技術背景，將這些文化分析與比較呈現於網頁中。他並不滿足於單純的文字敘述，而是通過結合互動性強的網頁設計和創意排版，將這些吸血鬼與殭屍的知識以更直觀、趣味十足的方式呈現給讀者。他將這一前端作品部署到GitHub Pages，開設專案，將自己的文化研究和技術技能結合，讓更多人可以輕鬆地接觸到這些深入且富有思考的內容。</em></div>
+        作為一名前端開發者，作者運用自己的技術背景，將這些文化分析與比較呈現於網頁中。他並不滿足於單純的文字敘述，而是通過結合互動性強的網頁設計和創意排版，將這些吸血鬼與殭屍的知識以更直觀、趣味十足的方式呈現給讀者。他將這一前端作品部署到GitHub Pages，開設專案，將自己的文化研究和技術技能結合，讓更多人可以輕鬆地接觸到這些深入且富有思考的內容。</em></div>
 
-<div class="section">
-    <h2>目錄</h2>
-    <p>隨便點選下方一個主題便能快速跳到該主題的說明區</p>
-    <ul>
-        <li><a href="#introduction">前言：愛德華·庫倫在台灣的高中生活會是什麼樣子？</a></li>
-        <li><a href="#comparison-table">台灣 vs 美國：吸血鬼的校園適應對照表</a></li>
-        <li><a href="#education-system">台灣的升學制度：壓力超越吸血鬼壽命</a></li>
-        <li><a href="#mind-reading-hell">考場與讀心術的反噬：全班崩潰心聲的 40 核心分散式阻斷攻擊（DoS）</a></li>
-        <li><a href="#dress-code-and-sun">髮禁、服儀檢查與校慶曬太陽：吸血鬼的日常穿幫修羅場</a></li>
-        <li><a href="#edward_cullen_physical_ability">補充說明：愛德華的物理能力</a></li>
-        <li><a href="#physical-fitness-test">體適能測驗與運動會：暴露體能的危機時刻</a></li>
-        <li><a href="#school-monitoring">校園監控、抽血健檢與戶政系統：你跑不掉的現代紀錄</a></li>
-        <li><a href="#edward_cullen_mental_state">心理狀態：他是吸血鬼，不是台灣考生</a></li>
-        <li><a href="#conclusion">總結：吸血鬼也會被台灣教育體制打敗</a></li>
-        <li><a href="#extension">延伸閱讀：深入探索《暮光之城》的科學與體制除錯</a></li>
-    </ul>
-
-    <h2 id="introduction">前言：愛德華·庫倫在台灣的高中生活會是什麼樣子？</h2>
-    <p>和本網頁的作者一樣孰悉《暮光之城》的朋友們都知道愛德華·庫倫是個生理年齡永遠停留在17歲、氣質超凡且在陽光下會像水晶一樣閃閃發亮的吸血鬼。不過，如果他不是住在華盛頓州濕冷的福克斯小鎮，而是生活在<b>以應試教育為主且上課時數居東亞之冠的台灣</b>呢？他能在那種高壓、密集的高中環境中隱藏身份、正常生活嗎？</p>
-
-    <h2 id="comparison-table">台灣 vs 美國：吸血鬼的校園適應對照表</h2>
-    <table>
-        <thead>
-        <tr>
-            <th>情境</th>
-            <th>美國電影中的愛德華</th>
-            <th>台灣現實中的愛德華</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr>
-            <td>上學時間</td>
-            <td>早上8點上課，下午3點放學，有自由活動</td>
-            <td>早上7:30到校早自習，下午5點下課，晚上還要補習到9:30</td>
-        </tr>
-        <tr>
-            <td>升旗典禮與朝會</td>
-            <td>幾乎沒有，戶外活動不多，陰雨天即可出門</td>
-            <td><span class="highlight">每週強制全校戶外升旗</span>，頂著烈日曝曬，愛德華會在全校面前如巨型鑽石般閃閃發亮，身分直接曝光！</td>
-        </tr>
-        <tr>
-            <td>學校生活節奏</td>
-            <td>相對自由、有社交時間</td>
-            <td><span class="highlight">滿課＋第八節輔導＋週六補課＋模擬考不停輪替</span></td>
-        </tr>
-        <tr>
-            <td>身分偽裝與健康檢查</td>
-            <td>小鎮轉學生，名字與外貌不易追查</td>
-            <td>有健保卡、戶籍、學籍系統與<span class="highlight">全員抽血體檢</span>，針頭直接斷裂，資料極難偽造</td>
-        </tr>
-        <tr>
-            <td>體適能測驗</td>
-            <td>可選擇不參加或保持低調</td>
-            <td><span class="highlight">強制立定跳遠、仰臥起坐、800/1600米</span>，隨便一跳50公尺會嚇壞體育老師並被送去中研院研究</td>
-        </tr>
-        </tbody>
-    </table>
-    <br>
-    <div class="additional_information" style="border-left-color: #8b1e2d; background-color: #fff5f5; margin-top: 25px;">
-        <h3 style="color: #8b1e2d; margin-top: 0;">🎬 知名創作者「我是豪老師（拆書人）」精闢吐槽：校園最令人「倒彈」的三大劣質文化</h3>
-        <p>
-            經常針砭台灣教育體制與青年困境的知名網紅<strong>「我是豪老師」（粉專亦常以『拆書人』系列聞名）</strong>，曾一針見血地歸納出台灣中學最折磨學生的三大惡疾：<strong>「朝會升旗」</strong>、<strong>「超長在校時間（畸形工時）」</strong>與<strong>「校園合作社文化」</strong>。這三件事對台灣普通高中生而言是青春的集體陰影，但若套用在一個必須隱姓埋名的吸血鬼身上，每一項都是直擊要害的「滅頂之災」：
-        </p>
-        <video class="video_special" width="360" height="600" controls style="border: solid 3px #8b1e2d; border-radius: 6px; display: block; margin: 15px auto;">
-            <source src="學校的劣質文化.mp4" type="video/mp4">
-        </video>
+    <div class="toc-box">
+        <h2>目錄</h2>
+        <p style="margin: 0 0 8px 0;">隨便點選下方一個主題便能快速跳到該主題的說明區</p>
         <ul>
-            <li><strong>極刑一：晨會升旗（紫外線凌遲）：</strong>正如豪老師影片所痛批，全校學生被迫在烈日下一字排開罰站半小時，聽校長與教官發表千篇一律的冗長演說。對愛德華來說，這根本不是無聊，而是「鑽石折射皮膚當眾反光」的公開處刑現場。</li>
-            <li><strong>極刑二：全球第一的在校時數（精神乾涸）：</strong>台灣高中生每天清晨 7:30 坐到傍晚甚至晚自習，每日「工時」長達 10 到 14 小時。吸血鬼雖然生理上不需要睡眠，但整天被困在不通風的密閉教室內被迫接收全班的升學焦慮與頸動脈血香，精神遲早崩潰。</li>
-            <li><strong>極刑三：合作社的「熱情投餵社交」（假吃修羅場）：</strong>很多人以為合作社對不吃人類食物的吸血鬼毫無影響，但台灣高中的核心社交就是「下課衝合作社」！同學熱情塞給你一塊剛出爐的炸雞排或熱騰騰的福利社肉包：「愛德華這超頂，分你一口吃看看！」，吸血鬼體內根本沒有消化酵素，硬吞進去就像咽下一坨石膏，事後還得找藉口衝去廁所催吐，堪稱最高級別的社交災難。</li>
+            <li><a href="#introduction">前言：愛德華·庫倫在台灣的高中生活會是什麼樣子？</a></li>
+            <li><a href="#comparison-table">台灣 vs 美國：吸血鬼的校園適應對照表</a></li>
+            <li><a href="#education-system">台灣的升學制度：壓力超越吸血鬼壽命</a></li>
+            <li><a href="#mind-reading-hell">考場與讀心術的反噬：全班崩潰心聲的 40 核心分散式阻斷攻擊（DoS）</a></li>
+            <li><a href="#dress-code-and-sun">髮禁、服儀檢查與校慶曬太陽：吸血鬼的日常穿幫修羅場</a></li>
+            <li><a href="#edward_cullen_physical_ability">補充說明：愛德華的物理能力</a></li>
+            <li><a href="#physical-fitness-test">體適能測驗與運動會：暴露體能的危機時刻</a></li>
+            <li><a href="#school-monitoring">校園監控、抽血健檢與戶政系統：你跑不掉的現代紀錄</a></li>
+            <li><a href="#edward_cullen_mental_state">心理狀態：他是吸血鬼，不是台灣考生</a></li>
+            <li><a href="#conclusion">總結：吸血鬼也會被台灣教育體制打敗</a></li>
+            <li><a href="#extension">延伸閱讀：深入探索《暮光之城》的科學與體制除錯</a></li>
         </ul>
     </div>
-    <iframe loading="lazy" style="border:solid 10px red" width="560" height="315" src="https://www.youtube.com/embed/Ziz67-HpL0o?si=HDeah_UsjyrOBia5" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-    <br>
-    <iframe loading="lazy" style="border:solid 10px red" width="560" height="315" src="https://www.youtube.com/embed/MhnyyQR_-bE?si=4_cX4TC6WFdIoh4U" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</div>
 
-<div class="section">
-    <h2 id="education-system">台灣的升學制度：壓力超越吸血鬼壽命</h2>
-    <p>愛德華永遠17歲，在美國福克斯小鎮可以開著跑車悠閒過日子；但在台灣當高中生，永生只意味著<strong>「無止盡的重考與無限循環的段考地獄」</strong>。</p>
-    <ul>
-        <li>每天超過10節課，早上 7:30 考英文單字與隨堂卷，晚上還得留校晚自習或擠進南陽街補習班。</li>
-        <li>高一高二有段考、期中考、期末考、週考；高三更要面臨排山倒海的全國模擬考與學測複習。</li>
-        <li>在密閉悶熱的晚自習教室裡，幾十位同學的頸動脈劇烈跳動，散發著滾燙的血香，愛德華必須一邊抵抗嗜血本能，一邊面無表情地背誦古文三十篇與微積分。</li>
-    </ul>
-    <p>愛德華若生在這種教育環境中，可能會因為精神過度緊繃，開啟吸血鬼本能（直接把模擬考卷撕碎吞下去）。</p>
-</div>
+    <div class="section">
+        <h2 id="introduction">前言：愛德華·庫倫在台灣的高中生活會是什麼樣子？</h2>
+        <p>和本網頁的作者一樣熟悉《暮光之城》的朋友們都知道愛德華·庫倫是個生理年齡永遠停留在17歲、氣質超凡且在陽光下會像水晶一樣閃閃發亮的吸血鬼。不過，如果他不是住在華盛頓州濕冷的福克斯小鎮，而是生活在<b>以應試教育為主且上課時數居東亞之冠的台灣</b>呢？他能在那種高壓、密集的高中環境中隱藏身份、正常生活嗎？</p>
 
-<iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/bAjCaph8-KI?si=X6LzeL_wB7IR_VLp" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<br>
-<iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/jCjzvf_mUCk?si=DlweXEEJyaYSg_Y1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<br>
-<iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/uLL0Ji0G5q4?si=F-L8eJ6s0jQAIhqn" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<br>
-<iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/RMkTKpm1yGY?si=Y9KjHtUJSs8Duxle" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<br>
-<iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/_qiZAuBlhXs?si=vXbvYbf83vI1VQg7" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<br>
-<iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/EJheftc9txM?si=I0VbMRl-Owa87sD6" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <h2 id="comparison-table">台灣 vs 美國：吸血鬼的校園適應對照表</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>情境</th>
+                <th>美國電影中的愛德華</th>
+                <th>台灣現實中的愛德華</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>上學時間</td>
+                <td>早上8點上課，下午3點放學，有自由活動</td>
+                <td>早上7:30到校早自習，下午5點下課，晚上還要補習到9:30</td>
+            </tr>
+            <tr>
+                <td>升旗典禮與朝會</td>
+                <td>幾乎沒有，戶外活動不多，陰雨天即可出門</td>
+                <td><span class="highlight">每週強制全校戶外升旗</span>，頂著烈日曝曬，愛德華會在全校面前如巨型鑽石般閃閃發亮，身分直接曝光！</td>
+            </tr>
+            <tr>
+                <td>學校生活節奏</td>
+                <td>相對自由、有社交時間</td>
+                <td><span class="highlight">滿課＋第八節輔導＋週六補課＋模擬考不停輪替</span></td>
+            </tr>
+            <tr>
+                <td>身分偽裝與健康檢查</td>
+                <td>小鎮轉學生，名字與外貌不易追查</td>
+                <td>有健保卡、戶籍、學籍系統與<span class="highlight">全員抽血體檢</span>，針頭直接斷裂，資料極難偽造</td>
+            </tr>
+            <tr>
+                <td>體適能測驗</td>
+                <td>可選擇不參加或保持低調</td>
+                <td><span class="highlight">強制立定跳遠、仰臥起坐、800/1600米</span>，隨便一跳50公尺會嚇壞體育老師並被送去中研院研究</td>
+            </tr>
+            </tbody>
+        </table>
 
-<div class="section">
-    <h2 id="mind-reading-hell">考場與讀心術的反噬：全班崩潰心聲的 40 核心分散式阻斷攻擊（DoS）</h2>
-    <p>
-        在《暮光之城》原作中，愛德華的「心靈感應（Mind Reading）」是他洞悉敵友、無往不利的底牌；但在台灣的高壓大考（學測、分科測驗）考場中，這項特異功能將直接迎來硬體層面的全面死當：
-    </p>
-    <ul>
-        <li>
-            <strong>作弊機制徹底無效（信噪比崩潰）：</strong><br>
-            在分秒必爭的考場上，愛德華若試圖「讀取答案」，他接收到的根本不是清晰的代碼，而是雜亂無章的信號雜音——旁邊的考生在大腦裡瘋狂哀號<em>「完了這題模擬考沒看過」、「到底是選 B 還是選 C」、「剛才鐘聲響是第幾節」、「救命早餐的奶茶在肚子裡滾了」</em>。在信噪比（Signal-to-Noise Ratio）趨近於零的極度干擾下，讀心術不但無法提供任何解題支援，反而會把自身的運算線程徹底堵死。
-        </li>
-        <li>
-            <strong>學霸與學渣的雙重精神暴擊：</strong><br>
-            更致命的是高階思維的對沖——前排第一志願學霸腦中在以每秒數百字的速率高速演算、推翻解法、陷入邏輯焦慮；後排放棄治療的學生在大腦裡無意識地瘋狂循環洗腦流行歌。數十種截然相反的極端頻率在狹小封閉的冷氣教室裡形成劇烈的「共振噪聲」，避無可避。
-        </li>
-        <li>
-            <strong>超越沃爾圖里 Jane 的終極折磨：</strong><br>
-            沃爾圖里家族王牌護衛 Jane 的「幻術痛苦（Pain Illusion）」，本質上只是一對一的單點神經痛覺投影；但在台灣封閉考場內，40 名考生集體的生存焦慮、腎上腺素飆升、心跳過速與恐慌情緒，是在 80 分鐘內不間斷向愛德華發動的<strong>「40 核心分散式阻斷服務攻擊（Distributed Denial of Service, DDoS）」</strong>，其造成的精神污染與心理創傷，足以讓這位活了百年的冷石吸血鬼在打鐘交卷那一刻當場理智歸零、精神虛脫。
-        </li>
-    </ul>
-</div>
+        <div class="danger-box">
+            <h3 style="color: #ef5350; margin-top: 0; border-left-color: #ef5350;">🎬 知名創作者「我是豪老師（拆書人）」精闢吐槽：校園最令人「倒彈」的三大劣質文化</h3>
+            <p>
+                經常針砭台灣教育體制與青年困境的知名網紅<strong>「我是豪老師」（粉專亦常以『拆書人』系列聞名）</strong>，曾一針見血地歸納出台灣中學最折磨學生的三大惡疾：<strong>「朝會升旗」</strong>、<strong>「超長在校時間（畸形工時）」</strong>與<strong>「校園合作社文化」</strong>。這三件事對台灣普通高中生而言是青春的集體陰影，但若套用在一個必須隱姓埋名的吸血鬼身上，每一項都是直擊要害的「滅頂之災」：
+            </p>
+            <video class="video_special" width="360" height="600" controls style="border: solid 2px #ef5350; border-radius: 6px; display: block; margin: 15px auto;">
+                <source src="學校的劣質文化.mp4" type="video/mp4">
+            </video>
+            <ul>
+                <li><strong>極刑一：晨會升旗（紫外線凌遲）：</strong>正如豪老師影片所痛批，全校學生被迫在烈日下一字排開罰站半小時，聽校長與教官發表千篇一律的冗長演說。對愛德華來說，這根本不是無聊，而是「鑽石折射皮膚當眾反光」的公開處刑現場。</li>
+                <li><strong>極刑二：全球第一的在校時數（精神乾涸）：</strong>台灣高中生每天清晨 7:30 坐到傍晚甚至晚自習，每日「工時」長達 10 到 14 小時。吸血鬼雖然生理上不需要睡眠，但整天被困在不通風的密閉教室內被迫接收全班的升學焦慮與頸動脈血香，精神遲早崩潰。</li>
+                <li><strong>極刑三：合作社的「熱情投餵社交」（假吃修羅場）：</strong>很多人以為合作社對不吃人類食物的吸血鬼毫無影響，但台灣高中的核心社交就是「下課衝合作社」！同學熱情塞給你一塊剛出爐的炸雞排或熱騰騰的福利社肉包：「愛德華這超頂，分你一口吃看看！」，吸血鬼體內根本沒有消化酵素，硬吞進去就像咽下一坨石膏，事後還得找藉口衝去廁所催吐，堪稱最高級別的社交災難。</li>
+            </ul>
+        </div>
+        <div class="video-wrap"><iframe loading="lazy" style="border:solid 3px #8b0000;" width="560" height="315" src="https://www.youtube.com/embed/Ziz67-HpL0o?si=HDeah_UsjyrOBia5" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <div class="video-wrap"><iframe loading="lazy" style="border:solid 3px #8b0000;" width="560" height="315" src="https://www.youtube.com/embed/MhnyyQR_-bE?si=4_cX4TC6WFdIoh4U" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    </div>
 
-<div class="section">
-    <h2 id="dress-code-and-sun">髮禁、服儀檢查與校慶曬太陽：吸血鬼的日常穿幫修羅場</h2>
-    <p>除了應付升學考試，台灣學校特有的「集體生活管理」更是愛德華完全無法跨越的生理死穴：</p>
-    <ul>
-        <li><strong>校慶運動會的「全日強制曝曬」：</strong>在美國福克斯，只有陰雨天他才出現在校園；但在台灣學校的校慶運動會或園遊會，全校學生必須整天坐在毫無遮蔽物的操場看台與草地上曬太陽。愛德華只要一走進田徑場，皮膚立刻在強光下像千萬顆鑽石般瘋狂折射，全校師生瞬間被亮瞎，想低調都辦不到。</li>
-        <li><strong>大熱天穿冬季外套被記警告：</strong>為了遮擋反光皮膚，愛德華即使在攝氏 35 度的酷暑也必須穿著長袖制服與厚重外套。這在教官眼裡完全是「藐視換季規定」的違規行為，動不動就被教官攔下盤查：「同學，現在是夏天，你外套為什麼不脫掉？立正！拉鍊拉好！」教官伸手抓他衣領時，還會摸到他如花崗岩般堅硬且冰冷徹骨的皮膚。</li>
-        <li><strong>永遠無法改變的「石化髮型」：</strong>面對嚴格的髮禁規範，教官要求他「頭髮不能過眉、兩側要推高」。然而吸血鬼在轉化時身體已徹底石化，理髮剪刀剪上去只會被鈍化甚至崩斷；更慘的是，吸血鬼細胞不再分裂代謝，頭髮一旦剪壞就永遠長不回來了。</li>
-    </ul>
-    <blockquote>
-        「我能躲過沃爾圖里家族三千年的追捕，但我躲不過教官在校門口抓我服儀不整的那張紅單。」
-        ——愛德華·庫倫，朝會被罰站時的心聲
-    </blockquote>
-</div>
+    <div class="section">
+        <h2 id="education-system">台灣的升學制度：壓力超越吸血鬼壽命</h2>
+        <p>愛德華永遠17歲，在美國福克斯小鎮可以開著跑車悠閒過日子；但在台灣當高中生，永生只意味著<strong>「無止盡的重考與無限循環的段考地獄」</strong>。</p>
+        <ul>
+            <li>每天超過10節課，早上 7:30 考英文單字與隨堂卷，晚上還得留校晚自習或擠進南陽街補習班。</li>
+            <li>高一高二有段考、期中考、期末考、週考；高三更要面臨排山倒海的全國模擬考與學測複習。</li>
+            <li>在密閉悶熱的晚自習教室裡，幾十位同學的頸動脈劇烈跳動，散發著滾燙的血香，愛德華必須一邊抵抗嗜血本能，一邊面無表情地背誦古文三十篇與微積分。</li>
+        </ul>
+        <p>愛德華若生在這種教育環境中，可能會因為精神過度緊繃，開啟吸血鬼本能（直接把模擬考卷撕碎吞下去）。</p>
+    </div>
 
-<div class="section">
-    <h2 id="edward_cullen_physical_ability">補充說明：愛德華的物理能力</h2>
-    <p>在《暮光之城》中的一個著名場景，愛德華展示了他超凡的速度和力量。他能在幾乎一瞬間跑到貝拉面前，並單手擋下即將失控撞向她的汽車。這個場景其實能夠根據愛德華的速度來做推算。</p>
-    <p><strong>假設：</strong>愛德華的奔跑速度大約是每小時100公里，也就是每秒鐘大約跑27.8米，而失控汽車的速度大約是每小時50公里（約13.9米/秒）。當他看到汽車失控時，愛德華有足夠的時間在不到一秒鐘的時間內跑到貝拉面前，並擋下汽車。</p>
-    <p>這樣的能力展示了愛德華超凡的反應速度和力量，使他能在極短的時間內完成看似不可能的動作。這樣的速度與力量讓他在面對任何危險時都能游刃有餘，並迅速保護貝拉。</p>
-    <p>另外，愛德華還能在福克斯小鎮的茂密森林中，揹著貝拉輕鬆地跳躍樹與樹之間。在這裡，周圍的樹木大多是高大且堅固的針葉樹。以下是一些常見的樹種：</p>
-    <ul>
-        <li><strong>紅杉樹（Sequoia sempervirens）</strong>：高度可達70-100公尺，是最常見的高大樹種之一。</li>
-        <li><strong>道格拉斯冷杉（Pseudotsuga menziesii）</strong>：這種樹木高度通常在50-70公尺之間。</li>
-        <li><strong>西部黃杉（Western Hemlock）</strong>：另一種常見的高大樹木，平均高度大約為50-60公尺。</li>
-    </ul>
-    <p>這些樹木之間的間距通常大約是10-20公尺，具體取決於樹木的密度。</p>
-    <p>當愛德華揹著貝拉時，他能跳躍的距離顯然會受到限制，因為貝拉的體重會使他在跳躍時產生額外的負擔。然而，從他在電影中的神情和動作來看，愛德華完成這些高難度的跳躍時似乎毫不費力。因此，我們可以推測出他在沒有負重的情況下，若全力以赴跳躍，能輕鬆跳過<strong>80-100公尺</strong>的距離。</p>
-    <p>換句話說，愛德華的超凡體能使得他能夠輕鬆跨越這些樹木之間的間距，並且在無負重情況下的跳躍能力將讓他突破常人的極限，幾乎可以達到或超過100公尺的距離。</p>
-    <div style="max-width: 800px; margin: 0 auto; font-family: sans-serif;">
-        <video style="width: 100%; border: solid 2px grey; border-radius: 8px; display: block;" controls>
-            <source src="暮光之城.mp4" type="video/mp4">
-        </video>
-        <p style="margin-top: 12px; line-height: 1.8; color: #444; font-size: 0.95rem;">
-            ▲ 影片記錄了愛德華單手擋車的驚人爆發力，以及揹著貝拉在林間穿梭跳躍的唯美氛圍。背景音樂為作者本人<strong>鋼琴獨奏實錄</strong>改編之<a href="https://www.youtube.com/watch?v=yOkp6VOj_kY&list=PL6-k6WbnLsa0W9-Z6atbl2LHfG8DbcY2M&index=28" target="_blank" style="text-decoration: underline; color: #2c5282;">《戰鬥-通往勝利 G大調抒情版》</a>和<a href="https://www.youtube.com/watch?v=r0VjrpIGovs&list=PL6-k6WbnLsa3G4SSk1VvmN9v0jW2uvAxs&index=19" target="_blank" style="text-decoration: underline; color: #2c5282;">《幸せShaking Hands 分解和弦版》</a>，藉由純淨內斂的鋼琴旋律，完美襯托出非凡力量背後的深情守護。
+    <div class="video-wrap"><iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/bAjCaph8-KI?si=X6LzeL_wB7IR_VLp" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <div class="video-wrap"><iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/jCjzvf_mUCk?si=DlweXEEJyaYSg_Y1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <div class="video-wrap"><iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/uLL0Ji0G5q4?si=F-L8eJ6s0jQAIhqn" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <div class="video-wrap"><iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/RMkTKpm1yGY?si=Y9KjHtUJSs8Duxle" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <div class="video-wrap"><iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/_qiZAuBlhXs?si=vXbvYbf83vI1VQg7" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <div class="video-wrap"><iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/EJheftc9txM?si=I0VbMRl-Owa87sD6" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+
+    <div class="section">
+        <h2 id="mind-reading-hell">考場與讀心術的反噬：全班崩潰心聲的 40 核心分散式阻斷攻擊（DoS）</h2>
+        <p>
+            在《暮光之城》原作中，愛德華的「心靈感應（Mind Reading）」是他洞悉敵友、無往不利的底牌；但在台灣的高壓大考（學測、分科測驗）考場中，這項特異功能將直接迎來硬體層面的全面死當：
+        </p>
+        <ul>
+            <li>
+                <strong>作弊機制徹底無效（信噪比崩潰）：</strong><br>
+                在分秒必爭的考場上，愛德華若試圖「讀取答案」，他接收到的根本不是清晰的代碼，而是雜亂無章的信號雜音——旁邊的考生在大腦裡瘋狂哀號<em>「完了這題模擬考沒看過」、「到底是選 B 還是選 C」、「剛才鐘聲響是第幾節」、「救命早餐的奶茶在肚子裡滾了」</em>。在信噪比（Signal-to-Noise Ratio）趨近於零的極度干擾下，讀心術不但無法提供任何解題支援，反而會把自身的運算線程徹底堵死。
+            </li>
+            <li>
+                <strong>學霸與學渣的雙重精神暴擊：</strong><br>
+                更致命的是高階思維的對沖——前排第一志願學霸腦中在以每秒數百字的速率高速演算、推翻解法、陷入邏輯焦慮；後排放棄治療的學生在大腦裡無意識地瘋狂循環洗腦流行歌。數十種截然相反的極端頻率在狹小封閉的冷氣教室裡形成劇烈的「共振噪聲」，避無可避。
+            </li>
+            <li>
+                <strong>超越沃爾圖里 Jane 的終極折磨：</strong><br>
+                沃爾圖里家族王牌護衛 Jane 的「幻術痛苦（Pain Illusion）」，本質上只是一對一的單點神經痛覺投影；但在台灣封閉考場內，40 名考生集體的生存焦慮、腎上腺素飆升、心跳過速與恐慌情緒，是在 80 分鐘內不間斷向愛德華發動的<strong>「40 核心分散式阻斷服務攻擊（Distributed Denial of Service, DDoS）」</strong>，其造成的精神污染與心理創傷，足以讓這位活了百年的冷石吸血鬼在打鐘交卷那一刻當場理智歸零、精神虛脫。
+            </li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2 id="dress-code-and-sun">髮禁、服儀檢查與校慶曬太陽：吸血鬼的日常穿幫修羅場</h2>
+        <p>除了應付升學考試，台灣學校特有的「集體生活管理」更是愛德華完全無法跨越的生理死穴：</p>
+        <ul>
+            <li><strong>校慶運動會的「全日強制曝曬」：</strong>在美國福克斯，只有陰雨天他才出現在校園；但在台灣學校的校慶運動會或園遊會，全校學生必須整天坐在毫無遮蔽物的操場看台與草地上曬太陽。愛德華只要一走進田徑場，皮膚立刻在強光下像千萬顆鑽石般瘋狂折射，全校師生瞬間被亮瞎，想低調都辦不到。</li>
+            <li><strong>大熱天穿冬季外套被記警告：</strong>為了遮擋反光皮膚，愛德華即使在攝氏 35 度的酷暑也必須穿著長袖制服與厚重外套。這在教官眼裡完全是「藐視換季規定」的違規行為，動不動就被教官攔下盤查：「同學，現在是夏天，你外套為什麼不脫掉？立正！拉鍊拉好！」教官伸手抓他衣領時，還會摸到他如花崗岩般堅硬且冰冷徹骨的皮膚。</li>
+            <li><strong>永遠無法改變的「石化髮型」：</strong>面對嚴格的髮禁規範，教官要求他「頭髮不能過眉、兩側要推高」。然而吸血鬼在轉化時身體已徹底石化，理髮剪刀剪上去只會被鈍化甚至崩斷；更慘的是，吸血鬼細胞不再分裂代謝，頭髮一旦剪壞就永遠長不回來了。</li>
+        </ul>
+        <blockquote>
+            「我能躲過沃爾圖里家族三千年的追捕，但我躲不過教官在校門口抓我服儀不整的那張紅單。」
+            ——愛德華·庫倫，朝會被罰站時的心聲
+        </blockquote>
+    </div>
+
+    <div class="section">
+        <h2 id="edward_cullen_physical_ability">補充說明：愛德華的物理能力</h2>
+        <p>在《暮光之城》中的一個著名場景，愛德華展示了他超凡的速度和力量。他能在幾乎一瞬間跑到貝拉面前，並單手擋下即將失控撞向她的汽車。這個場景其實能夠根據愛德華的速度來做推算。</p>
+        <p><strong>假設：</strong>愛德華的奔跑速度大約是每小時100公里，也就是每秒鐘大約跑27.8米，而失控汽車的速度大約是每小時50公里（約13.9米/秒）。當他看到汽車失控時，愛德華有足夠的時間在不到一秒鐘的時間內跑到貝拉面前，並擋下汽車。</p>
+        <p>這樣的能力展示了愛德華超凡的反應速度和力量，使他能在極短的時間內完成看似不可能的動作。這樣的速度與力量讓他在面對任何危險時都能游刃有餘，並迅速保護貝拉。</p>
+        <p>另外，愛德華還能在福克斯小鎮的茂密森林中，揹著貝拉輕鬆地跳躍樹與樹之間。在這裡，周圍的樹木大多是高大且堅固的針葉樹。以下是一些常見的樹種：</p>
+        <ul>
+            <li><strong>紅杉樹（Sequoia sempervirens）</strong>：高度可達70-100公尺，是最常見的高大樹種之一。</li>
+            <li><strong>道格拉斯冷杉（Pseudotsuga menziesii）</strong>：這種樹木高度通常在50-70公尺之間。</li>
+            <li><strong>西部黃杉（Western Hemlock）</strong>：另一種常見的高大樹木，平均高度大約為50-60公尺。</li>
+        </ul>
+        <p>這些樹木之間的間距通常大約是10-20公尺，具體取決於樹木的密度。</p>
+        <p>當愛德華揹著貝拉時，他能跳躍的距離顯然會受到限制，因為貝拉的體重會使他在跳躍時產生額外的負擔。然而，從他在電影中的神情和動作來看，愛德華完成這些高難度的跳躍時似乎毫不費力。因此，我們可以推測出他在沒有負重的情況下，若全力以赴跳躍，能輕鬆跳過<strong>80-100公尺</strong>的距離。</p>
+        <p>換句話說，愛德華的超凡體能使得他能夠輕鬆跨越這些樹木之間的間距，並且在無負重情況下的跳躍能力將讓他突破常人的極限，幾乎可以達到或超過100公尺的距離。</p>
+        <div style="max-width: 800px; margin: 18px auto;">
+            <video style="width: 100%; border: solid 2px #444; border-radius: 8px; display: block;" controls>
+                <source src="暮光之城.mp4" type="video/mp4">
+            </video>
+            <p style="margin-top: 12px; line-height: 1.8; color: var(--muted-text); font-size: 0.95rem;">
+                ▲ 影片記錄了愛德華單手擋車的驚人爆發力，以及揹著貝拉在林間穿梭跳躍的唯美氛圍。背景音樂為作者本人<strong>鋼琴獨奏實錄</strong>改編之<a href="https://www.youtube.com/watch?v=yOkp6VOj_kY&list=PL6-k6WbnLsa0W9-Z6atbl2LHfG8DbcY2M&index=28" target="_blank" style="text-decoration: underline;">《戰鬥-通往勝利 G大調抒情版》</a>和<a href="https://www.youtube.com/watch?v=r0VjrpIGovs&list=PL6-k6WbnLsa3G4SSk1VvmN9v0jW2uvAxs&index=19" target="_blank" style="text-decoration: underline;">《幸せShaking Hands 分解和弦版》</a>，藉由純淨內斂的鋼琴旋律，完美襯托出非凡力量背後的深情守護。
+            </p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 id="physical-fitness-test">體適能測驗與運動會：暴露體能的危機時刻</h2>
+        <p>你說你立定跳遠的成績是 295 公分，立定跳高的成績是 45 公分，一百公尺的成績是 12 秒多（這些都是本網頁的作者讀高中時的體測成績）？恭喜，你都還是人類！愛德華可是能輕鬆跳過整座貨車和輕鬆趕上跑車的吸血鬼。</p>
+        <div class="additional_information">
+            <h3 style="color: var(--gold-color); margin-top: 0;">補充說明：作者的體適能水平</h3>
+            下方的影片和螢幕截圖為本網頁的作者讀大學時，和發小去見一位網名為美國隊長的網友的過程，當時他們在玩一個名叫復仇者聯盟的中二扮家家酒遊戲。影片內容是作者與美國隊長賽跑的過程，可以看到作者在賽跑中跑贏美國隊長；螢幕截圖的內容是作者替發小和美國隊長拍攝他們在英雄內戰後握手言和的一連串照片。<br><br>
+            <video style="border:solid 2px #ef5350;width:459px;height:891px" controls><source src="jiangshi_vs_captain_america.mov"></video>
+            <img loading="lazy" src="攝影.jpg" alt="" style="border:solid #ef5350 2px;width:459px;height:891px">
+            <br><br>
+            下方的插入影片的內容是作者讀大學時和朋友一起拍攝的立定跳遠影片以及其他專業人士的對比。從影片中的成績來看，作者上大學後比高中時期退步一點，但還是非常遠，否則也無法替他朋友帶來一萬一千六百個讚。<br><br>
+            <video style="border:solid 2px #64b5f6;width:486px;height:648px" controls><source src="jump.mp4"></video>
+            <br><br>
+            下方的四張插入圖片是作者中小學時期一連串的體育獎狀——高二的時候決賽當天腳痛所以才跑十三秒，但前一天的預賽確實是十二秒多。<br><br>
+            <img style="border:solid 2px #ef5350;width:379px;height:484px" loading="lazy" src="獎狀.jpg" alt="獎狀1" class="carousel-item">
+            <img style="border:solid 2px #ef5350;width:379px;height:484px" loading="lazy" src="獎狀2.jpg" alt="獎狀2" class="carousel-item">
+            <img style="border:solid 2px #ef5350;width:379px;height:484px" loading="lazy" src="獎狀3.jpg" alt="獎狀3" class="carousel-item">
+            <img style="border:solid 2px #ef5350;width:379px;height:484px" loading="lazy" src="獎狀4.jpg" alt="獎狀4" class="carousel-item">
+            <br><br>
+            然而，無論是奔跑還是跳遠，作者都被愛德華全方位輾壓。
+            <br><br>
+            註：二部影片的背景音樂分別為<a href="https://youtu.be/6j12Y9uuAcw?si=ARoWy20Oo9OnAzq1" target="_blank">《戰鬥-通往勝利》</a>、<a href="https://youtu.be/ClWywQe_knc?si=YO_51buyPnUa7pvM" target="_blank">《光的戰役》</a>，皆為作者製作影片時經常使用的旋律。
+        </div>
+        <p>要知道，在台灣：</p>
+        <ul>
+            <li>體適能測驗是每學年都要測的常規項目</li>
+            <li>運動會是全校矚目的大活動</li>
+        </ul>
+
+        <h3>為什麼愛德華連校慶運動會都不能碰？</h3>
+        <p>愛德華的肉體是經過石化淬鍊的掠食機器，他根本無法融入台灣高中的校運會，否則任何一個項目都會演變成特異功能目擊現場：</p>
+        <ul>
+            <li><strong>大隊接力最後一棒：</strong>愛德華全力奔跑的時速超過 100 公里（每秒 27.8 米）。當其他班級選手剛起跑，只見一陣狂風呼嘯而過，他花 3 秒多就瞬間越過終點線，操場跑道甚至被他蹬出碎石坑。全校師生只會看到一道模糊的殘影，裁判連碼表都按不下去。</li>
+            <li><strong>全校拔河錦標賽：</strong>他的力量能單手逼停一輛失控滑行的箱型車。在拔河比賽中，愛德華只要雙腳往地上一扎，整個人就如幾十噸的花崗岩地基般紋絲不動。對面一整班高三體育生使出吃奶的力氣連一公分都拉不動，最後愛德華稍微單手一扯，對面 20 個人瞬間集體狗吃屎撲倒在地，直接引發校園靈異事件傳聞。</li>
+            <li><strong>立定跳遠與跳高：</strong>常人體測跳兩米多已經很優秀，愛德華輕輕一墊腳就能跳過三層樓高、跨越半座操場。體育老師當場嚇到手抖，體適能成績單根本不知道怎麼登錄，隔天可能就被國訓中心與中研院特警車直接帶走做活體切片。</li>
+        </ul>
+        <p>因此，雖然愛德華的體能極其強大，但在台灣的運動會中，他的參賽將會是「作弊」的代名詞，根本不可能繼續下去！</p>
+    </div>
+
+    <div class="section">
+        <h2 id="school-monitoring">校園監控、抽血健檢與戶政系統：你跑不掉的現代紀錄</h2>
+        <p>在電影裡，愛德華只需要換名字、轉學、裝年輕，就能繼續在不同城市「重新開始」。但在台灣綿密的行政體系下，他幾乎寸步難行：</p>
+        <ul>
+            <li><strong>全員抽血體檢大穿幫：</strong>台灣高中新生入學必須進行全員健康檢查。當護理師拿著針頭往愛德華手臂扎下去時，針頭會當場被如花崗岩般的皮膚折斷；測量耳溫永遠顯示 0°C 或「低溫錯誤」；量脈搏完全測不到任何心跳，直接觸發醫療異常警報。</li>
+            <li><strong>數位學籍與戶政連線：</strong>學籍資料全國連線，健保卡、身分證字號與戶籍資料緊密綁定，要偽造未成年身分比登天還難。</li>
+            <li><strong>人際網絡過於密集：</strong>台灣地狹人稠，同學的阿嬤搞不好就是你八十年前在日治時期讀高校時的同班同學，一翻出泛黃的舊畢業紀念冊就能當場抓包你完全沒變老。</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2 id="edward_cullen_mental_state">心理狀態：他是吸血鬼，不是台灣考生</h2>
+        <p>《暮光之城》裡的愛德華已經夠陰鬱了。但若放在台灣學測與分科測驗的制度底下，他的心理狀態可能會變成這樣：</p>
+        <blockquote>
+            「我已經活了百年……面對過無數強敵與殺戮，但從沒經歷過段考前一週那麼令人崩潰的事。」
+            ——愛德華·庫倫，2025，台中一中考生
+        </blockquote>
+    </div>
+
+    <div class="section">
+        <h2 id="conclusion">總結：吸血鬼也會被台灣教育體制打敗</h2>
+        <p>愛德華在美國福克斯，只需要擔心不要咬到人、不被陽光照到、不讓貝拉發現自己沒有體溫。</p>
+        <p>但在台灣，這位活了百年的冷石貴族，要應付的卻是一整套無死角、高密度且令人窒息的「東亞升學與集體規訓機器」：</p>
+        <ul>
+            <li><strong>光學曝光修羅場：</strong>晨會升旗與全日曝曬的校慶運動會，只要踏入操場半步，全身皮膚立刻如千萬顆碎鑽般瘋狂折射，全校師生瞬間被閃瞎。</li>
+            <li><strong>精神硬體大死當：</strong>在長達 14 小時的在校時間與學測考場中，讀心術不但無法作弊，還會被迫承受 40 核心考生集體焦慮的「分散式阻斷攻擊（DDoS）」，理智直接歸零。</li>
+            <li><strong>校園社交與生理死穴：</strong>面對同學熱情硬塞的合作社炸雞排與肉包，吞下去如咽石膏還得找藉口衝去廁所催吐；教官抓服儀時，更會面臨理髮剪刀當場崩斷的「萬年石化髮型危機」。</li>
+            <li><strong>國家級行政天網：</strong>每學年針頭必定折斷的抽血健檢、永遠測不出讀數的體溫計，以及數位連線、走兩步就能遇到同鄉熟人的健保戶政防護網。</li>
+        </ul>
+        <p>
+            <strong>在美國，永生是優雅而孤高的浪漫傳奇；但在台灣，永生只意味著你永遠有寫不完的模擬考卷、補不完的習，以及每隔七十年就得重新考一次學測。在這裡，連高傲的吸血鬼都只能在晚自習崩潰發問：請問超自然生物到底能不能直接辦理永久休學？還是只能乖乖去南陽街報名重考班？</strong>
         </p>
     </div>
-</div>
 
-<div class="section">
-    <h2 id="physical-fitness-test">體適能測驗與運動會：暴露體能的危機時刻</h2>
-    <p>你說你立定跳遠的成績是 295 公分，立定跳高的成績是 45 公分，一百公尺的成績是 12 秒多（這些都是本網頁的作者讀高中時的體測成績）？恭喜，你都還是人類！愛德華可是能輕鬆跳過整座貨車和輕鬆趕上跑車的吸血鬼。</p>
-    <div class="additional_information">
-        <h3 style="color:blueviolet">補充說明：作者的體適能水平</h3>
-        下方的影片和螢幕截圖為本網頁的作者讀大學時，和發小去見一位網名為美國隊長的網友的過程，當時他們在玩一個名叫復仇者聯盟的中二扮家家酒遊戲。影片內容是作者與美國隊長賽跑的過程，可以看到作者在賽跑中跑贏美國隊長；螢幕截圖的內容是作者替發小和美國隊長拍攝他們在英雄內戰後握手言和的一連串照片。<br>
-        <video style="border:solid 2px red;width:459px;height:891px" controls><source src="jiangshi_vs_captain_america.mov"></video>
-        <img loading="lazy" src="攝影.jpg" alt="" style="border:solid red 2px;width:459px;height:891px">
-        <br><br>
-        下方的插入影片的內容是作者讀大學時和朋友一起拍攝的立定跳遠影片以及其他專業人士的對比。從影片中的成績來看，作者上大學後比高中時期退步一點，但還是非常遠，否則也無法替他朋友帶來一萬一千六百個讚。<br>
-        <video style="border:solid 2px blue;width:486px;height:648px" controls><source src="jump.mp4"></video>
-        <br><br>
-        下方的四張插入圖片是作者中小學時期一連串的體育獎狀——高二的時候決賽當天腳痛所以才跑十三秒，但前一天的預賽確實是十二秒多。<br>
-        <img style="border:solid 2px red;width:379px;height:484px" loading="lazy" src="獎狀.jpg" alt="獎狀1" class="carousel-item">
-        <img style="border:solid 2px red;width:379px;height:484px" loading="lazy" src="獎狀2.jpg" alt="獎狀2" class="carousel-item">
-        <img style="border:solid 2px red;width:379px;height:484px" loading="lazy" src="獎狀3.jpg" alt="獎狀3" class="carousel-item">
-        <img style="border:solid 2px red;width:379px;height:484px" loading="lazy" src="獎狀4.jpg" alt="獎狀4" class="carousel-item">
-        <br><br>
-        然而，無論是奔跑還是跳遠，作者都被愛德華全方位輾壓。
-        <br><br>
-        註：二部影片的背景音樂分別為<a href="https://youtu.be/6j12Y9uuAcw?si=ARoWy20Oo9OnAzq1" target="_blank">《戰鬥-通往勝利》</a>、<a href="https://youtu.be/ClWywQe_knc?si=YO_51buyPnUa7pvM" target="_blank">《光的戰役》</a>，皆為作者製作影片時經常使用的旋律。
+    <!-- 底部專屬導航與文章推薦卡片（2×3 六大專題工整對齊版） -->
+    <div id="extension" style="border-left: 4px solid var(--accent-color); background: var(--sub-card-bg); border: 1px dashed var(--accent-hover); padding: 20px; border-radius: 8px; margin: 30px 0; text-align: center;">
+        <h3 style="margin-top:0; color: var(--gold-color); border-left: none; padding-left: 0;">🧭 延伸閱讀：深入探索《暮光之城》的科學與體制除錯</h3>
+        <p style="font-size: 14px; margin-bottom: 15px; color: #cccccc; text-align: center;">
+            愛德華在台灣被體制逼瘋只是冰山一角。想了解吸血鬼在真實官僚系統、物理力學、微氣候地理與神經醫學下如何全面崩潰？請參考本專案的深度除錯系列：
+        </p>
+
+        <a href="javascript:void(0)" class="toggle-btn" onclick="openTopMenu()" style="display:inline-block; margin-bottom: 18px; text-decoration:none;">⬆️ 回到頂部展開其他完整的26篇文章列表</a>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; text-align: left;">
+            <div class="ext-card">
+                🏛️ <strong>現代官僚與體制崩潰：</strong><br>
+                <a href="what_if_twilight__becomes_real.html" target="_blank">為什麼《暮光之城》設定在現實中根本行不通：戶政、科技與醫學邏輯的全面崩潰</a>
+            </div>
+            <div class="ext-card">
+                🌧️ <strong>氣候庇護與小鎮經濟：</strong><br>
+                <a href="forks_geography_and_twilight_economy.html" target="_blank">微氣候掩蔽與空間反差：從降雨物理、機場級微型尺度到福克斯小鎮的符號經濟學</a>
+            </div>
+            <div class="ext-card">
+                📐 <strong>經典力學與質量守恆穿幫：</strong><br>
+                <a href="bloopers_in_vampire_dramas.html" target="_blank">吸血鬼在影視劇中的穿幫鏡頭觀察：從牛頓力學、質量守恆到神經生物學的科學除錯</a>
+            </div>
+            <div class="ext-card">
+                🧠 <strong>心靈讀取的硬體限制：</strong><br>
+                <a href="vampire_mind_reading_and_neuroscience.html" target="_blank">神經認知科學除錯：從記憶動態重構、全體超憶症到心靈讀取的硬體邏輯崩潰</a>
+            </div>
+            <div class="ext-card">
+                👶 <strong>永生發育枷鎖與倫理禁忌：</strong><br>
+                <a href="immortal_children_vs_hybrids.html" target="_blank">永生的生理枷鎖與倫理禁忌：從生物學與哲學剖析《暮光之城》的不朽孩童與半吸血鬼</a>
+            </div>
+            <div class="ext-card">
+                🐺 <strong>種族清洗與真狼人考據：</strong><br>
+                <a href="twilight_shapeshifters_vs_true_werewolves.html" target="_blank">被誤讀十餘年的「狼人」神話：從生態平衡、沃爾圖里種族清洗到被遺忘的「黑夜之子」</a>
+            </div>
+        </div>
     </div>
-    <p>要知道，在台灣：</p>
-    <ul>
-        <li>體適能測驗是每學年都要測的常規項目</li>
-        <li>運動會是全校矚目的大活動</li>
-    </ul>
 
-    <h3>為什麼愛德華連校慶運動會都不能碰？</h3>
-    <p>愛德華的肉體是經過石化淬鍊的掠食機器，他根本無法融入台灣高中的校運會，否則任何一個項目都會演變成特異功能目擊現場：</p>
-    <ul>
-        <li><strong>大隊接力最後一棒：</strong>愛德華全力奔跑的時速超過 100 公里（每秒 27.8 米）。當其他班級選手剛起跑，只見一陣狂風呼嘯而過，他花 3 秒多就瞬間越過終點線，操場跑道甚至被他蹬出碎石坑。全校師生只會看到一道模糊的殘影，裁判連碼表都按不下去。</li>
-        <li><strong>全校拔河錦標賽：</strong>他的力量能單手逼停一輛失控滑行的箱型車。在拔河比賽中，愛德華只要雙腳往地上一扎，整個人就如幾十噸的花崗岩地基般紋絲不動。對面一整班高三體育生使出吃奶的力氣連一公分都拉不動，最後愛德華稍微單手一扯，對面 20 個人瞬間集體狗吃屎撲倒在地，直接引發校園靈異事件傳聞。</li>
-        <li><strong>立定跳遠與跳高：</strong>常人體測跳兩米多已經很優秀，愛德華輕輕一墊腳就能跳過三層樓高、跨越半座操場。體育老師當場嚇到手抖，體適能成績單根本不知道怎麼登錄，隔天可能就被國訓中心與中研院特警車直接帶走做活體切片。</li>
-    </ul>
-    <p>因此，雖然愛德華的體能極其強大，但在台灣的運動會中，他的參賽將會是「作弊」的代名詞，根本不可能繼續下去！</p>
-</div>
-
-<div class="section">
-    <h2 id="school-monitoring">校園監控、抽血健檢與戶政系統：你跑不掉的現代紀錄</h2>
-    <p>在電影裡，愛德華只需要換名字、轉學、裝年輕，就能繼續在不同城市「重新開始」。但在台灣綿密的行政體系下，他幾乎寸步難行：</p>
-    <ul>
-        <li><strong>全員抽血體檢大穿幫：</strong>台灣高中新生入學必須進行全員健康檢查。當護理師拿著針頭往愛德華手臂扎下去時，針頭會當場被如花崗岩般的皮膚折斷；測量耳溫永遠顯示 0°C 或「低溫錯誤」；量脈搏完全測不到任何心跳，直接觸發醫療異常警報。</li>
-        <li><strong>數位學籍與戶政連線：</strong>學籍資料全國連線，健保卡、身分證字號與戶籍資料緊密綁定，要偽造未成年身分比登天還難。</li>
-        <li><strong>人際網絡過於密集：</strong>台灣地狹人稠，同學的阿嬤搞不好就是你八十年前在日治時期讀高校時的同班同學，一翻出泛黃的舊畢業紀念冊就能當場抓包你完全沒變老。</li>
-    </ul>
-</div>
-
-<div class="section">
-    <h2 id="edward_cullen_mental_state">心理狀態：他是吸血鬼，不是台灣考生</h2>
-    <p>《暮光之城》裡的愛德華已經夠陰鬱了。但若放在台灣學測與分科測驗的制度底下，他的心理狀態可能會變成這樣：</p>
-    <blockquote>
-        「我已經活了百年……面對過無數強敵與殺戮，但從沒經歷過段考前一週那麼令人崩潰的事。」
-        ——愛德華·庫倫，2025，台中一中考生
-    </blockquote>
-</div>
-
-<div class="section">
-    <h2 id="conclusion">總結：吸血鬼也會被台灣教育體制打敗</h2>
-    <p>愛德華在美國福克斯，只需要擔心不要咬到人、不被陽光照到、不讓貝拉發現自己沒有體溫。</p>
-    <p>但在台灣，這位活了百年的冷石貴族，要應付的卻是一整套無死角、高密度且令人窒息的「東亞升學與集體規訓機器」：</p>
-    <ul>
-        <li><strong>光學曝光修羅場：</strong>晨會升旗與全日曝曬的校慶運動會，只要踏入操場半步，全身皮膚立刻如千萬顆碎鑽般瘋狂折射，全校師生瞬間被閃瞎。</li>
-        <li><strong>精神硬體大死當：</strong>在長達 14 小時的在校時間與學測考場中，讀心術不但無法作弊，還會被迫承受 40 核心考生集體焦慮的「分散式阻斷攻擊（DDoS）」，理智直接歸零。</li>
-        <li><strong>校園社交與生理死穴：</strong>面對同學熱情硬塞的合作社炸雞排與肉包，吞下去如咽石膏還得找藉口衝去廁所催吐；教官抓服儀時，更會面臨理髮剪刀當場崩斷的「萬年石化髮型危機」。</li>
-        <li><strong>國家級行政天網：</strong>每學年針頭必定折斷的抽血健檢、永遠測不出讀數的體溫計，以及數位連線、走兩步就能遇到同鄉熟人的健保戶政防護網。</li>
-    </ul>
-    <p>
-        <strong>在美國，永生是優雅而孤高的浪漫傳奇；但在台灣，永生只意味著你永遠有寫不完的模擬考卷、補不完的習，以及每隔七十年就得重新考一次學測。在這裡，連高傲的吸血鬼都只能在晚自習崩潰發問：請問超自然生物到底能不能直接辦理永久休學？還是只能乖乖去南陽街報名重考班？</strong>
-    </p>
-</div>
-
-<!-- 底部專屬導航與文章推薦卡片（2×3 六大專題工整對齊版） -->
-<div id="extension" class="additional_information" style="border-left-color: #6b0f1a; background: #fffdfd; border: 2px dashed #6b0f1a; margin: 30px 0; text-align: center;">
-    <h3 style="margin-top:0; color:#6b0f1a;">🧭 延伸閱讀：深入探索《暮光之城》的科學與體制除錯</h3>
-    <p style="font-size: 14px; margin-bottom: 15px; color: #555;">
-        愛德華在台灣被體制逼瘋只是冰山一角。想了解吸血鬼在真實官僚系統、物理力學、微氣候地理與神經醫學下如何全面崩潰？請參考本專案的深度除錯系列：
-    </p>
-
-    <!-- 一鍵平滑滾動回頂部並展開選單 -->
-    <a href="javascript:void(0)" class="toggle-btn" onclick="openTopMenu()" style="display:inline-block; margin-bottom: 15px; text-decoration:none; background-color: #6b0f1a; border-color: #6b0f1a;">⬆️ 回到頂部展開其他完整的26篇文章列表</a>
-
-    <!-- 2×3 排列容器（桌機端每行兩張、共三行，手機端自動單欄堆疊） -->
-    <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; text-align: left;">
-
-        <!-- 第一行：體制現實與地理氣候（生存環境篇） -->
-        <div style="background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 12px 14px; flex: 1 1 calc(50% - 20px); min-width: 280px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-            🏛️ <strong>現代官僚與體制崩潰：</strong><br>
-            <a href="what_if_twilight__becomes_real.html" target="_blank">為什麼《暮光之城》設定在現實中根本行不通：戶政、科技與醫學邏輯的全面崩潰</a>
-        </div>
-        <div style="background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 12px 14px; flex: 1 1 calc(50% - 20px); min-width: 280px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-            🌧️ <strong>氣候庇護與小鎮經濟：</strong><br>
-            <a href="forks_geography_and_twilight_economy.html" target="_blank">微氣候掩蔽與空間反差：從降雨物理、機場級微型尺度到福克斯小鎮的符號經濟學</a>
-        </div>
-
-        <!-- 第二行：經典力學與神經科學（硬核科學篇） -->
-        <div style="background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 12px 14px; flex: 1 1 calc(50% - 20px); min-width: 280px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-            📐 <strong>經典力學與質量守恆穿幫：</strong><br>
-            <a href="bloopers_in_vampire_dramas.html" target="_blank">吸血鬼在影視劇中的穿幫鏡頭觀察：從牛頓力學、質量守恆到神經生物學的科學除錯</a>
-        </div>
-        <div style="background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 12px 14px; flex: 1 1 calc(50% - 20px); min-width: 280px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-            🧠 <strong>心靈讀取的硬體限制：</strong><br>
-            <a href="vampire_mind_reading_and_neuroscience.html" target="_blank">神經認知科學除錯：從記憶動態重構、全體超憶症到心靈讀取的硬體邏輯崩潰</a>
-        </div>
-
-        <!-- 第三行：生理枷鎖與同族種族清洗（生物哲學篇） -->
-        <div style="background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 12px 14px; flex: 1 1 calc(50% - 20px); min-width: 280px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-            👶 <strong>永生發育枷鎖與倫理禁忌：</strong><br>
-            <a href="immortal_children_vs_hybrids.html" target="_blank">永生的生理枷鎖與倫理禁忌：從生物學與哲學剖析《暮光之城》的不朽孩童與半吸血鬼</a>
-        </div>
-        <div style="background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 12px 14px; flex: 1 1 calc(50% - 20px); min-width: 280px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-            🐺 <strong>種族清洗與真狼人考據：</strong><br>
-            <a href="twilight_shapeshifters_vs_true_werewolves.html" target="_blank">被誤讀十餘年的「狼人」神話：從生態平衡、沃爾圖里種族清洗到被遺忘的「黑夜之子」</a>
-        </div>
-
+    <!-- 社群分享區塊 -->
+    <div id="social-share">
+        <strong>📢 分享本文章：</strong>
+        <a id="fb-share" href="#" target="_blank">分享到 Facebook</a>
+        <span> | </span>
+        <a id="line-share" href="#" target="_blank">分享到 Line</a>
+        <span> | </span>
+        <a id="twitter-share" href="#" target="_blank">分享到 X (Twitter)</a>
     </div>
-</div>
 
-<!-- 社群分享區塊 -->
-<div id="social-share" style="margin-top: 30px; margin-bottom: 20px; padding: 12px; background: #fff; border-radius: 8px; box-shadow: 0px 0px 5px #ccc;">
-    <strong>📢 分享本文章：</strong>
-    <a id="fb-share" href="#" target="_blank" style="color: #4267B2; font-weight: bold;">分享到 Facebook</a>
-    <span> | </span>
-    <a id="line-share" href="#" target="_blank" style="color: #00C300; font-weight: bold;">分享到 Line</a>
-    <span> | </span>
-    <a id="twitter-share" href="#" target="_blank" style="color: #1DA1F2; font-weight: bold;">分享到 X (Twitter)</a>
-</div>
-
-<script>
-    // 平滑回到頂部並自動展開文章選單
-    function openTopMenu() {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        const menu = document.querySelector('.collapsed-menu');
-        const button = document.querySelector('.toggle-btn');
-        if (menu) {
-            menu.style.display = "block";
-            if (button) button.textContent = "點擊隱藏其他文章";
+    <script>
+        function openTopMenu() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            const menu = document.querySelector('.collapsed-menu');
+            const button = document.querySelector('.toggle-btn');
+            if (menu) {
+                menu.style.display = "block";
+                if (button) button.textContent = "點擊隱藏其他文章";
+            }
         }
-    }
 
-    // 自動抓取當前頁面的 URL 與標題
-    var currentUrl = window.location.href;
-    var currentTitle = document.title;
+        var currentUrl = window.location.href;
+        var currentTitle = document.title;
 
-    // Facebook 分享
-    document.getElementById("fb-share").href =
-        "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(currentUrl);
-    // Line 分享
-    document.getElementById("line-share").href =
-        "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(currentUrl);
-    // X (Twitter) 分享（自動帶入網頁標題）
-    document.getElementById("twitter-share").href =
-        "https://twitter.com/intent/tweet?url=" + encodeURIComponent(currentUrl) + "&text=" + encodeURIComponent(currentTitle);
-</script>
+        document.getElementById("fb-share").href =
+            "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(currentUrl);
+        document.getElementById("line-share").href =
+            "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(currentUrl);
+        document.getElementById("twitter-share").href =
+            "https://twitter.com/intent/tweet?url=" + encodeURIComponent(currentUrl) + "&text=" + encodeURIComponent(currentTitle);
+    </script>
 
-<!-- Facebook 留言外掛區塊（改為動態或正確頁面） -->
-<div id="fb-root"></div>
-<script async defer crossorigin="anonymous"
-        src="https://connect.facebook.net/zh_TW/sdk.js#xfbml=1&version=v17.0" nonce="yourNonce">
-</script>
+    <!-- Facebook 留言外掛區塊 -->
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous"
+            src="https://connect.facebook.net/zh_TW/sdk.js#xfbml=1&version=v17.0" nonce="yourNonce">
+    </script>
 
-<div class="fb-comments"
-     data-href="https://chrischou19990904.github.io/undead_encyclopedia/if_edward_cullen_were_born_in_taiwan.html"
-     data-width="100%"
-     data-numposts="5">
-</div>
-
-<!-- 整合優化後的統一頁尾 -->
-<footer>
-    <p style="font-size: 1.25rem; margin: 8px 0;">作者：<a class="the_author_of_the_web" href="https://www.facebook.com/profile.php?id=100056441813114&locale=zh_TW" target="_blank">周彥廷</a></p>
-    <p style="margin: 5px 0;">創作日期：西元二零二五年九月二十六日</p>
-    <div style="margin: 15px 0;">
-        <img loading="lazy" src="480441080_1068843481673702_1005064756165328686_n.jpg" alt="自拍">
+    <div class="fb-comments"
+         data-href="https://chrischou19990904.github.io/undead_encyclopedia/if_edward_cullen_were_born_in_taiwan.html"
+         data-width="100%"
+         data-numposts="5">
     </div>
-    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.2); margin: 20px auto; width: 60%;">
-    <p style="font-size: 0.9em; opacity: 0.85; margin: 5px 0;">所有頁面均來自同一 GitHub Pages 專案</p>
-</footer>
+
+    <!-- 整合優化後的統一頁尾 -->
+    <footer>
+        <p style="font-size: 1.15rem; margin: 8px 0; text-align: center;">作者：<a class="the_author_of_the_web" href="https://www.facebook.com/profile.php?id=100056441813114&locale=zh_TW" target="_blank">周彥廷</a></p>
+        <p style="margin: 5px 0; text-align: center;">創作日期：西元二零二五年九月二十六日</p>
+        <div style="margin: 15px 0;">
+            <img loading="lazy" src="480441080_1068843481673702_1005064756165328686_n.jpg" alt="自拍">
+        </div>
+        <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.15); margin: 20px auto; width: 60%;">
+        <p style="font-size: 0.9em; opacity: 0.85; margin: 5px 0; text-align: center;">所有頁面均來自同一 GitHub Pages 專案</p>
+        <p style="font-size: 0.9em; opacity: 0.85; margin: 5px 0; text-align: center;">&copy; 2025 - 2026 文章探討 | 結合奇幻設定與生物學、哲學知識</p>
+    </footer>
+</div>
 
 </body>
 </html>
