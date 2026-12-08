@@ -5,181 +5,300 @@
   <title>吸血鬼身高單位轉換輔助工具（多角色 + 響應式）</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <style>
+    :root {
+      --bg-color: #121212;
+      --card-bg: #1e1e1e;
+      --sub-card-bg: #252525;
+      --text-color: #e2e2e2;
+      --muted-text: #9e9e9e;
+      --accent-color: #b71c1c;
+      --accent-hover: #ef5350;
+      --gold-color: #ffb347;
+      --link-color: #64b5f6;
+      --link-hover: #90caf9;
+      --border-color: #333333;
+    }
+
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      max-width: 1000px;
-      margin: 30px auto;
-      line-height: 1.7;
-      padding: 0 15px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Microsoft JhengHei", Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.8;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 25px auto;
+      background-color: var(--card-bg);
+      padding: 35px 40px;
+      border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+      border: 1px solid var(--border-color);
     }
 
     h1 {
+      color: var(--accent-hover);
+      text-align: center;
+      margin-top: 0;
       margin-bottom: 20px;
-      font-size: 1.8rem;
+      font-size: 1.75rem;
+      line-height: 1.45;
+      padding-bottom: 15px;
+      border-bottom: 2px solid var(--accent-color);
     }
 
     .layout {
       display: flex;
-      gap: 40px;
+      gap: 35px;
       align-items: flex-start;
-      flex-wrap: wrap; /* 允許換行 */
+      flex-wrap: wrap;
+      margin-top: 25px;
     }
 
     .converter {
-      flex: 1 1 380px;
+      flex: 1 1 360px;
       min-width: 280px;
-      padding: 20px;
-      border: 1px solid #ccc;
+      padding: 22px;
+      border: 1px solid var(--border-color);
+      border-top: 4px solid var(--accent-color);
       border-radius: 8px;
-      background: #f8f8f8;
+      background: var(--sub-card-bg);
+      box-sizing: border-box;
     }
 
     .converter h2 {
       margin-top: 0;
-      font-size: 1.4rem;
+      font-size: 1.35rem;
+      color: var(--gold-color);
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 8px;
     }
 
     input, select {
-      font-size: 16px;
-      padding: 6px;
-      margin-top: 6px;
+      font-size: 15.5px;
+      padding: 8px 10px;
+      margin-top: 8px;
+      background-color: #161616;
+      color: #ffffff;
+      border: 1px solid #4a4a4a;
+      border-radius: 5px;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent-hover);
+    }
+
+    #characterSelect {
+      width: 100%;
+      max-width: 100%;
+      margin-bottom: 12px;
     }
 
     .row {
-      margin-bottom: 15px;
+      margin-bottom: 18px;
     }
 
     .result {
       font-weight: bold;
-      margin-top: 6px;
+      margin-top: 10px;
+      font-size: 1.15rem;
+      color: var(--gold-color);
+      min-height: 1.6em;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid var(--border-color);
+      margin: 20px 0;
     }
 
     .image-area {
-      flex: 1 1 380px;
+      flex: 1 1 420px;
       min-width: 280px;
       text-align: center;
+      background: var(--sub-card-bg);
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      box-sizing: border-box;
     }
 
     .image-area img {
       max-width: 100%;
-      border: 1px solid #ccc;
+      height: auto;
+      border: 2px solid #444444;
       border-radius: 6px;
       margin-top: 10px;
     }
 
-    p {
-      margin-top: 30px;
-    }
-    #google_translate_element {
-      top: 10px;  /* 距離頁面頂端 10px */
-      left: 10px; /* 距離頁面左側 10px */
-      z-index: 9999; /* 保證它不會被其他元素遮蓋 */
-    }
     #google-translate-box {
-      font-size: 12px;
+      max-width: 980px;
+      margin: 0 auto 10px auto;
+      font-size: 13px;
     }
-    header {
-      background-color: pink;
-      padding: 10px 0;
+
+    /* 統一哥德暗色導覽列 */
+    nav {
+      max-width: 980px;
+      margin: 0 auto 20px auto;
+      background-color: #262626;
+      padding: 15px 20px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      border-bottom: 3px solid var(--accent-color);
     }
-    a{
-      color: #2980b9;
+
+    nav ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    a {
+      color: var(--link-color);
       text-decoration: none;
     }
+
     a:hover {
+      color: var(--link-hover);
       text-decoration: underline;
     }
-    a:visited {
-      color: #2980b9;
-    }
+
     .intro-box {
       background-color: #eee;
-      padding: 1em;
+      padding: 1.1em 1.3em;
       border-left: 5px solid #900;
       margin: 1.5em 0;
       font-style: italic;
-    }
-    .intro-box em{
-      color: black;
-    }
-    /* 隱藏折疊內容 */
-    .collapsed-menu {
-      display: none;
-      padding-left: 20px;
-      list-style-type: decimal; /* 使用數字編號 */
-      font-size: 14px; /* 設定字體大小 */
-      line-height: 1.6; /* 調整行高 */
+      color: #1e1e1e;
+      border-radius: 0 4px 4px 0;
     }
 
-    /* 可選的按鈕樣式 */
+    .intro-box em {
+      color: #1e1e1e;
+    }
+
+    .tool-guide-box {
+      background-color: #1a233a;
+      border-left: 4px solid #3f51b5;
+      padding: 14px 18px;
+      margin: 1.5em 0;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.96rem;
+      color: #e6ecff;
+    }
+
+    .extension-box {
+      background-color: #2a1d12;
+      border-left: 4px solid #f39c12;
+      padding: 14px 18px;
+      margin: 1.5em 0;
+      border-radius: 0 6px 6px 0;
+      color: #f5e6d3;
+    }
+
+    .collapsed-menu {
+      display: none;
+      padding-left: 22px;
+      margin-top: 10px;
+      list-style-type: decimal;
+      font-size: 14.5px;
+      line-height: 1.8;
+    }
+
+    .collapsed-menu li {
+      border-bottom: 1px dashed #3a3a3a;
+      padding: 2px 0;
+    }
+
     .toggle-btn {
-      margin: 10px 0;
-      padding: 8px 15px;
-      background-color: #f0f0f0;
-      border: 1px solid #ccc;
+      margin-left: 8px;
+      padding: 5px 12px;
+      background-color: var(--accent-color);
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
       cursor: pointer;
+      font-size: 13.5px;
+      font-weight: bold;
     }
 
     .toggle-btn:hover {
-      background-color: #e0e0e0;
+      opacity: 0.88;
     }
+
+    .guide {
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    #social-share {
+      margin-top: 30px;
+      padding-top: 15px;
+      border-top: 1px solid var(--border-color);
+    }
+
     #social-share a {
       text-decoration: none;
       font-weight: bold;
     }
+
     #social-share a:hover {
       text-decoration: underline;
     }
+
     #social-share span {
-      margin: 0 5px;
+      margin: 0 6px;
+      color: var(--muted-text);
     }
-    #social-share a#fb-share {
-      color: #4267B2;
+
+    #social-share a#fb-share { color: #4267B2; }
+    #social-share a#line-share { color: #00C300; }
+    #social-share a#twitter-share { color: #1DA1F2; }
+
+    footer {
+      text-align: center;
+      margin-top: 35px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-color);
+      color: var(--muted-text);
+      font-size: 0.92em;
     }
-    #social-share a#line-share {
-      color: #00C300;
-    }
-    #social-share a#twitter-share {
-      color: #1DA1F2;
-    }
-    /* --- 響應式 --- */
+
     @media (max-width: 768px) {
-      .author-appearance{
-        max-width: 90%;
-      }
-      .layout {
-        flex-direction: column;
-      }
-      .converter, .image-area {
-        flex: 1 1 100%;
-      }
-      h1 { font-size: 1.5rem; }
+      body { padding: 10px; }
+      .container { padding: 20px 16px; }
+      .layout { flex-direction: column; gap: 20px; }
+      .converter, .image-area { flex: 1 1 100%; width: 100%; }
+      h1 { font-size: 1.45rem; }
       .converter h2 { font-size: 1.2rem; }
-      input, select { width: 100%; box-sizing: border-box; }
+      #cmInput, #characterSelect { width: 100%; box-sizing: border-box; }
     }
   </style>
 </head>
 <body>
 <div id="google-translate-box">
   <div id="google_translate_element"></div>
-  <!-- Google Translate 的自動翻譯功能 -->
   <script type="text/javascript">
     function googleTranslateElementInit() {
       new google.translate.TranslateElement({
-        pageLanguage: 'zh-TW',  // 頁面原語言
-        includedLanguages: 'en,es,fr,de,it,zh-CN,ja,ko,th,vi,my,id,ms,ar,he,ru,tg,uk,hi,tr,pt,nl,is,fi,sv,no,ro,kk,bo,mn,la,fil,tl,el',  // 支援的翻譯語言（可擴展）
+        pageLanguage: 'zh-TW',
+        includedLanguages: 'en,es,fr,de,it,zh-CN,ja,ko,th,vi,my,id,ms,ar,he,ru,tg,uk,hi,tr,pt,nl,is,fi,sv,no,ro,kk,bo,mn,la,fil,tl,el',
         layout: google.translate.TranslateElement.InlineLayout.SIMPLE
       }, 'google_translate_element');
     }
   </script>
   <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-  <p>點擊上方的語言選單以切換語言</p>
+  <p style="color: var(--muted-text); margin: 4px 0;">點擊上方的語言選單以切換語言</p>
 </div>
+
 <header>
   <nav>
     <ul>
       <li><strong class="guide">本頁內容：</strong><br>
-        <a>吸血鬼角色身高的單位轉換輔助閱讀</a></li>
+        <span style="color: #e0e0e0;">吸血鬼角色身高的單位轉換輔助閱讀</span></li>
 
       <li><strong class="guide">其他文章連結：</strong>
         <button class="toggle-btn" onclick="toggleMenu()">點擊展開其他文章</button>
@@ -216,7 +335,6 @@
   </nav>
 </header>
 <script>
-  // 切換顯示/隱藏文章列表
   function toggleMenu() {
     const menu = document.querySelector('.collapsed-menu');
     const button = document.querySelector('.toggle-btn');
@@ -229,137 +347,164 @@
       button.textContent = "點擊展開其他文章";
     }
   }
-
 </script>
-<h1>吸血鬼角色身高的單位轉換輔助閱讀</h1>
 
-<div class="intro-box">
-  <em>本網頁的作者不僅是吸血鬼文化的熱衷愛好者，還是深度探討東西方吸血鬼與殭屍題材的專家。多年來，他接觸過大量的吸血鬼作品和殭屍電影，無論是西方經典如《德古拉》、《夜訪吸血鬼》、《刀鋒戰士》、《暮光之城》、《凡赫辛》、《吸血鬼獵人：林肯總統》、《Hotel Transylvania》，還是東方的代表作如《殭屍先生》、《殭屍叔叔》、《音樂殭屍》、《殭屍家族》、《殭屍道長》、《千年殭屍王》，他都在不斷比較與探索。這使他對吸血鬼這一文化象徵有了獨特的理解，並且能夠深入分析這些超自然生物在不同文化中的呈現方式和隱喻意涵。<br><br>
-    作為一名前端開發者，作者運用自己的技術背景，將這些文化分析與比較呈現於網頁中。他並不滿足於單純的文字敘述，而是通過結合互動性強的網頁設計和創意排版，將這些吸血鬼與殭屍的知識以更直觀、趣味十足的方式呈現給讀者。他將這一前端作品部署到GitHub Pages，開設專案，將自己的文化研究和技術技能結合，讓更多人可以輕鬆地接觸到這些深入且富有思考的內容。</em>
-</div>
+<div class="container">
+  <h1>吸血鬼角色身高的單位轉換輔助閱讀</h1>
 
-<!-- 整合後的使用說明提示框 -->
-<div style="background-color: #eef2f5; border-left: 5px solid #2980b9; padding: 12px 18px; margin: 1.5em 0; border-radius: 4px; font-size: 0.95rem; color: #333;">
-  <strong>🛠️ 工具使用說明：</strong><br>
-  本頁左側的單位轉換器為閱讀輔助工具，提供<strong>「公分 ↔ 英尺/吋」即時雙向轉換</strong>，協助讀者將右側官方設定截圖中的英制單位轉化為熟悉的公制尺度，直觀理解角色身體比例。
-  <br><small style="color: #666;">（💡 響應式提示：手機瀏覽時轉換器自動置頂，角色截圖選單將排列於下方。）</small>
-</div>
-
-<!-- 黃色延伸閱讀導流框 -->
-<div style="background-color: #fcf3cf; border-left: 5px solid #f39c12; padding: 12px 18px; margin: 1.5em 0; border-radius: 4px;">
-  <strong>💡 延伸深度考據：</strong><br>
-  在換算各角色身高的同時，你是否好奇過：<strong>公元前 1300 年的地中海人真的能長到 177 公分嗎？亞馬遜熱帶雨林的原住民真能達到 193 公分？</strong><br>
-  歡迎閱讀本站專題剖析：
-  <a href="aro_height.html" target="_blank" style="font-weight: bold; color: #b03a2e; text-decoration: underline;">
-    【從三千歲吸血鬼的175公分到林正英電影的「東亞裔西方人」：考古學、影視工業與人種設定的魔幻落差】
-  </a>，從生物人類學與影視工業視角全面解構流行文化的身高與族裔迷思！
-</div>
-<div class="layout">
-
-  <!-- 左側：單位轉換器 -->
-  <div class="converter">
-    <h2>單位轉換器</h2>
-
-    <!-- 公分 → 英尺 / 吋 -->
-    <div class="row">
-      <strong>公分 ➜ 英尺 / 吋</strong><br>
-      <input type="number" id="cmInput" placeholder="輸入公分" step="any">
-      <div class="result" id="cmToFtIn"></div>
-    </div>
-
-    <hr>
-
-    <!-- 英尺 / 吋 → 公分 -->
-    <div class="row">
-      <strong>英尺 / 吋 ➜ 公分</strong><br>
-      <select id="ftSelect"></select> 尺
-      <select id="inSelect"></select> 吋
-      <div class="result" id="ftInToCm"></div>
-    </div>
-
+  <div class="intro-box">
+    <em>本網頁的作者不僅是吸血鬼文化的熱衷愛好者，還是深度探討東西方吸血鬼與殭屍題材的專家。多年來，他接觸過大量的吸血鬼作品和殭屍電影，無論是西方經典如《德古拉》、《夜訪吸血鬼》、《刀鋒戰士》、《暮光之城》、《凡赫辛》、《吸血鬼獵人：林肯總統》、《Hotel Transylvania》，還是東方的代表作如《殭屍先生》、《殭屍叔叔》、《音樂殭屍》、《殭屍家族》、《殭屍道長》、《千年殭屍王》，他都在不斷比較與探索。這使他對吸血鬼這一文化象徵有了獨特的理解，並且能夠深入分析這些超自然生物在不同文化中的呈現方式和隱喻意涵。<br><br>
+      作為一名前端開發者，作者運用自己的技術背景，將這些文化分析與比較呈現於網頁中。他並不滿足於單純的文字敘述，而是通過結合互動性強的網頁設計和創意排版，將這些吸血鬼與殭屍的知識以更直觀、趣味十足的方式呈現給讀者。他將這一前端作品部署到GitHub Pages，開設專案，將自己的文化研究和技術技能結合，讓更多人可以輕鬆地接觸到這些深入且富有思考的內容。</em>
   </div>
 
-  <!-- 右側：截圖 + 下拉選單 -->
-  <div class="image-area">
-    <label for="characterSelect"><strong>選擇角色／截圖：</strong></label>
-    <select id="characterSelect">
-      <option value="庫倫家族的全家人身高.jpg">庫倫家族的全家人身高</option>
-      <option value="詹姆士的圖片.jpg">詹姆士的圖片</option>
-      <option value="詹姆士的身高.jpg">詹姆士的身高</option>
-      <option value="維多利亞的圖片.jpg">維多利亞的圖片</option>
-      <option value="維多利亞的身高.jpg">維多利亞的身高</option>
-      <option value="羅倫特的圖片.jpg">羅倫特的圖片</option>
-      <option value="羅倫特的身高.jpg">羅倫特的身高</option>
-      <option value="Amun的圖片.jpg">Amun的圖片</option>
-      <option value="Amun的身高.jpg">Amun的身高</option>
-      <option value="Kebi的圖片.jpg">Kebi的圖片</option>
-      <option value="Kebi的身高.jpg">Kebi的身高</option>
-      <option value="Benjamin的圖片.jpg">Benjamin的圖片</option>
-      <option value="Benjamin的身高.jpg">Benjamin的身高</option>
-      <option value="Benjamin的能力.jpg">Benjamin的能力</option>
-      <option value="Tia的圖片.jpg">Tia的圖片</option>
-      <option value="Tia的身高.jpg">Tia的身高</option>
-      <option value="garrett的圖片.jpg">Garrett的圖片</option>
-      <option value="garrett的身高.jpg">Garrett的身高</option>
-      <option value="kate的圖片.jpg">Kate的圖片</option>
-      <option value="kate的身高.jpg">Kate的身高</option>
-      <option value="eleazar的圖片.jpg">Eleazar的圖片</option>
-      <option value="eleazar的身高.jpg">Eleazar的身高</option>
-      <option value="charlotte的圖片.jpg">Charlotte的圖片</option>
-      <option value="charlotte的身高.jpg">Charlotte的身高</option>
-      <option value="kachiri的身高.jpg">Kachiri的身高（該角色只出現在書本裡所以找不到她的圖片）</option>
-      <option value="zafrina的圖片.jpg">Zafrina的圖片</option>
-      <option value="zafrina的身高.jpg">Zafrina的身高</option>
-      <option value="senna的圖片.jpg">Senna的圖片</option>
-      <option value="senna的身高.jpg">Senna的身高</option>
-      <option value="Nahuel的圖片與身高.jpg">Nahuel的圖片與身高</option>
-      <option value="aro.jpg">Aro的圖片</option>
-      <option value="aro2.jpg">Aro的身高</option>
-      <option value="caius.jpg">Caius的圖片</option>
-      <option value="caius2.jpg">Caius的身高</option>
-      <option value="marcus.jpg">Marcus的圖片</option>
-      <option value="marcus2.jpg">Marcus的身高</option>
-      <option value="felix.jpg">Felix的圖片</option>
-      <option value="felix2.jpg">Felix的身高</option>
-      <option value="demetri.jpg">Demetri的圖片</option>
-      <option value="demetri2.jpg">Demetri的身高</option>
-      <option value="簡的圖片.jpg">Jane的圖片</option>
-      <option value="簡的身高.jpg">Jane的身高</option>
-      <option value="亞立克的圖片.jpg">Alec的圖片</option>
-      <option value="亞力克的身高.jpg">Alec的身高</option>
-      <option value="弗拉迪米爾的圖片.jpg">弗拉迪米爾的圖片</option>
-      <option value="弗拉迪米爾的身高.jpg">弗拉迪米爾的身高</option>
-      <option value="斯特凡的圖片.jpg">斯特凡的圖片</option>
-      <option value="斯特凡的身高.jpg">斯特凡的身高</option>
-      <option value="惡魔城的角色身高.jpg">惡魔城的角色身高</option>
-      <option value="漫威宇宙的德古拉的圖片.jpg">漫威宇宙的德古拉的圖片</option>
-      <option value="漫威宇宙的德古拉的身高.jpg">漫威宇宙的德古拉的身高</option>
-      <option value="刀鋒戰士的圖片和身高.jpg">刀鋒戰士的圖片和身高</option>
-      <option value="Hotel_Transylvania_Dracula.jpg">Hotel Transylvania的德古拉的圖片</option>
-      <option value="Hotel_Transylvania_Dracula_Height.jpg">Hotel Transylvania的德古拉的身高</option>
-    </select>
-
-    <img id="characterImg" src="庫倫家族的全家人身高.jpg"
-         alt="吸血鬼角色身高截圖">
+  <!-- 使用說明提示框 -->
+  <div class="tool-guide-box">
+    <strong>🛠️ 工具使用說明：</strong><br>
+    本頁左側的單位轉換器為閱讀輔助工具，提供<strong>「公分 ↔ 英尺/吋」即時雙向轉換</strong>，協助讀者將右側官方設定截圖中的英制單位轉化為熟悉的公制尺度，直觀理解角色身體比例。
+    <br><small style="color: #b0c4de;">（💡 響應式提示：手機瀏覽時轉換器自動置頂，角色截圖選單將排列於下方。）</small>
   </div>
 
+  <!-- 延伸閱讀導流框 -->
+  <div class="extension-box">
+    <strong>💡 延伸深度考據：</strong><br>
+    在換算各角色身高的同時，你是否好奇過：<strong>公元前 1300 年的地中海人真的能長到 177 公分嗎？亞馬遜熱帶雨林的原住民真能達到 193 公分？</strong><br>
+    歡迎閱讀本站專題剖析：
+    <a href="aro_height.html" target="_blank" style="font-weight: bold; color: #ffb347; text-decoration: underline;">
+      【從三千歲吸血鬼的175公分到林正英電影的「東亞裔西方人」：考古學、影視工業與人種設定的魔幻落差】
+    </a>，從生物人類學與影視工業視角全面解構流行文化的身高與族裔迷思！
+  </div>
+
+  <div class="layout">
+    <!-- 左側：單位轉換器 -->
+    <div class="converter">
+      <h2>單位轉換器</h2>
+
+      <!-- 公分 → 英尺 / 吋 -->
+      <div class="row">
+        <strong>公分 ➜ 英尺 / 吋</strong><br>
+        <input type="number" id="cmInput" placeholder="輸入公分（例如：175）" step="any">
+        <div class="result" id="cmToFtIn"></div>
+      </div>
+
+      <hr>
+
+      <!-- 英尺 / 吋 → 公分 -->
+      <div class="row">
+        <strong>英尺 / 吋 ➜ 公分</strong><br>
+        <select id="ftSelect"></select> 尺
+        <select id="inSelect"></select> 吋
+        <div class="result" id="ftInToCm"></div>
+      </div>
+    </div>
+
+    <!-- 右側：截圖 + 下拉選單 -->
+    <div class="image-area">
+      <label for="characterSelect"><strong>選擇角色／截圖：</strong></label><br>
+      <select id="characterSelect">
+        <option value="庫倫家族的全家人身高.jpg">庫倫家族的全家人身高</option>
+        <option value="詹姆士的圖片.jpg">詹姆士的圖片</option>
+        <option value="詹姆士的身高.jpg">詹姆士的身高</option>
+        <option value="維多利亞的圖片.jpg">維多利亞的圖片</option>
+        <option value="維多利亞的身高.jpg">維多利亞的身高</option>
+        <option value="羅倫特的圖片.jpg">羅倫特的圖片</option>
+        <option value="羅倫特的身高.jpg">羅倫特的身高</option>
+        <option value="Amun的圖片.jpg">Amun的圖片</option>
+        <option value="Amun的身高.jpg">Amun的身高</option>
+        <option value="Kebi的圖片.jpg">Kebi的圖片</option>
+        <option value="Kebi的身高.jpg">Kebi的身高</option>
+        <option value="Benjamin的圖片.jpg">Benjamin的圖片</option>
+        <option value="Benjamin的身高.jpg">Benjamin的身高</option>
+        <option value="Benjamin的能力.jpg">Benjamin的能力</option>
+        <option value="Tia的圖片.jpg">Tia的圖片</option>
+        <option value="Tia的身高.jpg">Tia的身高</option>
+        <option value="garrett的圖片.jpg">Garrett的圖片</option>
+        <option value="garrett的身高.jpg">Garrett的身高</option>
+        <option value="kate的圖片.jpg">Kate的圖片</option>
+        <option value="kate的身高.jpg">Kate的身高</option>
+        <option value="eleazar的圖片.jpg">Eleazar的圖片</option>
+        <option value="eleazar的身高.jpg">Eleazar的身高</option>
+        <option value="charlotte的圖片.jpg">Charlotte的圖片</option>
+        <option value="charlotte的身高.jpg">Charlotte的身高</option>
+        <option value="kachiri的身高.jpg">Kachiri的身高（該角色只出現在書本裡所以找不到她的圖片）</option>
+        <option value="zafrina的圖片.jpg">Zafrina的圖片</option>
+        <option value="zafrina的身高.jpg">Zafrina的身高</option>
+        <option value="senna的圖片.jpg">Senna的圖片</option>
+        <option value="senna的身高.jpg">Senna的身高</option>
+        <option value="Nahuel的圖片與身高.jpg">Nahuel的圖片與身高</option>
+        <option value="aro.jpg">Aro的圖片</option>
+        <option value="aro2.jpg">Aro的身高</option>
+        <option value="caius.jpg">Caius的圖片</option>
+        <option value="caius2.jpg">Caius的身高</option>
+        <option value="marcus.jpg">Marcus的圖片</option>
+        <option value="marcus2.jpg">Marcus的身高</option>
+        <option value="felix.jpg">Felix的圖片</option>
+        <option value="felix2.jpg">Felix的身高</option>
+        <option value="demetri.jpg">Demetri的圖片</option>
+        <option value="demetri2.jpg">Demetri的身高</option>
+        <option value="簡的圖片.jpg">Jane的圖片</option>
+        <option value="簡的身高.jpg">Jane的身高</option>
+        <option value="亞立克的圖片.jpg">Alec的圖片</option>
+        <option value="亞力克的身高.jpg">Alec的身高</option>
+        <option value="弗拉迪米爾的圖片.jpg">弗拉迪米爾的圖片</option>
+        <option value="弗拉迪米爾的身高.jpg">弗拉迪米爾的身高</option>
+        <option value="斯特凡的圖片.jpg">斯特凡的圖片</option>
+        <option value="斯特凡的身高.jpg">斯特凡的身高</option>
+        <option value="惡魔城的角色身高.jpg">惡魔城的角色身高</option>
+        <option value="漫威宇宙的德古拉的圖片.jpg">漫威宇宙的德古拉的圖片</option>
+        <option value="漫威宇宙的德古拉的身高.jpg">漫威宇宙的德古拉的身高</option>
+        <option value="刀鋒戰士的圖片和身高.jpg">刀鋒戰士的圖片和身高</option>
+        <option value="Hotel_Transylvania_Dracula.jpg">Hotel Transylvania的德古拉的圖片</option>
+        <option value="Hotel_Transylvania_Dracula_Height.jpg">Hotel Transylvania的德古拉的身高</option>
+      </select>
+
+      <img id="characterImg" src="庫倫家族的全家人身高.jpg" alt="吸血鬼角色身高截圖">
+    </div>
+  </div>
+
+  <ul id="messages"></ul>
+  <div id="social-share">
+    <a id="fb-share" href="#" target="_blank">分享到 Facebook</a>
+    <span> | </span>
+    <a id="line-share" href="#" target="_blank">分享到 Line</a>
+    <span> | </span>
+    <a id="twitter-share" href="#" target="_blank">分享到 X</a>
+  </div>
+
+  <div id="fb-root"></div>
+  <script async defer crossorigin="anonymous"
+          src="https://connect.facebook.net/zh_TW/sdk.js#xfbml=1&version=v17.0" nonce="yourNonce">
+  </script>
+
+  <div class="fb-comments"
+       data-href="https://chrischou19990904.github.io/harp_app_introduction"
+       data-width="100%"
+       data-numposts="5">
+  </div>
+
+  <footer>
+    作者：<a class="the_author_of_the_web" href="https://www.facebook.com/profile.php?id=100056441813114&locale=zh_TW" target="_blank" style="color: #ffffff; font-weight: bold;">周彥廷</a>
+    <br>創作日期：西元二零二六年一月八日<br><br>
+    <img class="author-appearance" src="480441080_1068843481673702_1005064756165328686_n.jpg" alt="自拍" style="max-width: 220px; border-radius: 6px;">
+    <p>所有頁面均來自同一 GitHub Pages 專案</p>
+    <p>&copy; 2025 - 2026 文章探討 | 結合奇幻設定與生物學、哲學知識</p>
+  </footer>
 </div>
 
 <script>
-  // 公分 → 英尺 / 吋
+  // 公分 → 英尺 / 吋（避免出現 5 尺 12 吋的進位邊界問題）
   const cmInput = document.getElementById("cmInput");
   const cmToFtIn = document.getElementById("cmToFtIn");
 
   cmInput.addEventListener("input", () => {
     const cm = parseFloat(cmInput.value);
-    if (isNaN(cm)) {
+    if (isNaN(cm) || cm < 0) {
       cmToFtIn.textContent = "";
       return;
     }
 
-    const totalInches = cm / 2.54;
-    const ft = Math.floor(totalInches / 12);
-    const inch = Math.round(totalInches % 12);
+    const totalRoundedInches = Math.round(cm / 2.54);
+    const ft = Math.floor(totalRoundedInches / 12);
+    const inch = totalRoundedInches % 12;
 
     cmToFtIn.textContent = `＝ ${ft} 尺 ${inch} 吋`;
   });
@@ -384,63 +529,32 @@
   }
 
   function updateCm() {
-    const ft = parseInt(ftSelect.value);
-    const inch = parseInt(inSelect.value);
+    const ft = parseInt(ftSelect.value, 10);
+    const inch = parseInt(inSelect.value, 10);
     const cm = (ft * 12 + inch) * 2.54;
     ftInToCm.textContent = `＝ ${cm.toFixed(2)} 公分`;
   }
 
   ftSelect.addEventListener("change", updateCm);
   inSelect.addEventListener("change", updateCm);
+  updateCm();
 
   // 多角色切換
   const characterSelect = document.getElementById("characterSelect");
   const characterImg = document.getElementById("characterImg");
 
   characterSelect.addEventListener("change", () => {
-    const filename = characterSelect.value;
-    characterImg.src = `${filename}`;
+    characterImg.src = characterSelect.value;
   });
-</script>
-<ul id="messages"></ul>
-<div id="social-share" style="margin-top: 20px;">
-  <a id="fb-share" href="#" target="_blank" style="color: #4267B2; font-weight: bold;">分享到 Facebook</a>
-  <span> | </span>
-  <a id="line-share" href="#" target="_blank" style="color: #00C300; font-weight: bold;">分享到 Line</a>
-  <span> | </span>
-  <a id="twitter-share" href="#" target="_blank" style="color: #1DA1F2; font-weight: bold;">分享到 X</a>
-</div>
-<script>
-  // 自動抓取當前頁面的 URL
-  var currentUrl = window.location.href;
-  // Facebook 分享
+
+  // 社群分享連結
+  const currentUrl = window.location.href;
   document.getElementById("fb-share").href =
           "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(currentUrl);
-  // Line 分享
   document.getElementById("line-share").href =
           "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(currentUrl);
-  // X (Twitter) 分享
   document.getElementById("twitter-share").href =
-          "https://twitter.com/intent/tweet?url=" + encodeURIComponent(currentUrl) + "&text=你的文章標題";
+          "https://twitter.com/intent/tweet?url=" + encodeURIComponent(currentUrl) + "&text=" + encodeURIComponent(document.title);
 </script>
-<footer style="text-align: center; background-color: purple; color:yellow; font-size: 50px">
-  作者：<a class="the_author_of_the_web" href="https://www.facebook.com/profile.php?id=100056441813114&locale=zh_TW" target="_blank" style="color:white">周彥廷</a>
-  <br>創作日期：西元二零二六年一月八日<br>
-  <img class="author-appearance" src="480441080_1068843481673702_1005064756165328686_n.jpg" alt="自拍">
-  <br>
-</footer>
-<div id="fb-root"></div>
-<script async defer crossorigin="anonymous"
-        src="https://connect.facebook.net/zh_TW/sdk.js#xfbml=1&version=v17.0" nonce="yourNonce">
-</script>
-
-<div class="fb-comments"
-     data-href="https://chrischou19990904.github.io/harp_app_introduction"
-     data-width="100%"
-     data-numposts="5">
-</div>
-<footer style="font-size: 0.9em; text-align: center; margin-top: 2em; background-color: purple; color: yellow;">
-  所有頁面均來自同一 GitHub Pages 專案
-</footer>
 </body>
 </html>
