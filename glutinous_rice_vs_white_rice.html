@@ -6,140 +6,272 @@
     <title>糯米 vs 白米：從植物遺傳學、分子結構到《殭屍先生》「糯米克殭屍」的民俗與科學全解密</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --sub-card-bg: #252525;
+            --text-color: #e2e2e2;
+            --muted-text: #9e9e9e;
+            --accent-color: #b71c1c;
+            --accent-hover: #ef5350;
+            --gold-color: #ffb347;
+            --link-color: #64b5f6;
+            --link-hover: #90caf9;
+            --border-color: #333333;
+        }
+
         body {
-            font-family: "Microsoft JhengHei", "Helvetica", sans-serif;
-            background-color: #fdfdfd;
-            color: #2c3e50;
-            line-height: 1.8;
-            padding: 2em;
-            max-width: 850px;
-            margin: 0 auto;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Microsoft JhengHei", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.85;
+            margin: 0;
+            padding: 20px;
         }
-        h1, h2, h3 {
-            color: #5a2a83;
+
+        .container {
+            max-width: 840px;
+            margin: 25px auto;
+            background-color: var(--card-bg);
+            padding: 35px 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+            border: 1px solid var(--border-color);
         }
+
+        h1 {
+            color: var(--accent-hover);
+            text-align: center;
+            font-size: 1.75em;
+            line-height: 1.45;
+            margin-top: 0;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        h2 {
+            color: #ffffff;
+            border-left: 5px solid var(--accent-color);
+            border-top: 1px solid var(--border-color);
+            padding: 14px 0 6px 14px;
+            margin-top: 42px;
+            margin-bottom: 16px;
+            font-size: 1.38em;
+            background: linear-gradient(90deg, rgba(183, 28, 28, 0.15) 0%, transparent 100%);
+            border-radius: 0 4px 4px 0;
+        }
+
+        h3 {
+            color: var(--gold-color);
+            margin-top: 26px;
+            margin-bottom: 10px;
+            font-size: 1.15em;
+            padding-left: 10px;
+            border-left: 3px solid var(--gold-color);
+        }
+
+        p {
+            margin-bottom: 1.2em;
+            text-align: justify;
+        }
+
+        ul, ol {
+            padding-left: 22px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
         blockquote {
-            border-left: 4px solid #5a2a83;
-            margin: 1rem 0;
-            padding: 10px 15px;
-            color: #555;
-            background-color: #f8f6fa;
-            border-radius: 4px;
+            border-left: 4px solid #9c27b0;
+            margin: 1.2rem 0;
+            padding: 14px 18px;
+            color: #e6d8f0;
+            background-color: #211829;
+            border-radius: 0 6px 6px 0;
         }
+
         table {
             width: 100%;
             border-collapse: collapse;
-            margin: 1.5em 0;
-            background-color: #fff;
+            margin: 1.8em 0;
+            background-color: #1a1a1a;
         }
+
         th, td {
-            border: 1px solid #ccc;
-            padding: 0.8em;
+            border: 1px solid var(--border-color);
+            padding: 12px 14px;
             text-align: left;
         }
+
         th {
-            background-color: #f0e6f6;
-            color: #5a2a83;
+            background-color: #2c2c2c;
+            color: var(--accent-hover);
         }
+
         #google-translate-box {
-            font-size: 12px;
+            max-width: 840px;
+            margin: 0 auto 10px auto;
+            font-size: 13px;
         }
-        header {
-            background-color: pink;
-            padding: 10px 0;
+
+        /* 統一哥德暗色導覽列 */
+        nav {
+            max-width: 840px;
+            margin: 0 auto 20px auto;
+            background-color: #262626;
+            padding: 15px 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            border-bottom: 3px solid var(--accent-color);
         }
+
+        nav ul {
+            margin: 0;
+            padding-left: 18px;
+        }
+
         a {
-            color: #2980b9;
+            color: var(--link-color);
             text-decoration: none;
         }
+
         a:hover {
+            color: var(--link-hover);
             text-decoration: underline;
         }
-        a:visited {
-            color: #2980b9;
-        }
+
         .intro-box {
             background-color: #eee;
-            padding: 1em;
+            padding: 1.1em 1.3em;
             border-left: 5px solid #900;
             margin: 1.5em 0;
             font-style: italic;
+            color: #1e1e1e;
+            border-radius: 0 4px 4px 0;
         }
+
         #toc {
-            background-color: #f3eef8;
-            padding: 15px 20px;
+            background-color: var(--sub-card-bg);
+            padding: 18px 22px;
             border-radius: 8px;
-            margin-bottom: 25px;
-            border-left: 5px solid #5a2a83;
+            margin: 25px 0;
+            border: 1px solid var(--border-color);
         }
+
+        #toc h2 {
+            margin-top: 0;
+            border-top: none;
+            background: none;
+            padding-top: 4px;
+        }
+
         #toc ul {
             padding-left: 20px;
-            margin: 0;
+            margin: 8px 0 0 0;
         }
+
         #toc li {
             margin-bottom: 6px;
         }
+
         .quote-box {
-            background: #f4f6f7;
-            border-left: 4px solid #2980b9;
-            padding: 12px 18px;
-            margin: 15px 0;
-            border-radius: 4px;
+            background: #1a233a;
+            border-left: 4px solid #3f51b5;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 6px 6px 0;
+            color: #e6ecff;
         }
+
         .collapsed-menu {
             display: none;
-            padding-left: 20px;
+            padding-left: 22px;
+            margin-top: 10px;
             list-style-type: decimal;
-            font-size: 14px;
-            line-height: 1.6;
+            font-size: 14.5px;
+            line-height: 1.8;
         }
+
+        .collapsed-menu li {
+            border-bottom: 1px dashed #3a3a3a;
+            padding: 2px 0;
+        }
+
         .toggle-btn {
-            margin: 10px 0;
-            padding: 8px 15px;
-            background-color: #f0f0f0;
-            border: 1px solid #ccc;
+            margin-left: 8px;
+            padding: 5px 12px;
+            background-color: var(--accent-color);
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
             cursor: pointer;
+            font-size: 13.5px;
+            font-weight: bold;
         }
+
         .toggle-btn:hover {
-            background-color: #e0e0e0;
+            opacity: 0.88;
         }
+
         .guide {
             font-weight: bold;
-            color: #333;
+            color: #ffffff;
         }
+
         .chart-container {
-            max-width: 600px;
+            max-width: 620px;
             margin: 25px auto;
-            background: #fff;
-            padding: 15px;
-            border: 1px solid #ddd;
+            background: #181818;
+            padding: 18px;
+            border: 1px solid var(--border-color);
             border-radius: 8px;
         }
+
+        #social-share {
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+        }
+
         #social-share a {
             text-decoration: none;
             font-weight: bold;
         }
+
         #social-share a:hover {
             text-decoration: underline;
         }
+
         #social-share span {
-            margin: 0 5px;
+            margin: 0 6px;
+            color: var(--muted-text);
         }
+
         #social-share a#fb-share { color: #4267B2; }
         #social-share a#line-share { color: #00C300; }
         #social-share a#twitter-share { color: #1DA1F2; }
 
         footer {
-            font-size: 50px;
             text-align: center;
-            background-color: purple;
-            color: yellow;
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            color: var(--muted-text);
+            font-size: 0.92em;
         }
 
         @media screen and (max-width: 767px) {
-            body { padding: 1em; }
-            img { max-width: 90%; height: auto; }
+            body { padding: 10px; }
+            .container { padding: 20px 16px; }
+            img {
+                max-width: 100%;
+                height: auto !important;
+            }
             table { font-size: 13px; }
+            th, td { padding: 8px; }
         }
     </style>
 </head>
@@ -156,14 +288,14 @@
         }
     </script>
     <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-    <p>點擊上方的語言選單以切換語言</p>
+    <p style="color: var(--muted-text); margin: 4px 0;">點擊上方的語言選單以切換語言</p>
 </div>
 
 <header>
     <nav>
         <ul>
             <li><strong class="guide">本頁內容：</strong><br>
-                <a>糯米 vs 白米：從植物遺傳學、分子結構到《殭屍先生》「糯米克殭屍」的民俗與科學全解密</a></li>
+                <span style="color: #e0e0e0;">糯米 vs 白米：從植物遺傳學、分子結構到《殭屍先生》「糯米克殭屍」的民俗與科學全解密</span></li>
 
             <li><strong class="guide">其他文章連結：</strong>
                 <button class="toggle-btn" onclick="toggleMenu()">點擊展開其他文章</button>
@@ -213,207 +345,221 @@
     }
 </script>
 
-<h1>糯米 vs 白米：從植物遺傳學、分子結構到《殭屍先生》「糯米克殭屍」的民俗與科學全解密</h1>
+<div class="container">
+    <h1>糯米 vs 白米：從植物遺傳學、分子結構到《殭屍先生》「糯米克殭屍」的民俗與科學全解密</h1>
 
-<div class="intro-box"><em>本網頁的作者不僅是吸血鬼文化的熱衷愛好者，還是深度探討東西方吸血鬼與殭屍題材的專家。多年來，他接觸過大量的吸血鬼作品和殭屍電影，無論是西方經典如《德古拉》、《夜訪吸血鬼》、《刀鋒戰士》、《暮光之城》、《凡赫辛》、《吸血鬼獵人：林肯總統》、《Hotel Transylvania》，還是東方的代表作如《殭屍先生》、《殭屍叔叔》、《音樂殭屍》、《殭屍家族》、《殭屍道長》、《千年殭屍王》，他都在不斷比較與探索。這使他對吸血鬼這一文化象徵有了獨特的理解，並且能夠深入分析這些超自然生物在不同文化中的呈現方式和隱喻意涵。<br><br>
+    <div class="intro-box"><em>本網頁的作者不僅是吸血鬼文化的熱衷愛好者，還是深度探討東西方吸血鬼與殭屍題材的專家。多年來，他接觸過大量的吸血鬼作品和殭屍電影，無論是西方經典如《德古拉》、《夜訪吸血鬼》、《刀鋒戰士》、《暮光之城》、《凡赫辛》、《吸血鬼獵人：林肯總統》、《Hotel Transylvania》，還是東方的代表作如《殭屍先生》、《殭屍叔叔》、《音樂殭屍》、《殭屍家族》、《殭屍道長》、《千年殭屍王》，他都在不斷比較與探索。這使他對吸血鬼這一文化象徵有了獨特的理解，並且能夠深入分析這些超自然生物在不同文化中的呈現方式和隱喻意涵。<br><br>
 
-    作為一名前端開發者，作者運用自己的技術背景，將這些文化分析與比較呈現於網頁中。他並不滿足於單純的文字敘述，而是通過結合互動性強的網頁設計和創意排版，將這些吸血鬼與殭屍的知識以更直觀、趣味十足的方式呈現給讀者。他將這一前端作品部署到GitHub Pages，開設專案，將自己的文化研究和技術技能結合，讓更多人可以輕鬆地接觸到這些深入且富有思考的內容。</em>
-</div>
+        作為一名前端開發者，作者運用自己的技術背景，將這些文化分析與比較呈現於網頁中。他並不滿足於單純的文字敘述，而是通過結合互動性強的網頁設計和創意排版，將這些吸血鬼與殭屍的知識以更直觀、趣味十足的方式呈現給讀者。他將這一前端作品部署到GitHub Pages，開設專案，將自己的文化研究和技術技能結合，讓更多人可以輕鬆地接觸到這些深入且富有思考的內容。</em>
+    </div>
 
-<div id="toc">
-    <h2>目錄導航</h2>
+    <div id="toc">
+        <h2>目錄導航</h2>
+        <ul>
+            <li><a href="#section1">一、 大眾常見迷思：糯米是普通白米化學加工出來的嗎？</a></li>
+            <li><a href="#section2">二、 分子生物學本質：直鏈澱粉 vs 支鏈澱粉的微觀世界</a></li>
+            <li><a href="#section3">三、 澱粉成分可視化對比圖表</a></li>
+            <li><a href="#section4">四、 《殭屍先生》逐幀考據：九叔為何非要「生糯米」？黑心米行的致命混淆</a></li>
+            <li><a href="#section5">五、 機制解密：為什麼只有糯米能制伏殭屍？（民俗純陽 vs 物理滲透吸附）</a></li>
+            <li><a href="#section6">六、 結論：一碗米背後的科學邏輯與香港編劇的嚴謹美學</a></li>
+        </ul>
+    </div>
+
+    <h2 id="section1">一、 大眾常見迷思：糯米是普通白米化學加工出來的嗎？</h2>
+    <p>
+        在日常生活裡，許多人對「糯米」存在嚴重的認知誤區，誤以為糯米是普通白米在收割後，經過某種化學藥劑漂白、人工浸泡或特殊拋光加工後的產物。
+    </p>
+    <p>
+        從<strong>植物遺傳學與農業學</strong>的角度來看，這種觀點完全是錯誤的：
+    </p>
     <ul>
-        <li><a href="#section1">一、 大眾常見迷思：糯米是普通白米化學加工出來的嗎？</a></li>
-        <li><a href="#section2">二、 分子生物學本質：直鏈澱粉 vs 支鏈澱粉的微觀世界</a></li>
-        <li><a href="#section3">三、 澱粉成分可視化對比圖表</a></li>
-        <li><a href="#section4">四、 《殭屍先生》逐幀考據：九叔為何非要「生糯米」？黑心米行的致命混淆</a></li>
-        <li><a href="#section5">五、 機制解密：為什麼只有糯米能制伏殭屍？（民俗純陽 vs 物理滲透吸附）</a></li>
-        <li><a href="#section6">六、 結論：一碗米背後的科學邏輯與香港編劇的嚴謹美學</a></li>
+        <li><strong>獨立的天然水稻品種：</strong>糯米來自專門的<strong>「糯稻（Glutinous rice / Waxy rice）」</strong>，農民播下的是糯稻的種子，田裡生長抽穗出來的便是糯稻穗。從收割脫穀那一刻起，它天然就是不透明的乳白色，完全不涉及任何人工化學改質。</li>
+        <li><strong>天然的「蠟質基因（Waxy Gene）」突變：</strong>糯稻是古代水稻在自然演化中，染色體上的 <em>Wx</em> 基因發生自然隱性突變的結果。這種突變導致稻米缺乏「顆粒結合型澱粉合成酶（GBSS）」，從而在成熟灌漿期無法合成直鏈澱粉，生成了近乎 100% 的支鏈澱粉。</li>
     </ul>
-</div>
 
-<h2 id="section1">一、 大眾常見迷思：糯米是普通白米化學加工出來的嗎？</h2>
-<p>
-    在日常生活裡，許多人對「糯米」存在嚴重的認知誤區，誤以為糯米是普通白米在收割後，經過某種化學藥劑漂白、人工浸泡或特殊拋光加工後的產物。
-</p>
-<p>
-    從<strong>植物遺傳學與農業學</strong>的角度來看，這種觀點完全是錯誤的：
-</p>
-<ul>
-    <li><strong>獨立的天然水稻品種：</strong>糯米來自專門的<strong>「糯稻（Glutinous rice / Waxy rice）」</strong>，農民播下的是糯稻的種子，田裡生長抽穗出來的便是糯稻穗。從收割脫穀那一刻起，它天然就是不透明的乳白色，完全不涉及任何人工化學改質。</li>
-    <li><strong>天然的「蠟質基因（Waxy Gene）」突變：</strong>糯稻是古代水稻在自然演化中，染色體上的 <em>Wx</em> 基因發生自然隱性突變的結果。這種突變導致稻米缺乏「顆粒結合型澱粉合成酶（GBSS）」，從而在成熟灌漿期無法合成直鏈澱粉，生成了近乎 100% 的支鏈澱粉。</li>
-</ul>
+    <h2 id="section2">二、 分子生物學本質：直鏈澱粉 vs 支鏈澱粉的微觀世界</h2>
+    <p>
+        糯米與一般白米（粳米、秈米）在口感、黏性與生米外觀上的巨大差異，其決定性因素在於<strong>微觀分子鏈的幾何結構</strong>：
+    </p>
 
-<h2 id="section2">二、 分子生物學本質：直鏈澱粉 vs 支鏈澱粉的微觀世界</h2>
-<p>
-    糯米與一般白米（粳米、秈米）在口感、黏性與生米外觀上的巨大差異，其決定性因素在於<strong>微觀分子鏈的幾何結構</strong>：
-</p>
+    <table>
+        <thead>
+        <tr>
+            <th>比較維度</th>
+            <th>一般食用白米（蓬萊米、在來米）</th>
+            <th>純糯米（圓糯、長糯）</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td><strong>生米光學外觀</strong></td>
+            <td>半透明、晶瑩剔透、質地緊密</td>
+            <td><strong>完全不透明、呈現粉質乳白色</strong></td>
+        </tr>
+        <tr>
+            <td><strong>外觀成因</strong></td>
+            <td>澱粉排列緊湊規則，光線可穿透</td>
+            <td>內部微觀孔隙多，光線在空氣與澱粉晶體界面產生漫射</td>
+        </tr>
+        <tr>
+            <td><strong>直鏈澱粉（Amylose）</strong></td>
+            <td>約 15% ～ 25%</td>
+            <td><strong>幾乎為 0%（＜ 1% ~ 2%）</strong></td>
+        </tr>
+        <tr>
+            <td><strong>支鏈澱粉（Amylopectin）</strong></td>
+            <td>約 75% ～ 85%</td>
+            <td><strong>高達 98% ～ 100%</strong></td>
+        </tr>
+        <tr>
+            <td><strong>分子鏈形態</strong></td>
+            <td>線形長鏈，不易糾纏</td>
+            <td><strong>高度樹枝狀分叉</strong>，吸水加熱後分子鏈緊密勾纏互鎖</td>
+        </tr>
+        </tbody>
+    </table>
 
-<table>
-    <thead>
-    <tr>
-        <th>比較維度</th>
-        <th>一般食用白米（蓬萊米、在來米）</th>
-        <th>純糯米（圓糯、長糯）</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr>
-        <td><strong>生米光學外觀</strong></td>
-        <td>半透明、晶瑩剔透、質地緊密</td>
-        <td><strong>完全不透明、呈現粉質乳白色</strong></td>
-    </tr>
-    <tr>
-        <td><strong>外觀成因</strong></td>
-        <td>澱粉排列緊湊規則，光線可穿透</td>
-        <td>內部微觀孔隙多，光線在空氣與澱粉晶體界面產生漫射</td>
-    </tr>
-    <tr>
-        <td><strong>直鏈澱粉（Amylose）</strong></td>
-        <td>約 15% ～ 25%</td>
-        <td><strong>幾乎為 0%（＜ 1% ~ 2%）</strong></td>
-    </tr>
-    <tr>
-        <td><strong>支鏈澱粉（Amylopectin）</strong></td>
-        <td>約 75% ～ 85%</td>
-        <td><strong>高達 98% ～ 100%</strong></td>
-    </tr>
-    <tr>
-        <td><strong>分子鏈形態</strong></td>
-        <td>線形長鏈，不易糾纏</td>
-        <td><strong>高度樹枝狀分叉</strong>，吸水加熱後分子鏈緊密勾纏互鎖</td>
-    </tr>
-    </tbody>
-</table>
-
-<h2 id="section3">三、 澱粉成分可視化對比圖表</h2>
-<p>下圖直觀呈現了一般白米與糯米在直鏈澱粉與支鏈澱粉比例上的懸殊差異：</p>
-<div class="chart-container">
-    <canvas id="RiceChart" width="400" height="250"></canvas>
-</div>
-<script>
-    const ctx = document.getElementById('RiceChart').getContext('2d');
-    new Chart(ctx, {
-        type: 'bar',
-        data: {
-            labels: ['一般食用白米', '純糯米'],
-            datasets: [
-                {
-                    label: '直鏈澱粉 (Amylose %)',
-                    data: [20, 1],
-                    backgroundColor: 'rgba(54, 162, 235, 0.7)',
-                    borderColor: 'rgba(54, 162, 235, 1)',
-                    borderWidth: 1
-                },
-                {
-                    label: '支鏈澱粉 (Amylopectin %)',
-                    data: [80, 99],
-                    backgroundColor: 'rgba(153, 102, 255, 0.7)',
-                    borderColor: 'rgba(153, 102, 255, 1)',
-                    borderWidth: 1
-                }
-            ]
-        },
-        options: {
-            responsive: true,
-            scales: {
-                x: { stacked: true },
-                y: { stacked: true, max: 100, title: { display: true, text: '百分比 (%)' } }
+    <h2 id="section3">三、 澱粉成分可視化對比圖表</h2>
+    <p>下圖直觀呈現了一般白米與糯米在直鏈澱粉與支鏈澱粉比例上的懸殊差異：</p>
+    <div class="chart-container">
+        <canvas id="RiceChart" width="400" height="250"></canvas>
+    </div>
+    <script>
+        const ctx = document.getElementById('RiceChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['一般食用白米', '純糯米'],
+                datasets: [
+                    {
+                        label: '直鏈澱粉 (Amylose %)',
+                        data: [20, 1],
+                        backgroundColor: 'rgba(54, 162, 235, 0.78)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 1
+                    },
+                    {
+                        label: '支鏈澱粉 (Amylopectin %)',
+                        data: [80, 99],
+                        backgroundColor: 'rgba(179, 136, 255, 0.78)',
+                        borderColor: 'rgba(179, 136, 255, 1)',
+                        borderWidth: 1
+                    }
+                ]
             },
-            plugins: {
-                legend: { position: 'top' }
+            options: {
+                responsive: true,
+                scales: {
+                    x: {
+                        stacked: true,
+                        ticks: { color: '#e0e0e0' },
+                        grid: { color: 'rgba(255, 255, 255, 0.08)' }
+                    },
+                    y: {
+                        stacked: true,
+                        max: 100,
+                        title: { display: true, text: '百分比 (%)', color: '#cccccc' },
+                        ticks: { color: '#cccccc' },
+                        grid: { color: 'rgba(255, 255, 255, 0.08)' }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: { color: '#e0e0e0' }
+                    }
+                }
             }
-        }
-    });
-</script>
+        });
+    </script>
 
-<h2 id="section4">四、 《殭屍先生》逐幀考據：九叔為何非要「生糯米」？黑心米行的致命混淆</h2>
-<p>
-    在 1985 年經典港片《殭屍先生》中，編劇與導演劉觀偉對「糯米」的物理特性與道具功能設定極為考究，並安排了兩場關鍵且充滿幽默的重頭戲：
-</p>
+    <h2 id="section4">四、 《殭屍先生》逐幀考據：九叔為何非要「生糯米」？黑心米行的致命混淆</h2>
+    <p>
+        在 1985 年經典港片《殭屍先生》中，編劇與導演劉觀偉對「糯米」的物理特性與道具功能設定極為考究，並安排了兩場關鍵且充滿幽默的重頭戲：
+    </p>
 
-<h3>1. 牢房送米：「趁熱吃」引發的哭笑不得</h3>
-<p>
-    九叔被保安隊長阿威誣陷殺人而銬在巡捕房牢房內，九叔深知當晚任老太爺與死去的任老爺必定雙雙屍變，因此在入獄前嚴厲叮囑徒弟秋生一定要帶糯米來防身救命。
-</p>
-<blockquote>
-    當天深夜，秋生靈巧地從牢房天窗跳下，滿臉孝順地雙手奉上一大碗熱氣騰騰的米飯：<br>
-    <strong>秋生：</strong>「師傅，趁熱吃吧！」<br>
-    <strong>九叔（滿臉無奈）：</strong>「你煮熟啦？我要生的糯米！」
-</blockquote>
-<p>
-    這句看似搞笑的對白，其實隱含了嚴密的科學與法術邏輯：煮熟的糯米澱粉分子已經「糊化（Gelatinization）」，微觀孔隙全被黏性膠體封死，既無法用手抓灑禦敵，更喪失了物理吸附排毒的作用。
-</p>
+    <h3>1. 牢房送米：「趁熱吃」引發的哭笑不得</h3>
+    <p>
+        九叔被保安隊長阿威誣陷殺人而銬在巡捕房牢房內，九叔深知當晚任老太爺與死去的任老爺必定雙雙屍變，因此在入獄前嚴厲叮囑徒弟秋生一定要帶糯米來防身救命。
+    </p>
+    <blockquote>
+        當天深夜，秋生靈巧地從牢房天窗跳下，滿臉孝順地雙手奉上一大碗熱氣騰騰的米飯：<br>
+        <strong>秋生：</strong>「師傅，趁熱吃吧！」<br>
+        <strong>九叔（滿臉無奈）：</strong>「你煮熟啦？我要生的糯米！」
+    </blockquote>
+    <p>
+        這句看似搞笑的對白，其實隱含了嚴密的科學與法術邏輯：煮熟的糯米澱粉分子已經「糊化（Gelatinization）」，微觀孔隙全被黏性膠體封死，既無法用手抓灑禦敵，更喪失了物理吸附排毒的作用。
+    </p>
 
-<h3>2. 黑心米店：午馬與田啟文的致命摻米案</h3>
-<p>
-    當徒弟文才被任威勇抓傷中屍毒後，九叔吩咐秋生騎腳踏車前往隔壁村莊的米行採購大量生糯米，以供文才敷抹傷口並鋪在床上拔除屍毒。
-</p>
-<div class="quote-box">
-    <strong>影史經典客串與細節考據：</strong><br>
-    在這場戲中，米行老闆由<strong>午馬</strong>親自客串，而米店少東（阿壽）則由當年年輕青澀的<strong>田啟文（田雞）</strong>飾演。<br>
-    鏡頭清晰展示出：<strong>米行裡裝盛糯米與一般白米（黏米）的木斗是完全分開陳列的</strong>。然而，黑心老闆午馬為了牟取暴利，趁秋生不備，偷偷在純糯米袋中摻入了好幾大勺廉價的普通食用白米，田啟文飾演的兒子又在一旁漫不經心地亂秤重量。<br><br>
-    正是因為這袋<strong>「假糯米」</strong>，導致文才傷口上的屍毒無法徹底被吸出，毒氣攻心，長出長指甲，險些在義莊內直接屍變反噬師門！
+    <h3>2. 黑心米店：午馬與田啟文的致命摻米案</h3>
+    <p>
+        當徒弟文才被任威勇抓傷中屍毒後，九叔吩咐秋生騎腳踏車前往隔壁村莊的米行採購大量生糯米，以供文才敷抹傷口並鋪在床上拔除屍毒。
+    </p>
+    <div class="quote-box">
+        <strong>影史經典客串與細節考據：</strong><br>
+        在這場戲中，米行老闆由<strong>午馬</strong>親自客串，而米店少東（阿壽）則由當年年輕青澀的<strong>田啟文（田雞）</strong>飾演。<br>
+        鏡頭清晰展示出：<strong>米行裡裝盛糯米與一般白米（黏米）的木斗是完全分開陳列的</strong>。然而，黑心老闆午馬為了牟取暴利，趁秋生不備，偷偷在純糯米袋中摻入了好幾大勺廉價的普通食用白米，田啟文飾演的兒子又在一旁漫不經心地亂秤重量。<br><br>
+        正是因為這袋<strong>「假糯米」</strong>，導致文才傷口上的屍毒無法徹底被吸出，毒氣攻心，長出長指甲，險些在義莊內直接屍變反噬師門！
+    </div>
+
+    <h2 id="section5">五、 機制解密：為什麼只有糯米能制伏殭屍？（民俗純陽 vs 物理滲透吸附）</h2>
+    <p>
+        為什麼普通白米對殭屍完全無效，唯獨生糯米是殭屍的絕對剋星？這可以從兩個層面獲得合理解構：
+    </p>
+
+    <h3>1. 民俗神學：純陽精氣 vs 陰煞怨氣</h3>
+    <ul>
+        <li><strong>中醫五行本質：</strong>在《本草綱目》等傳統醫典中，普通粳米性平微涼，為日常果腹之食；而<strong>糯米性溫、味甘、入脾肺經，被視為凝聚天地純正陽氣的「純陽之精」</strong>。殭屍集天地陰煞之氣而生，純陽的糯米落在殭屍體表，便會產生如強酸遇鹼一般的劇烈中和反應，爆出火花白煙。</li>
+        <li><strong>祭祀的神聖屬性：</strong>古代民間五穀中，糯米專用於敬天祭祖與釀造祭神醇酒（如米酒、醪糟），帶有神聖的靈異位階，非世俗平庸的白米所能比擬。</li>
+    </ul>
+
+    <h3>2. 現代材料與法醫學假說：微毛細管的高滲透吸附</h3>
+    <ul>
+        <li><strong>孔隙結構的天然奈米海綿：</strong>如前所述，生糯米內部具備大量因缺乏直鏈澱粉而形成的疏鬆微觀孔隙。當生糯米直接貼合在發黑潰爛的屍毒傷口時，能發揮強大的<strong>微毛細管虹吸作用（Capillary Action）</strong>與高滲透壓，持續將肌肉深層壞死的帶毒組織液抽吸出來（因此米粒會迅速變黑發臭）。</li>
+        <li><strong>白米的物理阻斷：</strong>若混入晶瑩密實的一般白米，白米無法產生虹吸效應，反而會堵塞排毒孔徑、阻隔空氣，導致厭氧腐敗細菌在傷口深處加速繁殖，釀成文才的毒發危機。</li>
+    </ul>
+
+    <h2 id="section6">六、 結論：一碗米背後的科學邏輯與香港編劇的嚴謹美學</h2>
+    <p>
+        從植物基因的 <em>Wx</em> 突變，到分子化學的支鏈澱粉佔比；從米行裡午馬與田啟文的黑心摻米，到九叔對「生米與熟米」的堅持——經典香港靈幻電影之所以百看不厭，正是因為其看似天馬行空的民俗設定背後，處處貫穿著對生活細節的觀察與邏輯自洽的美學標準。
+    </p>
+
+    <ul id="messages"></ul>
+    <div id="social-share">
+        <a id="fb-share" href="#" target="_blank">分享到 Facebook</a>
+        <span> | </span>
+        <a id="line-share" href="#" target="_blank">分享到 Line</a>
+        <span> | </span>
+        <a id="twitter-share" href="#" target="_blank">分享到 X</a>
+    </div>
+    <script>
+        var currentUrl = window.location.href;
+        document.getElementById("fb-share").href =
+            "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(currentUrl);
+        document.getElementById("line-share").href =
+            "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(currentUrl);
+        document.getElementById("twitter-share").href =
+            "https://twitter.com/intent/tweet?url=" + encodeURIComponent(currentUrl) + "&text=" + encodeURIComponent(document.title);
+    </script>
+
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous"
+            src="https://connect.facebook.net/zh_TW/sdk.js#xfbml=1&version=v17.0" nonce="yourNonce">
+    </script>
+
+    <div class="fb-comments"
+         data-href="https://chrischou19990904.github.io/harp_app_introduction"
+         data-width="100%"
+         data-numposts="5">
+    </div>
+
+    <footer>
+        作者：<a class="the_author_of_the_web" href="https://www.facebook.com/profile.php?id=100056441813114&locale=zh_TW" target="_blank" style="color: #ffffff; font-weight: bold;">周彥廷</a>
+        <br>創作日期：西元二零二六年九月二十日<br><br>
+        <img src="480441080_1068843481673702_1005064756165328686_n.jpg" alt="自拍" style="border:none; max-width: 220px; border-radius: 6px;">
+        <p>所有頁面均來自同一 GitHub Pages 專案</p>
+        <p>&copy; 2025 - 2026 文章探討 | 結合奇幻設定與生物學、哲學知識</p>
+    </footer>
 </div>
-
-<h2 id="section5">五、 機制解密：為什麼只有糯米能制伏殭屍？（民俗純陽 vs 物理滲透吸附）</h2>
-<p>
-    為什麼普通白米對殭屍完全無效，唯獨生糯米是殭屍的絕對剋星？這可以從兩個層面獲得合理解構：
-</p>
-
-<h3>1. 民俗神學：純陽精氣 vs 陰煞怨氣</h3>
-<ul>
-    <li><strong>中醫五行本質：</strong>在《本草綱目》等傳統醫典中，普通粳米性平微涼，為日常果腹之食；而<strong>糯米性溫、味甘、入脾肺經，被視為凝聚天地純正陽氣的「純陽之精」</strong>。殭屍集天地陰煞之氣而生，純陽的糯米落在殭屍體表，便會產生如強酸遇鹼一般的劇烈中和反應，爆出火花白煙。</li>
-    <li><strong>祭祀的神聖屬性：</strong>古代民間五穀中，糯米專用於敬天祭祖與釀造祭神醇酒（如米酒、醪糟），帶有神聖的靈異位階，非世俗平庸的白米所能比擬。</li>
-</ul>
-
-<h3>2. 現代材料與法醫學假說：微毛細管的高滲透吸附</h3>
-<ul>
-    <li><strong>孔隙結構的天然奈米海綿：</strong>如前所述，生糯米內部具備大量因缺乏直鏈澱粉而形成的疏鬆微觀孔隙。當生糯米直接貼合在發黑潰爛的屍毒傷口時，能發揮強大的<strong>微毛細管虹吸作用（Capillary Action）</strong>與高滲透壓，持續將肌肉深層壞死的帶毒組織液抽吸出來（因此米粒會迅速變黑發臭）。</li>
-    <li><strong>白米的物理阻斷：</strong>若混入晶瑩密實的一般白米，白米無法產生虹吸效應，反而會堵塞排毒孔徑、阻隔空氣，導致厭氧腐敗細菌在傷口深處加速繁殖，釀成文才的毒發危機。</li>
-</ul>
-
-<h2 id="section6">六、 結論：一碗米背後的科學邏輯與香港編劇的嚴謹美學</h2>
-<p>
-    從植物基因的 <em>Wx</em> 突變，到分子化學的支鏈澱粉佔比；從米行裡午馬與田啟文的黑心摻米，到九叔對「生米與熟米」的堅持——經典香港靈幻電影之所以百看不厭，正是因為其看似天馬行空的民俗設定背後，處處貫穿著對生活細節的觀察與邏輯自洽的美學標準。
-</p>
-
-<ul id="messages"></ul>
-<div id="social-share" style="margin-top: 20px;">
-    <a id="fb-share" href="#" target="_blank" style="color: #4267B2; font-weight: bold;">分享到 Facebook</a>
-    <span> | </span>
-    <a id="line-share" href="#" target="_blank" style="color: #00C300; font-weight: bold;">分享到 Line</a>
-    <span> | </span>
-    <a id="twitter-share" href="#" target="_blank" style="color: #1DA1F2; font-weight: bold;">分享到 X</a>
-</div>
-<script>
-    var currentUrl = window.location.href;
-    document.getElementById("fb-share").href =
-        "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(currentUrl);
-    document.getElementById("line-share").href =
-        "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(currentUrl);
-    document.getElementById("twitter-share").href =
-        "https://twitter.com/intent/tweet?url=" + encodeURIComponent(currentUrl) + "&text=" + encodeURIComponent("糯米 vs 白米：從植物遺傳學、分子結構到《殭屍先生》「糯米克殭屍」的民俗與科學全解密");
-</script>
-
-<footer>
-    作者：<a class="the_author_of_the_web" href="https://www.facebook.com/profile.php?id=100056441813114&locale=zh_TW" target="_blank" style="color:white">周彥廷</a>
-    <br>創作日期：西元二零二六年九月二十日<br>
-    <img src="480441080_1068843481673702_1005064756165328686_n.jpg" alt="自拍">
-    <br>
-</footer>
-<div id="fb-root"></div>
-<script async defer crossorigin="anonymous"
-        src="https://connect.facebook.net/zh_TW/sdk.js#xfbml=1&version=v17.0" nonce="yourNonce">
-</script>
-
-<div class="fb-comments"
-     data-href="https://chrischou19990904.github.io/harp_app_introduction"
-     data-width="100%"
-     data-numposts="5">
-</div>
-<footer style="font-size: 0.9em; text-align: center; margin-top: 2em; background-color: purple; color: yellow;">
-    所有頁面均來自同一 GitHub Pages 專案
-</footer>
 </body>
 </html>
